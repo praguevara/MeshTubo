@@ -23,7 +23,58 @@
         "clearance": 0.15,
         "track_width": 0.2,
         "via_diameter": 0.6,
-        "via_drill": 0.3
+        "via_drill": 0.3,
+        "priority": 2147483647
+      },
+      {
+        "name": "Power",
+        "clearance": 0.15,
+        "track_width": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "priority": 0
+      },
+      {
+        "name": "Ground",
+        "clearance": 0.15,
+        "track_width": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "priority": 1
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/BAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/PV"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/PANEL"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/CELL_P"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/CELL_N"
+      },
+      {
+        "netclass": "Ground",
+        "pattern": "GND"
       }
     ]
   }

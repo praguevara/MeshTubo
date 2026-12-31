@@ -1,6 +1,6 @@
-# MT3-A schematic
+# MT3-A board
 
-A fresh start for the board: LR2021 radio, nRF54L15 processor, and a charger set by resistors. **Schematic only. There is no board layout yet, and nothing has been built.**
+A fresh start for the board: LR2021 radio, nRF54L15 processor, and a charger set by resistors. 20 × 100 mm, two layers, parts on one side. **Draft layout under review: do not order it yet.**
 
 ![Schematic](schematic.png)
 
@@ -41,7 +41,7 @@ The panel plug is a larger JST XH, so the two cannot be swapped.
 
 ## Still open
 
-- Board layout.
+- Simulation and independent review of the layout.
 - Firmware for the new charger. The old firmware expects the BQ25186.
 - Fresh prices for the modules, panel and board.
 - XB5353A must be tested for recovery from a flat cell, and for radio transmit peaks, on the first board.
