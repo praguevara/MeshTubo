@@ -2,7 +2,9 @@
 
 ![Assembly, cutaway and battery holder](tube.png)
 
-Printed bracket, battery holder and caps for a 32 mm PVC pressure pipe. **Prototype: nothing here has been printed, load tested or left outdoors yet.**
+Printed bracket, battery holder and caps for a 32 mm PVC **pressure** pipe (PN16, 2.4 mm wall, 27.2 mm inside). **Do not buy 32 mm drainage pipe:** its 3 mm wall leaves 26 mm and the battery holder does not fit.
+
+**Prototype: nothing here has been printed, load tested or left outdoors yet.**
 
 The layout follows [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/) by Carlos Sancho (CC BY-SA 4.0). The geometry is new.
 
@@ -19,20 +21,22 @@ Print one bracket, one holder and two caps: about 139 g, or €2.64 at €18.99/
 
 ## Print
 
-Print `test-ring.stl` first. It should slide on the pipe with little play. If not, change `cap_id` and `sleeve_id` in `Tube.scad`.
+Print `test-ring.stl` and one holder first. The ring should slide on the pipe with little play, and the holder should slide inside it. If not, change `cap_id` and `sleeve_id` in `Tube.scad`.
 
 Use PETG or ASA in the orientation supplied. The model is drawn to print without supports, but no slicer or printer has confirmed it. The bracket needs a 70 × 146 mm bed area and 150 mm of height.
 
 ## Assemble
 
 1. Slide the bracket on, 20 mm above the bottom of the pipe. Tighten a hose clamp up to 12 mm wide around the slit collar.
-2. With the pipe empty, drill the cable hole through the bracket. Seal the panel cable there and leave a drip loop outside.
-3. Bond the panel to the tray with neutral silicone.
-4. Stand the board on the ledge of the holder, connectors toward the battery, and fix it with a small tie through the hole in both. The 10 mm gap lets the panel cable turn into its plug. Pass the panel cable through the pipe wall before you fit its plug, which may be too big for the hole.
-5. Fix the cell in its holder with tape or small ties, and fill spare length with foam. Tape the thermistor to the middle of the cell. Wires run in the gap above it.
-6. Put insect mesh on the four pads inside the bottom cap. Do not seal this cap.
-7. Fix each cap with two 2.9 × 6.5 mm stainless screws. Drill the pipe before the cell goes in. Longer screws could reach the battery.
-8. Fix to a post with two clamps or UV-resistant straps through the slots. For a tree, pass the rope through both triangular ribs and tie the pipe near its top so it hangs upright.
+2. With the pipe empty, drill the 7 mm cable hole through the bracket and clean its edge.
+3. Bond the panel to the tray with neutral silicone. Check first that its solder joints fall in the openings of the tray. If not, raise it on a thicker layer.
+4. Stand the board on the ledge of the holder, connectors toward the battery, and fix it with a small tie through the hole in both. The 10 mm gap lets the panel wires turn into their plug.
+5. Fix the cell in its holder with tape or small ties, and fill spare length with foam. Tape the thermistor to the middle of the cell. Wires run in the gap above it, and may be up to 2 mm thick.
+6. **Panel cable:** the plug is 9.3 mm across and cannot pass the 7 mm hole. Take a lead with the plug already on it, push its bare wires out through the hole from inside, and join them to the panel cable outside with glue-lined heat shrink. Keep about 150 mm of lead, so the plug can hang out of the bottom of the pipe.
+7. Connect the cell and panel plugs outside the pipe. Then slide everything in from the bottom, antenna first, and pull the spare lead back out as it goes. Seal the hole with neutral silicone and leave a drip loop outside.
+8. Put insect mesh on the four pads inside the bottom cap. Do not seal this cap.
+9. Fix each cap with two 2.9 × 6.5 mm stainless screws. Drill the pipe before the cell goes in. Longer screws could reach the battery.
+10. Fix to a post with two clamps or UV-resistant straps through the slots. For a tree, pass the rope through both triangular ribs and tie the pipe near its top so it hangs upright.
 
 ## Antenna
 
@@ -63,4 +67,6 @@ pip install trimesh manifold3d networkx scipy
 python3 check.py
 ```
 
-This needs OpenSCAD. It exports every STL and checks fits against several pipe, cell and post sizes. It checks shape only.
+This needs OpenSCAD. It exports every STL and checks fits against several pipe, cell and post sizes.
+
+`python3 fit.py` puts the real v1.0 board, its plugs and its cables in the pipe. It needs KiCad 10. The board has 2.4 mm to spare in the narrowest pressure pipe. A whole 5.5 mm panel cable fits, but only just, so use two thin wires inside. Both check shape only.
