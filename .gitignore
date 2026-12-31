@@ -1,0 +1,20 @@
+# KiCad local settings, temporary locks and automatic backups
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-backups/
+_autosave-*
+~*
+*.lck
+\#auto_saved_files\#
+
+# Local simulations, toolchains and editor state
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+build-*/
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,14 @@
+10.0.8
+cc (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+gerbonara==1.6.3
+manifold3d==4.0.0
+numpy==2.3.5
+pandas==2.2.3
+pvlib==0.16.2
+rtree==1.4.1
+scipy==1.17.0
+sexpdata==1.0.2
+shapely==2.2.0
+trimesh==5.2.6
+OpenSCAD version 2021.01

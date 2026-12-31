@@ -1,0 +1,8 @@
+numpy
+scipy
+pandas
+trimesh
+manifold3d
+rtree
+sexpdata
+shapely

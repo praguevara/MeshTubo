@@ -1,0 +1,6 @@
+# Preserve the original release bytes for SHA256SUMS on every platform.
+* -text
+*.png binary
+*.pdf binary
+*.npz binary
+*.stl binary

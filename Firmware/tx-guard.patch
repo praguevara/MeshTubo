@@ -1,0 +1,85 @@
+--- a/zephcore/adapters/radio/LoRaRadio.cpp
++++ b/zephcore/adapters/radio/LoRaRadio.cpp
+@@ -2,6 +2,11 @@
+  * SPDX-License-Identifier: MIT
+  * LoRa radio base class — shared algorithms for all radio adapters.
+  */
++#include <zephyr/devicetree.h>
++#if DT_NODE_HAS_PROP(DT_PATH(zephyr_user), bq25186_i2c)
++#include "../../boards/nrf54l/t20_b3/snapshot.h"
++extern "C" bool t20_guard_linked(void) { return true; }
++#endif
+ 
+ #include "LoRaRadio.h"
+ #include "radio_common.h"
+@@ -606,4 +611,10 @@
+ 
+ void LoRaRadio::startReceive()
+ {
++#if DT_NODE_HAS_PROP(DT_PATH(zephyr_user), bq25186_i2c)
++	if (!t20_rx_allowed()) {
++		atomic_set(&_t20_suspended,1);
++		return;
++	}
++#endif
+ 	configureRx();
+@@ -783,4 +794,18 @@
+ 
+ int LoRaRadio::recvRaw(uint8_t *bytes, int sz)
+ {
++#if DT_NODE_HAS_PROP(DT_PATH(zephyr_user), bq25186_i2c)
++	if (!t20_rx_allowed()) {
++		if (!isTxActive() && atomic_get(&_in_recv_mode)) {
++			/* Retry on the next poll if the driver was busy. */
++			if (lora_recv_async(_dev,NULL,NULL)<0) return 0;
++			atomic_set(&_in_recv_mode,0);
++			_config_cached = false;
++		}
++		atomic_set(&_t20_suspended,1);
++		return 0;
++	}
++	if (!isTxActive() && atomic_cas(&_t20_suspended,1,0) &&
++	    !atomic_get(&_in_recv_mode)) startReceive();
++#endif
+ 	printRxEnds();
+@@ -813,5 +838,9 @@
+ 
+ bool LoRaRadio::sendRaw(const uint8_t *bytes, int len, bool lbt)
+ {
++#if DT_NODE_HAS_PROP(DT_PATH(zephyr_user), bq25186_i2c)
++	/* Both the LBT and the no-LBT path come through here. */
++	if (!t20_tx_allowed()) return false;
++#endif
+ 	if (len > (int)sizeof(_tx_buf)) {
+ 		_last_tx = LAST_TOO_LONG;
+--- a/zephcore/adapters/radio/LoRaRadio.h
++++ b/zephcore/adapters/radio/LoRaRadio.h
+@@ -260,2 +260,3 @@
+ 	atomic_t _in_recv_mode;
++	atomic_t _t20_suspended = 0;
+ 	atomic_t _tx_active;
+--- a/zephcore/src/server_main_common.cpp
++++ b/zephcore/src/server_main_common.cpp
+@@ -111,4 +111,14 @@
+ /* Event object for mesh loop */
+ static struct k_event mesh_events;
++#include <zephyr/devicetree.h>
++#if DT_NODE_HAS_PROP(DT_PATH(zephyr_user), bq25186_i2c)
++static atomic_t t20_ready;
++extern "C" void t20_wake_radio(void)
++{
++	/* Wake the existing packet loop to reconcile receive state.
++	 * No packet is inserted and no radio driver runs in the monitor. */
++	if (atomic_get(&t20_ready)) k_event_post(&mesh_events,MESH_EVENT_LORA_RX);
++}
++#endif
+ 
+ /* USB CDC state */
+@@ -795,4 +805,7 @@
+ 	/* Initialize mesh event object BEFORE begin() — radio callbacks post events */
+ 	k_event_init(&mesh_events);
++#if DT_NODE_HAS_PROP(DT_PATH(zephyr_user), bq25186_i2c)
++	atomic_set(&t20_ready,1);
++#endif
+ 
+ 	/* Set LoRa callbacks for event-driven packet processing */

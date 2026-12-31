@@ -1,0 +1,6 @@
+# Mesh Tube B3 board configuration
+# Copyright (c) 2026 ZephCore
+# SPDX-License-Identifier: MIT
+
+config BOARD_T20_B3
+	select SOC_NRF54L15_CPUAPP if BOARD_T20_B3_NRF54L15_CPUAPP

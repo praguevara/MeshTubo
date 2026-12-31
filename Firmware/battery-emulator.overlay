@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: MIT */
+/* Lab only, requires a bidirectional battery emulator and independent interlock. */
+/ {
+	zephyr,user {
+		t20-emulator-only;
+	};
+};

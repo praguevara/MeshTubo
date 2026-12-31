@@ -1,0 +1,52 @@
+Vendor,Ref,Part or assumption,Buy,EUR ten incl IVA,Held for review,Source
+BAUHAUS Valencia-Paterna,,"PVC pressure tube • 24036102 / 406041, PN10 32 mm OD × 1 m",5.0,8.95,Chain price only,https://www.bauhaus.es/accesorios-pvc/tubo-pvc-presion/p/24036102
+OBRAMAT Massanassa,,"Female pressure cap • 10108175, solvent weld 32 mm PVC",20.0,6.4,Chain price only,https://www.obramat.es/productos/tapon-32mm-pvc-presion-hembra-10108175.html
+OBRAMAT Massanassa,,"Cable gland set • 25119424, M16 × 1.5, 4–8 mm, gasket + locknut",10.0,3.9,Chain price only,https://www.obramat.es/productos/prensa-m16-x-1-5mm-4-8mm-25119424.html
+OBRAMAT Massanassa,,"PVC cement • 10492195, Collak PVC-50, 125 ml",1.0,1.65,Chain price only,https://www.obramat.es/productos/adhesivo-pvc-50-presion-125ml-collak-10492195.html
+OBRAMAT Massanassa,,"Neutral silicone • 10906133, Suprasel translucent 280 ml",1.0,2.43,Chain price only,https://www.obramat.es/productos/silicona-neutra-para-juntas-280ml-traslucida-10906133.html
+OBRAMAT Massanassa,,"Black outdoor cable ties • 10052140, Schneider 4.8 × 200 mm, 100 pack",1.0,4.32,Chain price only,https://www.obramat.es/productos/brida-nylon-4-8x200mm-negro-schneider-100-uds-10052140.html
+OBRAMAT Massanassa,,"Electrical tape • 10041892, black 19 mm × 20 m",1.0,0.65,Chain price only,https://www.obramat.es/productos/cinta-aislante-19-mm-x-20-m-negra-10041892.html
+Céspedes Electrónica,,"Probe lead heat shrink • 46091, black 1.2 mm, 2:1, 1.2 m",1.0,1.21,Web stock only,https://www.cespedes.es/spa/item/46091.html
+Céspedes Electrónica,,"Insulating retaining bands • 4117303, 5 mm × 33 m polyimide tape, conditional",1.0,10.5,"Web stock only, conditional",https://www.cespedes.es/spa/item/4117303.html
+Astrafil,,"PETG filament • ASTRAFIL PETG Pure White, 1.75 mm, 1 kg",1.0,18.99,Online price only,https://www.astrafil.com/shop/astrafil-petg-filamento-impresion-3d-1-75mm-222
+EBYTE Authorized Store,A1,E73-2G4M54LP(15),10.0,60.9,"Check variant, quantity, IVA & shipping",https://api.pandafind.app/r/ukUvWm1
+EBYTE Official Store,A2,E80-900M2212S,10.0,84.9,"Check variant, quantity, IVA & shipping",https://api.pandafind.app/r/MtkWniR
+Inicio HOM3 Store,PV,A5YD 2W 6V,10.0,28.1,"Check variant, quantity, IVA & shipping",https://api.pandafind.app/r/nHBpFYi
+Inicio HOM3 Store,,Panel delivery,1.0,2.7,Assumed once,https://api.pandafind.app/r/nHBpFYi
+NKON,,EVE INR18650-33VA,10.0,17.2,"Candidate. Dispatch expected 11 February 2027, confirm before purchase",https://www.nkon.nl/es/eve-inr18650-33va-3300mah-10a.html
+NKON,,Cell shipment,1.0,8.05,Legacy carriage placeholder. Requote,https://www.nkon.nl/es/eve-inr18650-33va-3300mah-10a.html
+JLCPCB,,Bare ENIG two-layer PCB,10.0,28.9916,"Estimate from earlier 20 x 194 design, requote MT1-E",https://jlcpcb.com/quote
+JLCPCB,,Frameless top stencil,1.0,3.5211,"Estimate from earlier 20 x 194 design, requote MT1-E",https://jlcpcb.com/quote
+JLCPCB,,Direct Line Spain,1.0,11.0473,"Estimate from earlier 20 x 194 design, requote MT1-E",https://jlcpcb.com/quote
+DigiKey,U1,BQ25186DLHR,10.0,19.8561,CHECK STOCK,https://www.digikey.es/es/products/detail/texas-instruments/BQ25186DLHR/26251038
+DigiKey,U2,TPS7A2033PDBVR,10.0,2.5894,CHECK STOCK,https://www.digikey.es/en/products/detail/texas-instruments/TPS7A2033PDBVR/13566866
+DigiKey,C4,CL31B106KAHNFNE,10.0,1.5488,Check effective C,https://www.digikey.es/es/products/detail/samsung-electro-mechanics/CL31B106KAHNFNE/3888758
+DigiKey,"C5,C7,C8,C11",CL21A475KBQNNNE,50.0,6.5582,Bench selection,https://www.digikey.es/es/products/detail/samsung-electro-mechanics/CL21A475KBQNNNE/3889334
+DigiKey,C6,CL31B475KBHNFNE,10.0,2.1175,Check effective C,https://www.digikey.es/es/products/detail/samsung-electro-mechanics/CL31B475KBHNFNE/3891265
+DigiKey,"R1,R2,R42",RT0805BRE0710KL,30.0,5.2998,DE EUR PROXY,https://www.digikey.es/en/products/detail/yageo/RT0805BRE0710KL/1076116
+DigiKey,R9,MCU0805MD2004BP500,10.0,2.6983,Bench selection,https://www.digikey.es/en/products/detail/vishay/MCU0805MD2004BP500/15792281
+DigiKey,R10,CRT0805-BY-1004ELF,10.0,1.1011,Bench selection,https://www.digikey.es/es/products/detail/bourns-inc/CRT0805-BY-1004ELF/1775024
+DigiKey,"R11,R41",RT0805DRD0747KL,20.0,0.9922,ES INDEX,https://www.digikey.es/en/products/detail/yageo/RT0805DRD0747KL/6129166
+DigiKey,C12,CL31A226MPHNNNE,10.0,3.5816,ES INDEX,https://www.digikey.es/es/products/detail/samsung-electro-mechanics/CL31A226MPHNNNE/3888709
+DigiKey,F1,JB12F1001R,10.0,1.0769,HOLD QUALIFICATION,https://www.digikey.es/en/products/detail/yageo/JB12F1001R/25905677
+DigiKey,Q4,"BSS138BK,215",10.0,1.3915,CHECK STOCK,https://www.digikey.es/es/products/detail/nexperia-usa-inc/BSS138BK-215/2779825
+DigiKey,D4,"BZX384-C3V9,115",10.0,1.1858,CHECK STOCK,https://www.digikey.es/es/products/detail/nexperia-usa-inc/BZX384-C3V9-115/2531572
+DigiKey,R40,RC0805FR-074K7L,10.0,0.3509,DE EUR PROXY,https://www.digikey.es/es/products/detail/yageo/RC0805FR-074K7L/727929
+DigiKey,RN1,YC164-FR-07100RL,12.0,0.78408,ES INDEX,https://www.digikey.es/en/products/detail/yageo/YC164-FR-07100RL/2827629
+DigiKey,BT1,1017-1,20.0,5.324,ES PRICE CEILING,https://www.digikey.es/es/products/detail/keystone-electronics/1017-1/4499386
+DigiKey,TH1,NRSE104F3950B1F,10.0,3.4606,Bench selection,https://www.digikey.es/en/products/detail/eaton-electronics-division/NRSE104F3950B1F/16908931
+DigiKey,Coax,UFL-2LPA-068Y2T-A-200,5.0,10.406,CHECK FIT,https://www.digikey.es/es/products/detail/hirose-electric-co-ltd/UFL-2LPA-068Y2T-A-200/21316976
+DigiKey,Solder,NC2SWLF.031 0.5OZ,1.0,2.8919,CONSUMABLE,https://www.digikey.es/es/products/detail/chip-quik-inc/NC2SWLF-031-0-5OZ/13531431
+Printer,,Electricity (kWh),10.0,2.5,Assumption,
+DigiKey,U3,BQ29737DSER,10.0,4.1745,TI ACTIVE. DigiKey ES cut tape 296-BQ29737DSERCT-ND. 3394 indexed,https://www.digikey.es/en/products/detail/texas-instruments/BQ29737DSER/15857193
+LCSC,Q3,HXY 8205A C5148694,10.0,0.922601,Regular price. TSSOP-8. Require exact pin map and pulse qualification,https://www.lcsc.com/product-image/C5148694.html
+LCSC,R20,0805W8F3300T5E,100.0,0.331131,"330 ohm 1%, whole pack",https://www.lcsc.com/product-image/C17630.html
+LCSC,R22,0805W8F2201T5E,100.0,0.399641,"2.2k 1%, whole pack",https://www.lcsc.com/product-image/C17520.html?whichImg=0
+LCSC,R23,JER2512F3R120,10,0.880353,120mΩ ±1% 3W 2512 C49164917. $0.0771 at five. Original conversion convention. Pulse qualification pending,https://www.lcsc.com/product-image/C49164917.html
+LCSC,R24 R25,0805W8F5104T5E,100.0,0.490988,"5.1M, two gate bleeds, whole pack",https://www.lcsc.com/product-image/C26114.html?whichImg=0
+DigiKey,C9 C10 C13 C21,CL21B104KBCNNNC,50.0,1.6577,"C9 C10 C13 C21, 40 placements. Allocate 1/4 of 50-pack incl spare share",https://www.digikey.es/es/products/detail/samsung-electro-mechanics/CL21B104KBCNNNC/3886661
+Assumption,,"Local wire, M3 fasteners and antenna material",,15.0,"Includes TH1 extension and insulation, not quoted",
+Assumption,,Remaining materials incl sensor tape and seals,,15.0,"Includes key bonding, liner, separators and weatherproofing, not quoted",
+Assumption,,Existing fee reserve,,30.25,Previous allowance,
+DigiKey,D1,B140-13-F,10,2.0207,10 at €0.167 excluding IVA. 21% allowance,https://www.digikey.es/es/products/detail/diodes-incorporated/B140-13-F/814934
+DigiKey,Paste,NC191SNL15,1,13.4189,"Drop this line only if fresh paste is shared. Earlier price, check storage and shipment",https://www.digikey.es/es/products/detail/chip-quik-inc/NC191SNL15/11480380

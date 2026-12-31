@@ -1,0 +1,24 @@
+beam size [106.96 115.1   12.  ] solid grams 29.155
+rail size [147.2  24.8   8.3] solid grams 8.916
+saddle size [19.   19.04 28.6 ] solid grams 8.967
+service size [34.5  36.52 66.8 ] solid grams 13.29
+coupon size [16.  10.6  8.3] solid grams 0.944
+keytest size [20.  24.8  8.3] solid grams 1.638
+Old / new external solid grams 180.13 / 69.24. Inside 24.04. Total 93.29.
+10 sets + 2 coupons once, with 10 percent overhead, g 1029.0
+Tie at 77 mm, loop 112.0 mm
+Tie at 139 mm, loop 112.0 mm
+Tie at 36.5 mm, loop 117.7 mm
+Tie at 53.5 mm, loop 117.7 mm
+Tie at 45 mm, loop 117.7 mm
+Tie at 181.5 mm, loop 117.7 mm
+Tie at 198.5 mm, loop 117.7 mm
+Tie at 190 mm, loop 117.7 mm
+Cable external mm, min. radius 375.7 41.58
+296 pairs checked. Cap, tube, gland nut and cable/terminal are intended interfaces.
+12 extreme offsets, 32 rail slide positions, 17 seating positions. Three oversize controls rejected.
+Cap withdrawal mm 0 intercepted False
+Cap withdrawal mm 0.35 intercepted False
+Cap withdrawal mm 0.85 intercepted True
+Cap withdrawal mm 1.2 intercepted True
+Failures: 0

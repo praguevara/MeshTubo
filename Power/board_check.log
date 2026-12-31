@@ -1,0 +1,11 @@
+PASS 20 power/interface nets by pad identity incl. two rail subsets. U3 pin 1 NC. No RAW_P vias. C30 DNP, no paste, omitted from position file by footprint attribute.
+This tests labels only. Copper continuity requires filled-zone DRC and manufactured inspection.
+PANEL all segment squares 209.4 track mOhm proxy 35um@20C, 30um@70C 103.14 143.98 via_count 1
+PV all segment squares 109.75 track mOhm proxy 35um@20C, 30um@70C 54.06 75.46 via_count 2
+RAW_P all segment squares 9.16 track mOhm proxy 35um@20C, 30um@70C 4.51 6.3 via_count 0
+BAT all segment squares 107.61 track mOhm proxy 35um@20C, 30um@70C 53.0 73.99 via_count 3
+CELL_N all segment squares 144.84 track mOhm proxy 35um@20C, 30um@70C 71.34 99.59 via_count 4
+PR_S2 all segment squares 22.61 track mOhm proxy 35um@20C, 30um@70C 11.14 15.55 via_count 0
+PR_D all segment squares 19.68 track mOhm proxy 35um@20C, 30um@70C 9.69 13.53 via_count 0
+PR_BATT all segment squares 100.69 track mOhm proxy 35um@20C, 30um@70C 49.6 69.23 via_count 2
+probe_points.csv gives front-view KiCad coordinates. Verify fixture access, use isolated probing.

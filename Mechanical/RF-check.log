@@ -1,0 +1,12 @@
+A1 E73 perimeter 36/36. A2 24 castellations and 9 GND27 lands. RN1 mapping as expected.
+A1 central GND 37 (1.94, 0.9, 1.2, 1.2) paste square 0.95
+A1 central GND 38 (3.33, 0.9, 1.2, 1.2) paste square 0.95
+A1 central GND 39 (3.34, -0.52, 1.2, 1.2) paste square 0.95
+A1 central GND 40 (1.93, -0.52, 1.2, 1.2) paste square 0.95
+BLE 6.3 × 20 mm both layers copper mm² 0.0
+A2 core front non-ground mm² 0.0 GND % 100.0
+A2 inter-land front non-ground mm² 0.0 GND % 99.0124
+SPI XY mm 87.95 opposing GND % 78.162 same net % 19.102 other net % 0.0
+SPI bottom beneath A2 inter-land region mm 29.852
+Pre-drill polygon screen with rectangular pad bounds. No field or transmission simulation.
+Paste Gerber checked against 40 A1 and 33 A2 apertures. D1 at 2.5 × 1.7. No C30 flashes.

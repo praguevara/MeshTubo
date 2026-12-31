@@ -1,0 +1,44 @@
+cc (Debian 14.2.0-19) 14.2.0
+PASS STOP 0x85, RUN 0x25 (100 mA), nominal 10% taper, 12 h + 2XTMR, TS automatic.
+PASS 128 charge, ILIM, DPM and thermal-regulation combinations, no self-pause or new writes. Mask drift latches off.
+PASS 504 charger resets around boot, arm, steady run, hold and setpoint changes, immediate PG veto assumed.
+NEGATIVE CONTROL Without PG veto, held PERMIT and reset registers permit current.
+PASS 158 arm positions x PV, hot/cold, COOL, IRQ-only and timer. Four recover after fresh 60 s, timer stays latched.
+PASS boot WARM vs post-config WARM, stale 11 s gap + recovery, duplicate clock, slow transaction, RC flag and 24 h simultaneous hard latch.
+PASS 65,536 STAT0/1 combinations from enabled state.
+PASS 2,502 target cases, two 14-day histories, delayed first sample, minute dip, expiry, 4200/4100 hold, 4.20 V allowlist and default inhibition.
+PASS low-BAT exclusion, dropped SYS_MODE and failed load challenge, load-shed hysteresis.
+Testing ZephCore C++ excerpts against board_init.c and mock Zephyr calls
+PASS radio patch branches, cancellation, busy retry, hysteretic return and TX deny.
+PASS inhibited boot, 11 board channels + base battery and die temperature, guest/mask filtering, stale at 10 s.
+PASS simulated IRQ, software deadline, 11 s gap + recovery, RX hysteresis, TX veto.
+PASS I2C failure, ADC failure, gate mismatch, reset, drift, wrong ID, absent bus.
+PASS 2 x 120,961 board samples via ADC, command generation and C++ telemetry. 4.20 V only after a full week with a retained low.
+Testing ZephtaCore C++ excerpts against board_init.c and mock Zephyr calls
+PASS radio patch branches, cancellation, busy retry, hysteretic return and TX deny.
+PASS inhibited boot, 11 board channels + base battery and die temperature, guest/mask filtering, stale at 10 s.
+PASS simulated IRQ, software deadline, 11 s gap + recovery, RX hysteresis, TX veto.
+PASS I2C failure, ADC failure, gate mismatch, reset, drift, wrong ID, absent bus.
+PASS 2 x 120,961 board samples via ADC, command generation and C++ telemetry. 4.20 V only after a full week with a retained low.
+PASS STOP 0x85, RUN 0x23 (80 mA), nominal 10% taper, 12 h + 2XTMR, TS automatic.
+PASS 128 charge, ILIM, DPM and thermal-regulation combinations, no self-pause or new writes. Mask drift latches off.
+PASS 504 charger resets around boot, arm, steady run, hold and setpoint changes, immediate PG veto assumed.
+NEGATIVE CONTROL Without PG veto, held PERMIT and reset registers permit current.
+PASS 158 arm positions x PV, hot/cold, COOL, IRQ-only and timer. Four recover after fresh 60 s, timer stays latched.
+PASS boot WARM vs post-config WARM, stale 11 s gap + recovery, duplicate clock, slow transaction, RC flag and 24 h simultaneous hard latch.
+PASS 65,536 STAT0/1 combinations from enabled state.
+PASS 2,502 target cases, two 14-day histories, delayed first sample, minute dip, expiry, 4200/4100 hold, 4.20 V allowlist and default inhibition.
+PASS low-BAT exclusion, dropped SYS_MODE and failed load challenge, load-shed hysteresis.
+Testing ZephCore C++ excerpts against board_init.c and mock Zephyr calls
+PASS radio patch branches, cancellation, busy retry, hysteretic return and TX deny.
+PASS inhibited boot, 11 board channels + base battery and die temperature, guest/mask filtering, stale at 10 s.
+PASS simulated IRQ, software deadline, 11 s gap + recovery, RX hysteresis, TX veto.
+PASS I2C failure, ADC failure, gate mismatch, reset, drift, wrong ID, absent bus.
+PASS 2 x 120,961 board samples via ADC, command generation and C++ telemetry. 4.20 V only after a full week with a retained low.
+Testing ZephtaCore C++ excerpts against board_init.c and mock Zephyr calls
+PASS radio patch branches, cancellation, busy retry, hysteretic return and TX deny.
+PASS inhibited boot, 11 board channels + base battery and die temperature, guest/mask filtering, stale at 10 s.
+PASS simulated IRQ, software deadline, 11 s gap + recovery, RX hysteresis, TX veto.
+PASS I2C failure, ADC failure, gate mismatch, reset, drift, wrong ID, absent bus.
+PASS 2 x 120,961 board samples via ADC, command generation and C++ telemetry. 4.20 V only after a full week with a retained low.
+PASS 52000 thermal/time checks and ten transition sequences. 4.00 V winter ceiling. Air, wall, reference, contact and load inputs are hypothetical.

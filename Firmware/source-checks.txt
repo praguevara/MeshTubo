@@ -1,0 +1,10 @@
+PASS MT1-E schematic XML net names and DTS source, E73 pins, IRQ, I2C, PERMIT, RN1, E80, service pads, SWD.
+49 manifests, 0 errors
+PASS patch application and source manifest, ZephCore-c35dfe13b83ae2c943dded55d729d19f939f210e.
+49 manifests, 0 errors
+PASS patch application and source manifest, ZephtaCore-927d984a062ea7a6d4b4702ca7cbe0eabd6104c0.
+0.17.1
+.scratch/arm-100.o: ELF 32-bit LSB relocatable, ARM, EABI5 version 1 (SYSV), with debug_info, not stripped
+PASS 100 mA portable controller compile for Cortex-M33. No Zephyr link or physical test.
+.scratch/arm-80.o: ELF 32-bit LSB relocatable, ARM, EABI5 version 1 (SYSV), with debug_info, not stripped
+PASS 80 mA portable controller compile for Cortex-M33. No Zephyr link or physical test.

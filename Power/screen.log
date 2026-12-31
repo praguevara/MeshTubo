@@ -1,0 +1,66 @@
+TH1 cold 6.187 10.636 C
+TH1 cool 10.404 14.865 C
+TH1 cool_release 14.581 19.048 C
+TH1 hot 39.456 44.999 C
+TH1 hot_release 35.468 40.382 C
+TH1 reset_hot 50.673 58.703 C
+End-of-ramp air violations with possible hardware permission 11 of 162 chosen stresses
+1 s source proof, worst bounded hold 322.67 ms with <=220uF, >=2mA drain, <=0.5mA alternate supply
+active_no_PB 12.272 uA illustrative U3+bleeds+divider+U1 subtotal / balance to 10 uA -2.272
+shutdown_typ 8.287 uA illustrative U3+bleeds+divider+U1 subtotal / balance to 10 uA 1.713
+ship 13.272 uA illustrative U3+bleeds+divider+U1 subtotal / balance to 10 uA -3.272
+load 15 mA first rest V covering all sampled radio voltage corners 3.2 min OCD margin mV 80.72
+load 200 mA first rest V covering all sampled radio voltage corners 3.45 min OCD margin mV 28.0
+load 300 mA first rest V covering all sampled radio voltage corners 3.55 min OCD margin mV -0.5
+4.20 V setting, static high 4221 mV. Earliest OVP gap 9 mV. Latest illustrative +20 mV/s, no overshoot 4296.41 mV
+U1 thermal at panel 6 V, drop 0.25 V, charge A 0.088 hottest proxy 69.01 C before thermal regulation
+U1 thermal at panel 6 V, drop 0.25 V, charge A 0.11 hottest proxy 74.53 C before thermal regulation
+U1 thermal at panel 9 V, drop 0.25 V, charge A 0.088 hottest proxy 100.67 C before thermal regulation
+U1 thermal at panel 9 V, drop 0.25 V, charge A 0.11 hottest proxy 112.95 C before thermal regulation
+U1 thermal at panel 12 V, drop 0.25 V, charge A 0.088 hottest proxy 132.32 C before thermal regulation
+U1 thermal at panel 12 V, drop 0.25 V, charge A 0.11 hottest proxy 151.37 C before thermal regulation
+/CE min margin <=100uA leakage 67.92 uA. Negative controls failed as intended.
+Fault 375 us timer, rows 3960 peak A 15.273 I2t A2s 0.2041 shunt mJ 23.75 single FET load-line max W 16.96
+  alarms, COUT<2.5 V 1679 U3 BAT-VM<1.5 V 1197 rebound>0.3 V 1650 I2t>=0.095 88
+Fault 19200 us timer, rows 2640 peak A 2.696 I2t A2s 0.1432 shunt mJ 16.46 single FET load-line max W 2.51
+  alarms, COUT<2.5 V 234 U3 BAT-VM<1.5 V 0 rebound>0.3 V 72 I2t>=0.095 92
+counterfactual C21 0.05 uF. min supply, max rebound, count 0.408 1.518 1056
+counterfactual C21 0.1 uF. min supply, max rebound, count 0.411 1.518 1053
+counterfactual C21 1 uF. min supply, max rebound, count 0.53 1.411 865
+counterfactual C21 2.2 uF. min supply, max rebound, count 0.743 1.063 542
+counterfactual C21 4.7 uF. min supply, max rebound, count 0.826 0.655 155
+counterfactual C21 10 uF. min supply, max rebound, count 0.881 0.354 8
+Illustrative sustained 0.5 A shunt heating 0.031 W. No timed opening credit.
+Illustrative sustained 1 A shunt heating 0.125 W. No timed opening credit.
+Illustrative sustained 2 A shunt heating 0.5 W. No timed opening credit.
+Illustrative sustained 5 A shunt heating 3.125 W. No timed opening credit.
+D1 minimum modeled headroom relative to 4.635V, 6V loaded source 0.583 V
+C9 120 nF divider settling. 1s fractional residual 4.22e-06  excluding acquisition current and leakage
+Charge profile 80 mA R23 100 mOhm extended path margin 11.68 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 100 mA R23 100 mOhm extended path margin 5.85 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 120 mA R23 100 mOhm extended path margin 0.02 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 150 mA R23 100 mOhm extended path margin -8.725 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 200 mA R23 100 mOhm extended path margin -23.3 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 80 mA R23 120 mOhm extended path margin 9.92 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 100 mA R23 120 mOhm extended path margin 3.65 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 120 mA R23 120 mOhm extended path margin -2.62 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 150 mA R23 120 mOhm extended path margin -12.025 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 200 mA R23 120 mOhm extended path margin -27.7 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 80 mA R23 150 mOhm extended path margin 7.28 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 100 mA R23 150 mOhm extended path margin 0.35 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 120 mA R23 150 mOhm extended path margin -6.58 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 150 mA R23 150 mOhm extended path margin -16.975 mV to 35mV comparator. Excludes Vminus bias.
+Charge profile 200 mA R23 150 mOhm extended path margin -34.3 mV to 35mV comparator. Excludes Vminus bias.
+VM study 0 nF, RCs 33 0.0 us, release >0.3 count 1722 forced step largest positive differential V 4.2
+VM study 0 nF, RCs 39.996 0.0 us, release >0.3 count 1718 forced step largest positive differential V 4.2
+VM study 0 nF, RCs 26.136 0.0 us, release >0.3 count 1723 forced step largest positive differential V 4.2
+VM study 15 nF, RCs 33 33.0 us, release >0.3 count 0 forced step largest positive differential V 0
+VM study 15 nF, RCs 39.996 26.136 us, release >0.3 count 0 forced step largest positive differential V 0.652
+VM study 15 nF, RCs 26.136 39.996 us, release >0.3 count 0 forced step largest positive differential V 0.652
+VM study 22 nF, RCs 33 48.4 us, release >0.3 count 0 forced step largest positive differential V 0.588
+VM study 22 nF, RCs 39.996 38.333 us, release >0.3 count 0 forced step largest positive differential V 0.066
+VM study 22 nF, RCs 26.136 58.661 us, release >0.3 count 0 forced step largest positive differential V 1.216
+VM study 33 nF, RCs 33 72.6 us, release >0.3 count 0 forced step largest positive differential V 1.188
+VM study 33 nF, RCs 39.996 57.499 us, release >0.3 count 0 forced step largest positive differential V 0.558
+VM study 33 nF, RCs 26.136 87.991 us, release >0.3 count 0 forced step largest positive differential V 1.768
+COMPUTATION COMPLETE. No hardware passes assigned. Independent bench evidence required.

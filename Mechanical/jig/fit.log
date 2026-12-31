@@ -1,0 +1,10 @@
+Gauge size mm [107.    20.     3.45] volume mm3 6391.354196687039 total solid mass at 1.27g/cm3 8.11701982979254
+Installed J pole bounds [[225.25  -3.75  -0.75]
+ [476.     3.75   0.75]]
+Coordinate shift [-226,0,2.95] mm
+[0, 0, 0] 0.0 mm3 intersected
+[0, 0.1, 0] 0.0 mm3 intersected
+[0, -0.1, 0] 0.0 mm3 intersected
+[0, 0.25, 0] 7.848602695840216 mm3 intersected
+[0, -0.25, 0] 7.8483713044582215 mm3 intersected
+[-0.25, 0, 0] 0.24390520608220723 mm3 intersected

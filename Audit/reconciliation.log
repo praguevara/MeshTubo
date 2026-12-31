@@ -1,0 +1,14 @@
+Ten-unit planning estimate EUR 464.67 / node EUR 46.47 / remaining EUR 35.33
+26 review gates, 19 planned bench tests, 6600 electrical stress rows
+valencia 1296
+locations 1242
+winter 2340
+bearing 3600
+seasonal 108
+S45 100 {'A Coruna': 52.24, 'Lugo': 18.8, 'Valencia': 99.43}
+S45 150 {'A Coruna': 56.13, 'Lugo': 21.62, 'Valencia': 99.7}
+S45 guard50 {'A Coruna': 99.04, 'Lugo': 68.35, 'Valencia': 100.0}
+A Coruna fitted bearing 240 validation percent vs south 75.0354 59.4408
+Lugo fitted bearing 240 validation percent vs south 43.4797 22.5348
+Valencia fitted bearing 135 validation percent vs south 99.5069 98.8544
+Numeric cross-checks complete. No physical or procurement tests are marked passed.
