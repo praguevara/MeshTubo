@@ -68,12 +68,14 @@ Black PETG works for every part. Dry it first. Do not use carbon-fibre PETG near
 
 | Part | Walls and infill | Brim |
 |---|---|---|
-| `standoff` | 5 walls, 40 % | None |
-| `panel-holder-*` | 4 walls, 40 % | 5 mm |
+| `standoff` | 5 walls, 15 % | None |
+| `panel-holder-*` | 4 walls, 15 % | 5 mm |
 | `frame-battery`, `frame-tray` | 4 walls, 100 % | 5 mm, outside only |
-| `frame-mast` | 3 walls, 25 % | Only at the four corners |
+| `frame-mast` | 3 walls, 15 % | Only at the four corners |
 | Rings | 3 walls, 100 % | None |
-| Caps, `test-ring` | 4 walls, 25 % | None |
+| Caps, `test-ring` | 4 walls, 15 % | None |
+
+The walls do the work: most parts are thinner than their walls, so more infill adds almost nothing. Keep 100 % on the battery clip, the tray and the rings, which have small springs.
 
 Use a 0.4 mm nozzle, 0.2 mm layers, 235-245 °C, bed at 80 °C, little fan, and slow outer walls (25-30 mm/s) for strong layers. Set elephant-foot compensation to 0.2 mm. Print every part as supplied, with no supports. The mast is 181 mm long. The panel holder stands 162 mm tall on a 70 × 60 mm base.
 
