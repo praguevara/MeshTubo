@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/user/MeshTubo/MT3/MT3.kicad_sch</source>
-    <date>2026-12-31T11:24:12</date>
+    <date>2026-12-31T15:18:55</date>
     <tool>Eeschema 10.0.9-10.0.9~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -698,18 +698,18 @@
       </units>
     </comp>
     <comp ref="R3">
-      <value>150k</value>
+      <value>100k</value>
       <footprint>MT3:R_0805</footprint>
       <fields>
-        <field name="LCSC">C17470</field>
-        <field name="MPN">0805W8F1503T5E</field>
+        <field name="LCSC">C149504</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">MT3:R_0805</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="MT3" part="R" description="Resistor"/>
-      <property name="LCSC" value="C17470"/>
-      <property name="MPN" value="0805W8F1503T5E"/>
+      <property name="LCSC" value="C149504"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="MT3"/>
       <property name="Sheetfile" value="MT3.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>

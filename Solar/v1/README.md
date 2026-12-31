@@ -6,14 +6,15 @@ Ten winters (November to February, 2015 to 2024) of hourly ERA5 weather, in one-
 
 | Site | Open sky | Half the light | A third of the light |
 |---|---|---|---|
-| Valencia, Barcelona, Sevilla, Lleida | 0, 70 % or more | 0, 63 % or more | 0, 39 % or more |
-| Madrid | 0, 71 % | 0, 32 % | 1 |
+| Valencia, Barcelona, Sevilla, Lleida | 0, 71 % or more | 0, 63 % or more | 0, 39 % or more |
+| Madrid | 0, 72 % | 0, 33 % | 0, 8 % |
 | A Coruña | 0, 65 % | 0, 12 % | 8 |
-| Lugo | 0, 47 % | 3 | 9 |
-| Burgos | 0, 40 % | 1 | 10 |
-| Navacerrada | 1 | 10 | 10 |
+| Lugo | 0, 47 % | 2 | 9 |
+| Burgos | 0, 66 % | 1 | 8 |
+| Navacerrada | 1 | 5 | 10 |
 
-- **Cold hills:** the charger stops near 1 °C and only restarts near 5.6 °C. A grey pipe instead of white, or R3 at 100k instead of 150k, fixes most of this. Both together leave Navacerrada at 45 % or more in open sky. With R3 at 100k charging stops near −1.3 °C and restarts near 3.8 °C. The worst parts would stop near −3.6 °C, below the 0 °C limit in most cell datasheets.
+- **Cold hills:** R3 is 100k, so charging stops near −1.3 °C and restarts near 3.8 °C. The worst parts would stop near −3.6 °C, below the 0 °C limit in most cell datasheets. With the earlier 150k (0.8 and 5.6 °C), Burgos fell to 40 % in open sky and Navacerrada's worst winter lost 417 hours instead of 133.
+- **Mountains:** use grey pipe. It keeps Navacerrada at 45 % or more in open sky.
 - **Hot sites:** keep the pipe white. Grey raises the hottest cell in Sevilla from 48 to 59 °C.
 - **Shade:** a 3 W panel is the fix. It does not fit the present bracket design unchanged.
 - **Direction:** south-east is fine. North does not work.

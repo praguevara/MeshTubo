@@ -1,6 +1,6 @@
 # MeshTubo v1.0 board
 
-A fresh start for the board: LR2021 radio, nRF54L15 processor, and a charger set by resistors. 20 × 100 mm, two layers, parts on one side. **Draft layout under review: do not order it yet.**
+A fresh start for the board: LR2021 radio, nRF54L15 processor, and a charger set by resistors. 20 × 100 mm, two layers, parts on one side. **All checks pass, but no board has been built yet.** Test one complete node before soldering the rest.
 
 ![Schematic](schematic.png)
 
@@ -11,7 +11,7 @@ Open `MT3.kicad_pro` in KiCad, or read [`Schematic.pdf`](Schematic.pdf). Parts a
 | Block | Choice | Why |
 |---|---|---|
 | Charger | BQ25185. R1 sets 4.05 V, R2 sets 200 mA | Charging never depends on firmware |
-| Cold limit | R3 beside the thermistor | Charging stops near 1 °C, not 4.6 °C |
+| Cold limit | R3 beside the thermistor | Charging stops near −1.3 °C and restarts near 3.8 °C |
 | Protection | XB5353A, one chip with visible legs | Cuts off at 4.30 V, 2.4 V, 3 A or a short |
 | Radio | Same pins as MT1-E and MT2-A | The radio firmware carries over |
 | Programming | J3: SWD and UART | The processor has no USB. Use a debug probe, or a 3.3 V serial adapter once firmware is on it. **Power the board from the cell while programming**, and use J3 3V3 only as the probe's voltage reference |

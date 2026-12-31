@@ -7,7 +7,7 @@ HERE=Path(__file__).resolve().parent; OUT=HERE/'jlcpcb'; OUT.mkdir(exist_ok=True
 # JLCPCB's library draws these parts turned from KiCad's zero. Degrees, then centre in footprint mm.
 # Found by matching pad numbers and outlines with their library on 2026-12-31. Check again if a code changes.
 FIX={'C19725033':(270,0,0),'C2862740':(180,0,0),'C80628':(180,0,0),'C157931':(180,1.25,0),'C173752':(180,1,0)}
-SAME={'C15850','C49678','C2480','C136345','C2763614','C17855','C136838','C4310','C17470','C17408','C26112','C17514','C17713'}
+SAME={'C15850','C49678','C2480','C136345','C2763614','C17855','C136838','C4310','C149504','C17408','C26112','C17514','C17713'}
 b=pcbnew.LoadBoard(str(HERE/'MT3.kicad_pcb')); fp={f.GetReference():f for f in b.GetFootprints()}
 bom=[];pos=[]
 for r in csv.DictReader(open(HERE/'BOM.csv')):
