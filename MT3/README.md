@@ -39,6 +39,17 @@ The panel plug is a larger JST XH, so the two cannot be swapped.
 - Charger and protector pins match their datasheets.
 - LCSC part codes and prices were looked up on 2026-12-31.
 
+## Buying ten
+
+About €45 a node, plus filament and solder paste. See [`cost.csv`](cost.csv) for what is live and what is estimated.
+
+- **Let JLCPCB fit the small parts** (Economic assembly, ENIG, panel not needed). Buying them apart costs about the same, because parcels up to €150 now pay €3 duty and a €2 fee for each category of part.
+- **Solder the two radio modules yourself.** JLCPCB has neither in stock, and the E80 needs its dearer Standard service.
+- **Processor module:** E73-2G4M54LP(15) is sold out. The E73-2G4M54LP(10) has the same size, and Ebyte lists the same signal on every pin this board uses. It has 192 KB of memory instead of 256 KB, and 1012 KB of storage instead of 1524 KB. Do not buy the LX versions: they are a different size.
+- **Buying R5 yourself:** C26112 may be sold out at LCSC. C114532 has the same value and size.
+
+Checked on 31 December 2026.
+
 ## Simulated
 
 None of this has been measured yet.
@@ -54,5 +65,6 @@ Not simulated: noise inside the modules, transmitter harmonics, static discharge
 
 - Firmware for the new charger. The old firmware expects the BQ25186.
 - Firmware must stop transmitting below 3.2 V at the cell. In simulation, transmitting below about 3.1 V trips the charger's cutoff and resets the processor.
-- Fresh prices for the modules, panel and board.
+- A logged-in JLCPCB quote, and a current panel price.
+- Build the firmware for the smaller memory of the LP(10) module.
 - XB5353A must be tested for recovery from a flat cell, and for radio transmit peaks, on the first board.
