@@ -1,4 +1,8 @@
-# MeshTubo v1.0 · MT1-E · bench engineering package
+# MeshTubo
+
+**The current board is v1.0, in [`MT3/`](MT3/README.md). Order only the files in [`MT3/jlcpcb/`](MT3/jlcpcb/).** Everything below describes the older MT1-E board, kept for reference.
+
+## Older board: MT1-E bench engineering package
 
 **Hold production and real-cell use.** The current data set is for CAD inspection, dry fit and controlled battery-emulator validation. No board, cell, assembly or installation was ordered or physically tested. The older MAX17303/E54 plots and stencil are incompatible.
 
