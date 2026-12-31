@@ -1,184 +1,256 @@
 site,case,light,winters_with_outage,worst_winter_h,lowest_charge_pct,hottest_cell_C
-A Coruna,"normal, 11 mA",1.0,0,0,65,37.9
-A Coruna,"normal, 11 mA",0.5,0,0,12,35.8
-A Coruna,"normal, 11 mA",0.35,8,851,1,35.1
-A Coruna,"normal, 11 mA",0.25,10,1987,1,34.7
-Lugo,"normal, 11 mA",1.0,0,0,47,39.9
-Lugo,"normal, 11 mA",0.5,2,88,1,38.1
-Lugo,"normal, 11 mA",0.35,9,882,1,37.6
-Lugo,"normal, 11 mA",0.25,10,2016,1,37.2
-Burgos,"normal, 11 mA",1.0,0,0,66,43.7
-Burgos,"normal, 11 mA",0.5,1,41,1,41.2
-Burgos,"normal, 11 mA",0.35,8,747,1,40.4
-Burgos,"normal, 11 mA",0.25,10,1934,1,39.9
-Navacerrada,"normal, 11 mA",1.0,1,133,1,37.1
-Navacerrada,"normal, 11 mA",0.5,5,572,0,34.0
-Navacerrada,"normal, 11 mA",0.35,10,925,0,33.3
-Navacerrada,"normal, 11 mA",0.25,10,2051,0,33.0
-Madrid,"normal, 11 mA",1.0,0,0,72,45.8
-Madrid,"normal, 11 mA",0.5,0,0,33,42.4
-Madrid,"normal, 11 mA",0.35,0,0,8,41.9
-Madrid,"normal, 11 mA",0.25,10,1462,1,41.6
-Lleida,"normal, 11 mA",1.0,0,0,76,48.2
-Lleida,"normal, 11 mA",0.5,0,0,69,45.7
-Lleida,"normal, 11 mA",0.35,0,0,59,44.9
-Lleida,"normal, 11 mA",0.25,10,1082,1,44.4
-Barcelona,"normal, 11 mA",1.0,0,0,78,39.2
-Barcelona,"normal, 11 mA",0.5,0,0,72,36.7
-Barcelona,"normal, 11 mA",0.35,0,0,59,36.4
-Barcelona,"normal, 11 mA",0.25,10,1190,1,36.2
-Valencia,"normal, 11 mA",1.0,0,0,74,47.5
-Valencia,"normal, 11 mA",0.5,0,0,63,45.2
-Valencia,"normal, 11 mA",0.35,0,0,39,44.5
-Valencia,"normal, 11 mA",0.25,10,754,1,44.1
-Sevilla,"normal, 11 mA",1.0,0,0,71,48.2
-Sevilla,"normal, 11 mA",0.5,0,0,64,45.7
-Sevilla,"normal, 11 mA",0.35,0,0,57,45.0
-Sevilla,"normal, 11 mA",0.25,9,858,1,44.6
-A Coruna,"quiet, 8.5 mA",1.0,0,0,75,37.9
-A Coruna,"quiet, 8.5 mA",0.5,0,0,61,35.8
-A Coruna,"quiet, 8.5 mA",0.35,0,0,9,35.1
-A Coruna,"quiet, 8.5 mA",0.25,9,1478,1,34.7
-Lugo,"quiet, 8.5 mA",1.0,0,0,61,39.9
-Lugo,"quiet, 8.5 mA",0.5,0,0,48,38.1
-Lugo,"quiet, 8.5 mA",0.35,2,86,1,37.6
-Lugo,"quiet, 8.5 mA",0.25,9,1454,1,37.2
-Burgos,"quiet, 8.5 mA",1.0,0,0,74,43.7
-Burgos,"quiet, 8.5 mA",0.5,0,0,54,41.2
-Burgos,"quiet, 8.5 mA",0.35,1,69,1,40.4
-Burgos,"quiet, 8.5 mA",0.25,9,877,1,39.9
-Navacerrada,"quiet, 8.5 mA",1.0,0,0,12,37.1
-Navacerrada,"quiet, 8.5 mA",0.5,1,243,1,34.0
-Navacerrada,"quiet, 8.5 mA",0.35,5,516,0,33.3
-Navacerrada,"quiet, 8.5 mA",0.25,10,912,0,33.0
-Madrid,"quiet, 8.5 mA",1.0,0,0,77,45.8
-Madrid,"quiet, 8.5 mA",0.5,0,0,57,42.4
-Madrid,"quiet, 8.5 mA",0.35,0,0,41,41.9
-Madrid,"quiet, 8.5 mA",0.25,0,0,9,41.6
-Lleida,"quiet, 8.5 mA",1.0,0,0,81,48.2
-Lleida,"quiet, 8.5 mA",0.5,0,0,74,45.7
-Lleida,"quiet, 8.5 mA",0.35,0,0,73,44.9
-Lleida,"quiet, 8.5 mA",0.25,0,0,58,44.4
-Barcelona,"quiet, 8.5 mA",1.0,0,0,81,39.2
-Barcelona,"quiet, 8.5 mA",0.5,0,0,78,36.7
-Barcelona,"quiet, 8.5 mA",0.35,0,0,74,36.4
-Barcelona,"quiet, 8.5 mA",0.25,0,0,49,36.2
-Valencia,"quiet, 8.5 mA",1.0,0,0,79,47.5
-Valencia,"quiet, 8.5 mA",0.5,0,0,74,45.2
-Valencia,"quiet, 8.5 mA",0.35,0,0,65,44.5
-Valencia,"quiet, 8.5 mA",0.25,0,0,43,44.1
-Sevilla,"quiet, 8.5 mA",1.0,0,0,77,48.2
-Sevilla,"quiet, 8.5 mA",0.5,0,0,71,45.7
-Sevilla,"quiet, 8.5 mA",0.35,0,0,68,45.0
-Sevilla,"quiet, 8.5 mA",0.25,0,0,49,44.6
-A Coruna,"busy, 15 mA",1.0,0,0,50,37.9
-A Coruna,"busy, 15 mA",0.5,8,725,1,35.8
-A Coruna,"busy, 15 mA",0.35,10,1844,1,35.1
-A Coruna,"busy, 15 mA",0.25,10,2325,1,34.7
-Lugo,"busy, 15 mA",1.0,0,0,23,39.9
-Lugo,"busy, 15 mA",0.5,9,735,1,38.1
-Lugo,"busy, 15 mA",0.35,10,1807,1,37.6
-Lugo,"busy, 15 mA",0.25,10,2274,1,37.2
-Burgos,"busy, 15 mA",1.0,0,0,50,43.7
-Burgos,"busy, 15 mA",0.5,8,655,1,41.2
-Burgos,"busy, 15 mA",0.35,10,1743,1,40.4
-Burgos,"busy, 15 mA",0.25,10,2269,1,39.9
-Navacerrada,"busy, 15 mA",1.0,1,379,1,37.1
-Navacerrada,"busy, 15 mA",0.5,10,1026,0,34.0
-Navacerrada,"busy, 15 mA",0.35,10,1863,0,33.3
-Navacerrada,"busy, 15 mA",0.25,10,2357,0,33.0
-Madrid,"busy, 15 mA",1.0,0,0,47,45.8
-Madrid,"busy, 15 mA",0.5,1,70,1,42.4
-Madrid,"busy, 15 mA",0.35,10,1198,1,41.9
-Madrid,"busy, 15 mA",0.25,10,1979,1,41.6
-Lleida,"busy, 15 mA",1.0,0,0,68,48.2
-Lleida,"busy, 15 mA",0.5,0,0,51,45.7
-Lleida,"busy, 15 mA",0.35,10,766,1,44.9
-Lleida,"busy, 15 mA",0.25,10,1761,1,44.4
-Barcelona,"busy, 15 mA",1.0,0,0,72,39.2
-Barcelona,"busy, 15 mA",0.5,0,0,55,36.7
-Barcelona,"busy, 15 mA",0.35,10,909,1,36.4
-Barcelona,"busy, 15 mA",0.25,10,1831,1,36.2
-Valencia,"busy, 15 mA",1.0,0,0,65,47.5
-Valencia,"busy, 15 mA",0.5,0,0,29,45.2
-Valencia,"busy, 15 mA",0.35,9,577,1,44.5
-Valencia,"busy, 15 mA",0.25,10,1660,1,44.1
-Sevilla,"busy, 15 mA",1.0,0,0,61,48.2
-Sevilla,"busy, 15 mA",0.5,0,0,48,45.7
-Sevilla,"busy, 15 mA",0.35,9,681,1,45.0
-Sevilla,"busy, 15 mA",0.25,10,1725,1,44.6
-A Coruna,"maximum legal transmit, 18.5 mA",1.0,0,0,21,37.9
-A Coruna,"maximum legal transmit, 18.5 mA",0.5,10,1406,1,35.8
-A Coruna,"maximum legal transmit, 18.5 mA",0.35,10,2097,1,35.1
-A Coruna,"maximum legal transmit, 18.5 mA",0.25,10,2420,1,34.7
-Lugo,"maximum legal transmit, 18.5 mA",1.0,3,50,1,39.9
-Lugo,"maximum legal transmit, 18.5 mA",0.5,10,1400,1,38.1
-Lugo,"maximum legal transmit, 18.5 mA",0.35,10,2041,1,37.6
-Lugo,"maximum legal transmit, 18.5 mA",0.25,10,2376,1,37.2
-Burgos,"maximum legal transmit, 18.5 mA",1.0,0,0,26,43.7
-Burgos,"maximum legal transmit, 18.5 mA",0.5,10,1245,1,41.2
-Burgos,"maximum legal transmit, 18.5 mA",0.35,10,1989,1,40.4
-Burgos,"maximum legal transmit, 18.5 mA",0.25,10,2376,1,39.9
-Navacerrada,"maximum legal transmit, 18.5 mA",1.0,6,558,0,37.1
-Navacerrada,"maximum legal transmit, 18.5 mA",0.5,10,1335,0,34.0
-Navacerrada,"maximum legal transmit, 18.5 mA",0.35,10,2119,0,33.3
-Navacerrada,"maximum legal transmit, 18.5 mA",0.25,10,2469,0,33.0
-Madrid,"maximum legal transmit, 18.5 mA",1.0,0,0,13,45.8
-Madrid,"maximum legal transmit, 18.5 mA",0.5,9,500,1,42.4
-Madrid,"maximum legal transmit, 18.5 mA",0.35,10,1611,1,41.9
-Madrid,"maximum legal transmit, 18.5 mA",0.25,10,2134,1,41.6
-Lleida,"maximum legal transmit, 18.5 mA",1.0,0,0,60,48.2
-Lleida,"maximum legal transmit, 18.5 mA",0.5,0,0,9,45.7
-Lleida,"maximum legal transmit, 18.5 mA",0.35,10,1379,1,44.9
-Lleida,"maximum legal transmit, 18.5 mA",0.25,10,1942,1,44.4
-Barcelona,"maximum legal transmit, 18.5 mA",1.0,0,0,65,39.2
-Barcelona,"maximum legal transmit, 18.5 mA",0.5,3,139,1,36.7
-Barcelona,"maximum legal transmit, 18.5 mA",0.35,10,1427,1,36.4
-Barcelona,"maximum legal transmit, 18.5 mA",0.25,10,1998,1,36.2
-Valencia,"maximum legal transmit, 18.5 mA",1.0,0,0,54,47.5
-Valencia,"maximum legal transmit, 18.5 mA",0.5,1,68,1,45.2
-Valencia,"maximum legal transmit, 18.5 mA",0.35,10,1253,1,44.5
-Valencia,"maximum legal transmit, 18.5 mA",0.25,10,1872,1,44.1
-Sevilla,"maximum legal transmit, 18.5 mA",1.0,0,0,51,48.2
-Sevilla,"maximum legal transmit, 18.5 mA",0.5,1,93,1,45.7
-Sevilla,"maximum legal transmit, 18.5 mA",0.35,10,1313,1,45.0
-Sevilla,"maximum legal transmit, 18.5 mA",0.25,10,1952,1,44.6
-A Coruna,weak panel,1.0,0,0,56,37.9
-A Coruna,weak panel,0.5,8,1031,1,35.8
-A Coruna,weak panel,0.35,10,2144,1,35.1
-A Coruna,weak panel,0.25,10,2552,1,34.7
-Lugo,weak panel,1.0,0,0,38,39.9
-Lugo,weak panel,0.5,9,1002,1,38.1
-Lugo,weak panel,0.35,10,2168,1,37.6
-Lugo,weak panel,0.25,10,2510,1,37.2
-Burgos,weak panel,1.0,0,0,57,43.7
-Burgos,weak panel,0.5,8,877,1,41.2
-Burgos,weak panel,0.35,10,2111,1,40.4
-Burgos,weak panel,0.25,10,2520,1,39.9
-Navacerrada,weak panel,1.0,1,312,1,37.1
-Navacerrada,weak panel,0.5,10,953,0,34.0
-Navacerrada,weak panel,0.35,10,2158,0,33.3
-Navacerrada,weak panel,0.25,10,2562,0,33.0
-Madrid,weak panel,1.0,0,0,51,45.8
-Madrid,weak panel,0.5,0,0,2,42.4
-Madrid,weak panel,0.35,10,1687,1,41.9
-Madrid,weak panel,0.25,10,2286,1,41.6
-Lleida,weak panel,1.0,0,0,72,48.2
-Lleida,weak panel,0.5,0,0,55,45.7
-Lleida,weak panel,0.35,10,1294,1,44.9
-Lleida,weak panel,0.25,10,2114,1,44.4
-Barcelona,weak panel,1.0,0,0,75,39.2
-Barcelona,weak panel,0.5,0,0,52,36.7
-Barcelona,weak panel,0.35,10,1508,1,36.4
-Barcelona,weak panel,0.25,10,2182,1,36.2
-Valencia,weak panel,1.0,0,0,70,47.5
-Valencia,weak panel,0.5,0,0,36,45.2
-Valencia,weak panel,0.35,10,1174,1,44.5
-Valencia,weak panel,0.25,10,2047,1,44.1
-Sevilla,weak panel,1.0,0,0,67,48.2
-Sevilla,weak panel,0.5,0,0,52,45.7
-Sevilla,weak panel,0.35,10,1225,1,45.0
-Sevilla,weak panel,0.25,10,2111,1,44.6
+A Coruna,"1.5 W panel, 11 mA",1.0,0,0,61,37.9
+A Coruna,"1.5 W panel, 11 mA",0.5,7,632,1,35.8
+A Coruna,"1.5 W panel, 11 mA",0.35,10,1844,1,35.1
+A Coruna,"1.5 W panel, 11 mA",0.25,10,2466,1,34.7
+Lugo,"1.5 W panel, 11 mA",1.0,0,0,41,39.9
+Lugo,"1.5 W panel, 11 mA",0.5,7,598,1,38.1
+Lugo,"1.5 W panel, 11 mA",0.35,10,1898,1,37.6
+Lugo,"1.5 W panel, 11 mA",0.25,10,2414,1,37.2
+Burgos,"1.5 W panel, 11 mA",1.0,0,0,61,43.7
+Burgos,"1.5 W panel, 11 mA",0.5,5,521,1,41.2
+Burgos,"1.5 W panel, 11 mA",0.35,10,1833,1,40.4
+Burgos,"1.5 W panel, 11 mA",0.25,10,2430,1,39.9
+Navacerrada,"1.5 W panel, 11 mA",1.0,1,248,1,37.1
+Navacerrada,"1.5 W panel, 11 mA",0.5,10,856,0,34.0
+Navacerrada,"1.5 W panel, 11 mA",0.35,10,1912,0,33.3
+Navacerrada,"1.5 W panel, 11 mA",0.25,10,2466,0,33.0
+Madrid,"1.5 W panel, 11 mA",1.0,0,0,60,45.8
+Madrid,"1.5 W panel, 11 mA",0.5,0,0,19,42.4
+Madrid,"1.5 W panel, 11 mA",0.35,10,1312,1,41.9
+Madrid,"1.5 W panel, 11 mA",0.25,10,2136,1,41.6
+Lleida,"1.5 W panel, 11 mA",1.0,0,0,73,48.2
+Lleida,"1.5 W panel, 11 mA",0.5,0,0,62,45.7
+Lleida,"1.5 W panel, 11 mA",0.35,9,867,1,44.9
+Lleida,"1.5 W panel, 11 mA",0.25,10,1941,1,44.4
+Barcelona,"1.5 W panel, 11 mA",1.0,0,0,76,39.2
+Barcelona,"1.5 W panel, 11 mA",0.5,0,0,65,36.7
+Barcelona,"1.5 W panel, 11 mA",0.35,10,981,1,36.4
+Barcelona,"1.5 W panel, 11 mA",0.25,10,2013,1,36.2
+Valencia,"1.5 W panel, 11 mA",1.0,0,0,71,47.5
+Valencia,"1.5 W panel, 11 mA",0.5,0,0,47,45.2
+Valencia,"1.5 W panel, 11 mA",0.35,7,585,1,44.5
+Valencia,"1.5 W panel, 11 mA",0.25,10,1852,1,44.1
+Sevilla,"1.5 W panel, 11 mA",1.0,0,0,68,48.2
+Sevilla,"1.5 W panel, 11 mA",0.5,0,0,59,45.7
+Sevilla,"1.5 W panel, 11 mA",0.35,7,576,1,45.0
+Sevilla,"1.5 W panel, 11 mA",0.25,10,1904,1,44.6
+A Coruna,"quiet, 8.5 mA",1.0,0,0,71,37.9
+A Coruna,"quiet, 8.5 mA",0.5,0,0,24,35.8
+A Coruna,"quiet, 8.5 mA",0.35,8,972,1,35.1
+A Coruna,"quiet, 8.5 mA",0.25,10,2266,1,34.7
+Lugo,"quiet, 8.5 mA",1.0,0,0,55,39.9
+Lugo,"quiet, 8.5 mA",0.5,0,0,10,38.1
+Lugo,"quiet, 8.5 mA",0.35,8,853,1,37.6
+Lugo,"quiet, 8.5 mA",0.25,10,2280,1,37.2
+Burgos,"quiet, 8.5 mA",1.0,0,0,70,43.7
+Burgos,"quiet, 8.5 mA",0.5,0,0,13,41.2
+Burgos,"quiet, 8.5 mA",0.35,6,715,1,40.4
+Burgos,"quiet, 8.5 mA",0.25,10,2241,1,39.9
+Navacerrada,"quiet, 8.5 mA",1.0,0,0,7,37.1
+Navacerrada,"quiet, 8.5 mA",0.5,2,435,0,34.0
+Navacerrada,"quiet, 8.5 mA",0.35,10,795,0,33.3
+Navacerrada,"quiet, 8.5 mA",0.25,10,2327,0,33.0
+Madrid,"quiet, 8.5 mA",1.0,0,0,75,45.8
+Madrid,"quiet, 8.5 mA",0.5,0,0,44,42.4
+Madrid,"quiet, 8.5 mA",0.35,0,0,23,41.9
+Madrid,"quiet, 8.5 mA",0.25,10,1789,1,41.6
+Lleida,"quiet, 8.5 mA",1.0,0,0,78,48.2
+Lleida,"quiet, 8.5 mA",0.5,0,0,73,45.7
+Lleida,"quiet, 8.5 mA",0.35,0,0,64,44.9
+Lleida,"quiet, 8.5 mA",0.25,10,1376,1,44.4
+Barcelona,"quiet, 8.5 mA",1.0,0,0,80,39.2
+Barcelona,"quiet, 8.5 mA",0.5,0,0,75,36.7
+Barcelona,"quiet, 8.5 mA",0.35,0,0,55,36.4
+Barcelona,"quiet, 8.5 mA",0.25,10,1694,1,36.2
+Valencia,"quiet, 8.5 mA",1.0,0,0,76,47.5
+Valencia,"quiet, 8.5 mA",0.5,0,0,67,45.2
+Valencia,"quiet, 8.5 mA",0.35,0,0,48,44.5
+Valencia,"quiet, 8.5 mA",0.25,10,1135,1,44.1
+Sevilla,"quiet, 8.5 mA",1.0,0,0,75,48.2
+Sevilla,"quiet, 8.5 mA",0.5,0,0,69,45.7
+Sevilla,"quiet, 8.5 mA",0.35,0,0,56,45.0
+Sevilla,"quiet, 8.5 mA",0.25,10,1210,1,44.6
+A Coruna,"busy, 15 mA",1.0,0,0,15,37.9
+A Coruna,"busy, 15 mA",0.5,10,1677,1,35.8
+A Coruna,"busy, 15 mA",0.35,10,2294,1,35.1
+A Coruna,"busy, 15 mA",0.25,10,2566,1,34.7
+Lugo,"busy, 15 mA",1.0,2,78,1,39.9
+Lugo,"busy, 15 mA",0.5,10,1656,1,38.1
+Lugo,"busy, 15 mA",0.35,10,2227,1,37.6
+Lugo,"busy, 15 mA",0.25,10,2525,1,37.2
+Burgos,"busy, 15 mA",1.0,0,0,25,43.7
+Burgos,"busy, 15 mA",0.5,10,1568,1,41.2
+Burgos,"busy, 15 mA",0.35,10,2219,1,40.4
+Burgos,"busy, 15 mA",0.25,10,2532,1,39.9
+Navacerrada,"busy, 15 mA",1.0,2,542,0,37.1
+Navacerrada,"busy, 15 mA",0.5,10,1554,0,34.0
+Navacerrada,"busy, 15 mA",0.35,10,2293,0,33.3
+Navacerrada,"busy, 15 mA",0.25,10,2569,0,33.0
+Madrid,"busy, 15 mA",1.0,0,0,20,45.8
+Madrid,"busy, 15 mA",0.5,10,682,1,42.4
+Madrid,"busy, 15 mA",0.35,10,1900,1,41.9
+Madrid,"busy, 15 mA",0.25,10,2300,1,41.6
+Lleida,"busy, 15 mA",1.0,0,0,65,48.2
+Lleida,"busy, 15 mA",0.5,5,223,1,45.7
+Lleida,"busy, 15 mA",0.35,10,1665,1,44.9
+Lleida,"busy, 15 mA",0.25,10,2143,1,44.4
+Barcelona,"busy, 15 mA",1.0,0,0,68,39.2
+Barcelona,"busy, 15 mA",0.5,10,599,1,36.7
+Barcelona,"busy, 15 mA",0.35,10,1748,1,36.4
+Barcelona,"busy, 15 mA",0.25,10,2193,1,36.2
+Valencia,"busy, 15 mA",1.0,0,0,56,47.5
+Valencia,"busy, 15 mA",0.5,5,287,1,45.2
+Valencia,"busy, 15 mA",0.35,10,1621,1,44.5
+Valencia,"busy, 15 mA",0.25,10,2071,1,44.1
+Sevilla,"busy, 15 mA",1.0,0,0,57,48.2
+Sevilla,"busy, 15 mA",0.5,2,196,1,45.7
+Sevilla,"busy, 15 mA",0.35,10,1616,1,45.0
+Sevilla,"busy, 15 mA",0.25,10,2143,1,44.6
+A Coruna,"maximum legal transmit, 18.5 mA",1.0,7,329,1,37.9
+A Coruna,"maximum legal transmit, 18.5 mA",0.5,10,2019,1,35.8
+A Coruna,"maximum legal transmit, 18.5 mA",0.35,10,2397,1,35.1
+A Coruna,"maximum legal transmit, 18.5 mA",0.25,10,2625,1,34.7
+Lugo,"maximum legal transmit, 18.5 mA",1.0,8,418,1,39.9
+Lugo,"maximum legal transmit, 18.5 mA",0.5,10,1949,1,38.1
+Lugo,"maximum legal transmit, 18.5 mA",0.35,10,2340,1,37.6
+Lugo,"maximum legal transmit, 18.5 mA",0.25,10,2590,1,37.2
+Burgos,"maximum legal transmit, 18.5 mA",1.0,3,355,1,43.7
+Burgos,"maximum legal transmit, 18.5 mA",0.5,10,1885,1,41.2
+Burgos,"maximum legal transmit, 18.5 mA",0.35,10,2338,1,40.4
+Burgos,"maximum legal transmit, 18.5 mA",0.25,10,2589,1,39.9
+Navacerrada,"maximum legal transmit, 18.5 mA",1.0,9,755,0,37.1
+Navacerrada,"maximum legal transmit, 18.5 mA",0.5,10,2006,0,34.0
+Navacerrada,"maximum legal transmit, 18.5 mA",0.35,10,2415,0,33.3
+Navacerrada,"maximum legal transmit, 18.5 mA",0.25,10,2623,0,33.0
+Madrid,"maximum legal transmit, 18.5 mA",1.0,1,64,1,45.8
+Madrid,"maximum legal transmit, 18.5 mA",0.5,10,1450,1,42.4
+Madrid,"maximum legal transmit, 18.5 mA",0.35,10,2081,1,41.9
+Madrid,"maximum legal transmit, 18.5 mA",0.25,10,2390,1,41.6
+Lleida,"maximum legal transmit, 18.5 mA",1.0,0,0,57,48.2
+Lleida,"maximum legal transmit, 18.5 mA",0.5,10,1213,1,45.7
+Lleida,"maximum legal transmit, 18.5 mA",0.35,10,1892,1,44.9
+Lleida,"maximum legal transmit, 18.5 mA",0.25,10,2254,1,44.4
+Barcelona,"maximum legal transmit, 18.5 mA",1.0,0,0,58,39.2
+Barcelona,"maximum legal transmit, 18.5 mA",0.5,10,1268,1,36.7
+Barcelona,"maximum legal transmit, 18.5 mA",0.35,10,1937,1,36.4
+Barcelona,"maximum legal transmit, 18.5 mA",0.25,10,2296,1,36.2
+Valencia,"maximum legal transmit, 18.5 mA",1.0,0,0,38,47.5
+Valencia,"maximum legal transmit, 18.5 mA",0.5,10,994,1,45.2
+Valencia,"maximum legal transmit, 18.5 mA",0.35,10,1851,1,44.5
+Valencia,"maximum legal transmit, 18.5 mA",0.25,10,2197,1,44.1
+Sevilla,"maximum legal transmit, 18.5 mA",1.0,0,0,45,48.2
+Sevilla,"maximum legal transmit, 18.5 mA",0.5,10,1135,1,45.7
+Sevilla,"maximum legal transmit, 18.5 mA",0.35,10,1902,1,45.0
+Sevilla,"maximum legal transmit, 18.5 mA",0.25,10,2255,1,44.6
+A Coruna,weak panel,1.0,0,0,13,37.9
+A Coruna,weak panel,0.5,10,1981,1,35.8
+A Coruna,weak panel,0.35,10,2515,1,35.1
+A Coruna,weak panel,0.25,10,2743,1,34.7
+Lugo,weak panel,1.0,2,75,1,39.9
+Lugo,weak panel,0.5,10,2027,1,38.1
+Lugo,weak panel,0.35,10,2492,1,37.6
+Lugo,weak panel,0.25,10,2714,1,37.2
+Burgos,weak panel,1.0,0,0,16,43.7
+Burgos,weak panel,0.5,10,1928,1,41.2
+Burgos,weak panel,0.35,10,2486,1,40.4
+Burgos,weak panel,0.25,10,2698,1,39.9
+Navacerrada,weak panel,1.0,1,486,1,37.1
+Navacerrada,weak panel,0.5,10,1982,0,34.0
+Navacerrada,weak panel,0.35,10,2521,0,33.3
+Navacerrada,weak panel,0.25,10,2728,0,33.0
+Madrid,weak panel,1.0,0,0,34,45.8
+Madrid,weak panel,0.5,10,1445,1,42.4
+Madrid,weak panel,0.35,10,2210,1,41.9
+Madrid,weak panel,0.25,10,2573,1,41.6
+Lleida,weak panel,1.0,0,0,70,48.2
+Lleida,weak panel,0.5,10,1096,1,45.7
+Lleida,weak panel,0.35,10,2065,1,44.9
+Lleida,weak panel,0.25,10,2494,1,44.4
+Barcelona,weak panel,1.0,0,0,72,39.2
+Barcelona,weak panel,0.5,10,1195,1,36.7
+Barcelona,weak panel,0.35,10,2124,1,36.4
+Barcelona,weak panel,0.25,10,2527,1,36.2
+Valencia,weak panel,1.0,0,0,63,47.5
+Valencia,weak panel,0.5,10,757,1,45.2
+Valencia,weak panel,0.35,10,2016,1,44.5
+Valencia,weak panel,0.25,10,2442,1,44.1
+Sevilla,weak panel,1.0,0,0,64,48.2
+Sevilla,weak panel,0.5,10,980,1,45.7
+Sevilla,weak panel,0.35,10,2042,1,45.0
+Sevilla,weak panel,0.25,10,2448,1,44.6
+A Coruna,1 W panel,1.0,0,0,13,37.9
+A Coruna,1 W panel,0.5,10,1981,1,35.8
+A Coruna,1 W panel,0.35,10,2515,1,35.1
+A Coruna,1 W panel,0.25,10,2743,1,34.7
+Lugo,1 W panel,1.0,2,75,1,39.9
+Lugo,1 W panel,0.5,10,2027,1,38.1
+Lugo,1 W panel,0.35,10,2492,1,37.6
+Lugo,1 W panel,0.25,10,2714,1,37.2
+Burgos,1 W panel,1.0,0,0,16,43.7
+Burgos,1 W panel,0.5,10,1928,1,41.2
+Burgos,1 W panel,0.35,10,2486,1,40.4
+Burgos,1 W panel,0.25,10,2698,1,39.9
+Navacerrada,1 W panel,1.0,1,486,1,37.1
+Navacerrada,1 W panel,0.5,10,1982,0,34.0
+Navacerrada,1 W panel,0.35,10,2521,0,33.3
+Navacerrada,1 W panel,0.25,10,2728,0,33.0
+Madrid,1 W panel,1.0,0,0,34,45.8
+Madrid,1 W panel,0.5,10,1445,1,42.4
+Madrid,1 W panel,0.35,10,2210,1,41.9
+Madrid,1 W panel,0.25,10,2573,1,41.6
+Lleida,1 W panel,1.0,0,0,70,48.2
+Lleida,1 W panel,0.5,10,1096,1,45.7
+Lleida,1 W panel,0.35,10,2065,1,44.9
+Lleida,1 W panel,0.25,10,2494,1,44.4
+Barcelona,1 W panel,1.0,0,0,72,39.2
+Barcelona,1 W panel,0.5,10,1195,1,36.7
+Barcelona,1 W panel,0.35,10,2124,1,36.4
+Barcelona,1 W panel,0.25,10,2527,1,36.2
+Valencia,1 W panel,1.0,0,0,63,47.5
+Valencia,1 W panel,0.5,10,757,1,45.2
+Valencia,1 W panel,0.35,10,2016,1,44.5
+Valencia,1 W panel,0.25,10,2442,1,44.1
+Sevilla,1 W panel,1.0,0,0,64,48.2
+Sevilla,1 W panel,0.5,10,980,1,45.7
+Sevilla,1 W panel,0.35,10,2042,1,45.0
+Sevilla,1 W panel,0.25,10,2448,1,44.6
+A Coruna,2 W panel,1.0,0,0,65,37.9
+A Coruna,2 W panel,0.5,0,0,12,35.8
+A Coruna,2 W panel,0.35,8,851,1,35.1
+A Coruna,2 W panel,0.25,10,1987,1,34.7
+Lugo,2 W panel,1.0,0,0,47,39.9
+Lugo,2 W panel,0.5,2,88,1,38.1
+Lugo,2 W panel,0.35,9,882,1,37.6
+Lugo,2 W panel,0.25,10,2016,1,37.2
+Burgos,2 W panel,1.0,0,0,66,43.7
+Burgos,2 W panel,0.5,1,41,1,41.2
+Burgos,2 W panel,0.35,8,747,1,40.4
+Burgos,2 W panel,0.25,10,1934,1,39.9
+Navacerrada,2 W panel,1.0,1,133,1,37.1
+Navacerrada,2 W panel,0.5,5,572,0,34.0
+Navacerrada,2 W panel,0.35,10,925,0,33.3
+Navacerrada,2 W panel,0.25,10,2051,0,33.0
+Madrid,2 W panel,1.0,0,0,72,45.8
+Madrid,2 W panel,0.5,0,0,33,42.4
+Madrid,2 W panel,0.35,0,0,8,41.9
+Madrid,2 W panel,0.25,10,1462,1,41.6
+Lleida,2 W panel,1.0,0,0,76,48.2
+Lleida,2 W panel,0.5,0,0,69,45.7
+Lleida,2 W panel,0.35,0,0,59,44.9
+Lleida,2 W panel,0.25,10,1082,1,44.4
+Barcelona,2 W panel,1.0,0,0,78,39.2
+Barcelona,2 W panel,0.5,0,0,72,36.7
+Barcelona,2 W panel,0.35,0,0,59,36.4
+Barcelona,2 W panel,0.25,10,1190,1,36.2
+Valencia,2 W panel,1.0,0,0,74,47.5
+Valencia,2 W panel,0.5,0,0,63,45.2
+Valencia,2 W panel,0.35,0,0,39,44.5
+Valencia,2 W panel,0.25,10,754,1,44.1
+Sevilla,2 W panel,1.0,0,0,71,48.2
+Sevilla,2 W panel,0.5,0,0,64,45.7
+Sevilla,2 W panel,0.35,0,0,57,45.0
+Sevilla,2 W panel,0.25,9,858,1,44.6
 A Coruna,3 W panel,1.0,0,0,73,37.9
 A Coruna,3 W panel,0.5,0,0,60,35.8
 A Coruna,3 W panel,0.35,0,0,21,35.1
@@ -215,111 +287,471 @@ Sevilla,3 W panel,1.0,0,0,75,48.2
 Sevilla,3 W panel,0.5,0,0,68,45.7
 Sevilla,3 W panel,0.35,0,0,64,45.0
 Sevilla,3 W panel,0.25,0,0,58,44.6
-A Coruna,"worn cell, 3900 mAh",1.0,0,0,59,37.9
-A Coruna,"worn cell, 3900 mAh",0.5,1,44,1,35.8
-A Coruna,"worn cell, 3900 mAh",0.35,8,890,1,35.1
-A Coruna,"worn cell, 3900 mAh",0.25,10,1987,1,34.7
-Lugo,"worn cell, 3900 mAh",1.0,0,0,36,39.9
-Lugo,"worn cell, 3900 mAh",0.5,5,175,1,38.1
-Lugo,"worn cell, 3900 mAh",0.35,9,930,1,37.6
-Lugo,"worn cell, 3900 mAh",0.25,10,1940,1,37.2
-Burgos,"worn cell, 3900 mAh",1.0,0,0,60,43.7
-Burgos,"worn cell, 3900 mAh",0.5,1,181,1,41.2
-Burgos,"worn cell, 3900 mAh",0.35,9,831,1,40.4
-Burgos,"worn cell, 3900 mAh",0.25,10,1844,1,39.9
-Navacerrada,"worn cell, 3900 mAh",1.0,1,234,1,37.1
-Navacerrada,"worn cell, 3900 mAh",0.5,8,693,0,34.0
-Navacerrada,"worn cell, 3900 mAh",0.35,10,1057,0,33.3
-Navacerrada,"worn cell, 3900 mAh",0.25,10,1976,0,33.0
-Madrid,"worn cell, 3900 mAh",1.0,0,0,68,45.8
-Madrid,"worn cell, 3900 mAh",0.5,0,0,19,42.4
-Madrid,"worn cell, 3900 mAh",0.35,1,90,1,41.9
-Madrid,"worn cell, 3900 mAh",0.25,10,1397,1,41.6
-Lleida,"worn cell, 3900 mAh",1.0,0,0,73,48.2
-Lleida,"worn cell, 3900 mAh",0.5,0,0,64,45.7
-Lleida,"worn cell, 3900 mAh",0.35,0,0,51,44.9
-Lleida,"worn cell, 3900 mAh",0.25,10,994,1,44.4
-Barcelona,"worn cell, 3900 mAh",1.0,0,0,76,39.2
-Barcelona,"worn cell, 3900 mAh",0.5,0,0,68,36.7
-Barcelona,"worn cell, 3900 mAh",0.35,0,0,55,36.4
-Barcelona,"worn cell, 3900 mAh",0.25,10,1133,1,36.2
-Valencia,"worn cell, 3900 mAh",1.0,0,0,70,47.5
-Valencia,"worn cell, 3900 mAh",0.5,0,0,56,45.2
-Valencia,"worn cell, 3900 mAh",0.35,0,0,26,44.5
-Valencia,"worn cell, 3900 mAh",0.25,10,743,1,44.1
-Sevilla,"worn cell, 3900 mAh",1.0,0,0,67,48.2
-Sevilla,"worn cell, 3900 mAh",0.5,0,0,58,45.7
-Sevilla,"worn cell, 3900 mAh",0.35,0,0,49,45.0
-Sevilla,"worn cell, 3900 mAh",0.25,9,814,1,44.6
-A Coruna,grey pipe,1.0,0,0,65,45.6
-A Coruna,grey pipe,0.5,0,0,12,39.6
-A Coruna,grey pipe,0.35,8,851,1,37.8
-A Coruna,grey pipe,0.25,10,1987,1,36.6
-Lugo,grey pipe,1.0,0,0,47,49.0
-Lugo,grey pipe,0.5,2,82,1,41.4
-Lugo,grey pipe,0.35,9,858,1,39.9
-Lugo,grey pipe,0.25,10,1982,1,38.8
-Burgos,grey pipe,1.0,0,0,66,53.4
-Burgos,grey pipe,0.5,0,0,29,45.8
-Burgos,grey pipe,0.35,8,720,1,43.6
-Burgos,grey pipe,0.25,10,1914,1,42.2
-Navacerrada,grey pipe,1.0,0,0,45,50.0
-Navacerrada,grey pipe,0.5,1,435,1,40.0
-Navacerrada,grey pipe,0.35,9,836,0,37.0
-Navacerrada,grey pipe,0.25,10,1941,0,35.0
-Madrid,grey pipe,1.0,0,0,72,59.4
-Madrid,grey pipe,0.5,0,0,33,48.9
-Madrid,grey pipe,0.35,0,0,8,45.7
-Madrid,grey pipe,0.25,10,1386,1,43.6
-Lleida,grey pipe,1.0,0,0,78,57.2
-Lleida,grey pipe,0.5,0,0,71,50.2
-Lleida,grey pipe,0.35,0,0,59,48.1
-Lleida,grey pipe,0.25,10,1040,1,46.7
-Barcelona,grey pipe,1.0,0,0,78,48.6
-Barcelona,grey pipe,0.5,0,0,72,41.1
-Barcelona,grey pipe,0.35,0,0,59,39.1
-Barcelona,grey pipe,0.25,10,1190,1,37.7
-Valencia,grey pipe,1.0,0,0,74,55.6
-Valencia,grey pipe,0.5,0,0,63,49.3
-Valencia,grey pipe,0.35,0,0,39,47.4
-Valencia,grey pipe,0.25,10,754,1,46.1
-Sevilla,grey pipe,1.0,0,0,71,58.7
-Sevilla,grey pipe,0.5,0,0,64,50.2
-Sevilla,grey pipe,0.35,0,0,57,48.1
-Sevilla,grey pipe,0.25,9,858,1,46.7
-A Coruna,R3 150k,1.0,0,0,65,37.9
-A Coruna,R3 150k,0.5,0,0,12,35.8
-A Coruna,R3 150k,0.35,8,851,1,35.1
-A Coruna,R3 150k,0.25,10,1987,1,34.7
-Lugo,R3 150k,1.0,0,0,47,39.9
-Lugo,R3 150k,0.5,3,130,1,38.1
-Lugo,R3 150k,0.35,9,933,1,37.6
-Lugo,R3 150k,0.25,10,2077,1,37.2
-Burgos,R3 150k,1.0,0,0,40,43.7
-Burgos,R3 150k,0.5,1,390,1,41.2
-Burgos,R3 150k,0.35,10,886,1,40.4
-Burgos,R3 150k,0.25,10,2011,0,39.9
-Navacerrada,R3 150k,1.0,1,417,0,37.1
-Navacerrada,R3 150k,0.5,10,981,0,34.0
-Navacerrada,R3 150k,0.35,10,1410,0,33.3
-Navacerrada,R3 150k,0.25,10,2315,0,33.0
-Madrid,R3 150k,1.0,0,0,71,45.8
-Madrid,R3 150k,0.5,0,0,32,42.4
-Madrid,R3 150k,0.35,1,68,1,41.9
-Madrid,R3 150k,0.25,10,1609,1,41.6
-Lleida,R3 150k,1.0,0,0,70,48.2
-Lleida,R3 150k,0.5,0,0,66,45.7
-Lleida,R3 150k,0.35,0,0,59,44.9
-Lleida,R3 150k,0.25,10,1192,1,44.4
-Barcelona,R3 150k,1.0,0,0,78,39.2
-Barcelona,R3 150k,0.5,0,0,72,36.7
-Barcelona,R3 150k,0.35,0,0,59,36.4
-Barcelona,R3 150k,0.25,10,1190,1,36.2
-Valencia,R3 150k,1.0,0,0,74,47.5
-Valencia,R3 150k,0.5,0,0,63,45.2
-Valencia,R3 150k,0.35,0,0,39,44.5
-Valencia,R3 150k,0.25,10,754,1,44.1
-Sevilla,R3 150k,1.0,0,0,71,48.2
-Sevilla,R3 150k,0.5,0,0,64,45.7
-Sevilla,R3 150k,0.35,0,0,57,45.0
-Sevilla,R3 150k,0.25,9,838,1,44.6
+A Coruna,"worn cell, 3900 mAh",1.0,0,0,54,37.9
+A Coruna,"worn cell, 3900 mAh",0.5,8,675,1,35.8
+A Coruna,"worn cell, 3900 mAh",0.35,10,1878,1,35.1
+A Coruna,"worn cell, 3900 mAh",0.25,10,2383,1,34.7
+Lugo,"worn cell, 3900 mAh",1.0,0,0,29,39.9
+Lugo,"worn cell, 3900 mAh",0.5,9,683,1,38.1
+Lugo,"worn cell, 3900 mAh",0.35,10,1835,1,37.6
+Lugo,"worn cell, 3900 mAh",0.25,10,2335,1,37.2
+Burgos,"worn cell, 3900 mAh",1.0,0,0,54,43.7
+Burgos,"worn cell, 3900 mAh",0.5,7,621,1,41.2
+Burgos,"worn cell, 3900 mAh",0.35,10,1766,1,40.4
+Burgos,"worn cell, 3900 mAh",0.25,10,2323,1,39.9
+Navacerrada,"worn cell, 3900 mAh",1.0,1,345,1,37.1
+Navacerrada,"worn cell, 3900 mAh",0.5,10,981,0,34.0
+Navacerrada,"worn cell, 3900 mAh",0.35,10,1864,0,33.3
+Navacerrada,"worn cell, 3900 mAh",0.25,10,2402,0,33.0
+Madrid,"worn cell, 3900 mAh",1.0,0,0,52,45.8
+Madrid,"worn cell, 3900 mAh",0.5,0,0,2,42.4
+Madrid,"worn cell, 3900 mAh",0.35,10,1243,1,41.9
+Madrid,"worn cell, 3900 mAh",0.25,10,2043,1,41.6
+Lleida,"worn cell, 3900 mAh",1.0,0,0,70,48.2
+Lleida,"worn cell, 3900 mAh",0.5,0,0,55,45.7
+Lleida,"worn cell, 3900 mAh",0.35,9,833,1,44.9
+Lleida,"worn cell, 3900 mAh",0.25,10,1836,1,44.4
+Barcelona,"worn cell, 3900 mAh",1.0,0,0,73,39.2
+Barcelona,"worn cell, 3900 mAh",0.5,0,0,59,36.7
+Barcelona,"worn cell, 3900 mAh",0.35,10,923,1,36.4
+Barcelona,"worn cell, 3900 mAh",0.25,10,1902,1,36.2
+Valencia,"worn cell, 3900 mAh",1.0,0,0,67,47.5
+Valencia,"worn cell, 3900 mAh",0.5,0,0,37,45.2
+Valencia,"worn cell, 3900 mAh",0.35,7,556,1,44.5
+Valencia,"worn cell, 3900 mAh",0.25,10,1755,1,44.1
+Sevilla,"worn cell, 3900 mAh",1.0,0,0,63,48.2
+Sevilla,"worn cell, 3900 mAh",0.5,0,0,52,45.7
+Sevilla,"worn cell, 3900 mAh",0.35,8,545,1,45.0
+Sevilla,"worn cell, 3900 mAh",0.25,10,1834,1,44.6
+A Coruna,grey pipe,1.0,0,0,61,45.6
+A Coruna,grey pipe,0.5,7,632,1,39.6
+A Coruna,grey pipe,0.35,10,1844,1,37.8
+A Coruna,grey pipe,0.25,10,2466,1,36.6
+Lugo,grey pipe,1.0,0,0,41,49.0
+Lugo,grey pipe,0.5,7,581,1,41.4
+Lugo,grey pipe,0.35,10,1875,1,39.9
+Lugo,grey pipe,0.25,10,2407,1,38.8
+Burgos,grey pipe,1.0,0,0,62,53.4
+Burgos,grey pipe,0.5,4,471,1,45.8
+Burgos,grey pipe,0.35,10,1792,1,43.6
+Burgos,grey pipe,0.25,10,2419,1,42.2
+Navacerrada,grey pipe,1.0,0,0,41,50.0
+Navacerrada,grey pipe,0.5,6,710,1,40.0
+Navacerrada,grey pipe,0.35,10,1825,0,37.0
+Navacerrada,grey pipe,0.25,10,2402,0,35.0
+Madrid,grey pipe,1.0,0,0,60,59.4
+Madrid,grey pipe,0.5,0,0,19,48.9
+Madrid,grey pipe,0.35,10,1202,1,45.7
+Madrid,grey pipe,0.25,10,2104,1,43.6
+Lleida,grey pipe,1.0,0,0,75,57.2
+Lleida,grey pipe,0.5,0,0,62,50.2
+Lleida,grey pipe,0.35,9,807,1,48.1
+Lleida,grey pipe,0.25,10,1922,1,46.7
+Barcelona,grey pipe,1.0,0,0,76,48.6
+Barcelona,grey pipe,0.5,0,0,65,41.1
+Barcelona,grey pipe,0.35,10,981,1,39.1
+Barcelona,grey pipe,0.25,10,2013,1,37.7
+Valencia,grey pipe,1.0,0,0,71,55.6
+Valencia,grey pipe,0.5,0,0,47,49.3
+Valencia,grey pipe,0.35,7,585,1,47.4
+Valencia,grey pipe,0.25,10,1852,1,46.1
+Sevilla,grey pipe,1.0,0,0,68,58.7
+Sevilla,grey pipe,0.5,0,0,59,50.2
+Sevilla,grey pipe,0.35,7,576,1,48.1
+Sevilla,grey pipe,0.25,10,1904,1,46.7
+A Coruna,"grey pipe, 2 W",1.0,0,0,65,45.6
+A Coruna,"grey pipe, 2 W",0.5,0,0,12,39.6
+A Coruna,"grey pipe, 2 W",0.35,8,851,1,37.8
+A Coruna,"grey pipe, 2 W",0.25,10,1987,1,36.6
+Lugo,"grey pipe, 2 W",1.0,0,0,47,49.0
+Lugo,"grey pipe, 2 W",0.5,2,82,1,41.4
+Lugo,"grey pipe, 2 W",0.35,9,858,1,39.9
+Lugo,"grey pipe, 2 W",0.25,10,1982,1,38.8
+Burgos,"grey pipe, 2 W",1.0,0,0,66,53.4
+Burgos,"grey pipe, 2 W",0.5,0,0,29,45.8
+Burgos,"grey pipe, 2 W",0.35,8,720,1,43.6
+Burgos,"grey pipe, 2 W",0.25,10,1914,1,42.2
+Navacerrada,"grey pipe, 2 W",1.0,0,0,45,50.0
+Navacerrada,"grey pipe, 2 W",0.5,1,435,1,40.0
+Navacerrada,"grey pipe, 2 W",0.35,9,836,0,37.0
+Navacerrada,"grey pipe, 2 W",0.25,10,1941,0,35.0
+Madrid,"grey pipe, 2 W",1.0,0,0,72,59.4
+Madrid,"grey pipe, 2 W",0.5,0,0,33,48.9
+Madrid,"grey pipe, 2 W",0.35,0,0,8,45.7
+Madrid,"grey pipe, 2 W",0.25,10,1386,1,43.6
+Lleida,"grey pipe, 2 W",1.0,0,0,78,57.2
+Lleida,"grey pipe, 2 W",0.5,0,0,71,50.2
+Lleida,"grey pipe, 2 W",0.35,0,0,59,48.1
+Lleida,"grey pipe, 2 W",0.25,10,1040,1,46.7
+Barcelona,"grey pipe, 2 W",1.0,0,0,78,48.6
+Barcelona,"grey pipe, 2 W",0.5,0,0,72,41.1
+Barcelona,"grey pipe, 2 W",0.35,0,0,59,39.1
+Barcelona,"grey pipe, 2 W",0.25,10,1190,1,37.7
+Valencia,"grey pipe, 2 W",1.0,0,0,74,55.6
+Valencia,"grey pipe, 2 W",0.5,0,0,63,49.3
+Valencia,"grey pipe, 2 W",0.35,0,0,39,47.4
+Valencia,"grey pipe, 2 W",0.25,10,754,1,46.1
+Sevilla,"grey pipe, 2 W",1.0,0,0,71,58.7
+Sevilla,"grey pipe, 2 W",0.5,0,0,64,50.2
+Sevilla,"grey pipe, 2 W",0.35,0,0,57,48.1
+Sevilla,"grey pipe, 2 W",0.25,9,858,1,46.7
+A Coruna,R3 150k,1.0,0,0,61,37.9
+A Coruna,R3 150k,0.5,7,632,1,35.8
+A Coruna,R3 150k,0.35,10,1844,1,35.1
+A Coruna,R3 150k,0.25,10,2466,1,34.7
+Lugo,R3 150k,1.0,0,0,41,39.9
+Lugo,R3 150k,0.5,7,681,1,38.1
+Lugo,R3 150k,0.35,10,1975,1,37.6
+Lugo,R3 150k,0.25,10,2445,1,37.2
+Burgos,R3 150k,1.0,0,0,28,43.7
+Burgos,R3 150k,0.5,6,720,1,41.2
+Burgos,R3 150k,0.35,10,1914,0,40.4
+Burgos,R3 150k,0.25,10,2459,0,39.9
+Navacerrada,R3 150k,1.0,2,534,0,37.1
+Navacerrada,R3 150k,0.5,10,1289,0,34.0
+Navacerrada,R3 150k,0.35,10,2240,0,33.3
+Navacerrada,R3 150k,0.25,10,2611,0,33.0
+Madrid,R3 150k,1.0,0,0,59,45.8
+Madrid,R3 150k,0.5,0,0,18,42.4
+Madrid,R3 150k,0.35,10,1497,1,41.9
+Madrid,R3 150k,0.25,10,2209,1,41.6
+Lleida,R3 150k,1.0,0,0,69,48.2
+Lleida,R3 150k,0.5,0,0,62,45.7
+Lleida,R3 150k,0.35,10,985,1,44.9
+Lleida,R3 150k,0.25,10,1993,1,44.4
+Barcelona,R3 150k,1.0,0,0,76,39.2
+Barcelona,R3 150k,0.5,0,0,65,36.7
+Barcelona,R3 150k,0.35,10,981,1,36.4
+Barcelona,R3 150k,0.25,10,2013,1,36.2
+Valencia,R3 150k,1.0,0,0,71,47.5
+Valencia,R3 150k,0.5,0,0,47,45.2
+Valencia,R3 150k,0.35,7,585,1,44.5
+Valencia,R3 150k,0.25,10,1852,1,44.1
+Sevilla,R3 150k,1.0,0,0,68,48.2
+Sevilla,R3 150k,0.5,0,0,59,45.7
+Sevilla,R3 150k,0.35,6,552,1,45.0
+Sevilla,R3 150k,0.25,10,1887,1,44.6
+A Coruna,flat,1.0,0,0,56,38.2
+A Coruna,flat,0.5,10,1227,1,35.8
+A Coruna,flat,0.35,10,2160,1,35.2
+A Coruna,flat,0.25,10,2551,1,34.7
+Lugo,flat,1.0,0,0,37,40.0
+Lugo,flat,0.5,10,1324,1,38.1
+Lugo,flat,0.35,10,2106,1,37.6
+Lugo,flat,0.25,10,2502,1,37.2
+Burgos,flat,1.0,0,0,55,44.1
+Burgos,flat,0.5,10,1315,1,41.2
+Burgos,flat,0.35,10,2089,1,40.4
+Burgos,flat,0.25,10,2521,1,39.9
+Navacerrada,flat,1.0,1,305,1,37.1
+Navacerrada,flat,0.5,10,1352,0,34.0
+Navacerrada,flat,0.35,10,2173,0,33.3
+Navacerrada,flat,0.25,10,2564,0,33.0
+Madrid,flat,1.0,0,0,50,45.9
+Madrid,flat,0.5,7,346,1,42.4
+Madrid,flat,0.35,10,1697,1,41.9
+Madrid,flat,0.25,10,2276,1,41.6
+Lleida,flat,1.0,0,0,72,48.2
+Lleida,flat,0.5,1,125,1,45.7
+Lleida,flat,0.35,10,1255,1,44.9
+Lleida,flat,0.25,10,2083,1,44.4
+Barcelona,flat,1.0,0,0,75,39.3
+Barcelona,flat,0.5,3,169,1,37.3
+Barcelona,flat,0.35,10,1454,1,36.8
+Barcelona,flat,0.25,10,2153,1,36.5
+Valencia,flat,1.0,0,0,69,47.6
+Valencia,flat,0.5,3,103,1,45.3
+Valencia,flat,0.35,10,1162,1,44.6
+Valencia,flat,0.25,10,2057,1,44.1
+Sevilla,flat,1.0,0,0,66,48.3
+Sevilla,flat,0.5,2,54,1,45.8
+Sevilla,flat,0.35,10,1293,1,45.0
+Sevilla,flat,0.25,10,2141,1,44.6
+A Coruna,"flat, 1 W",1.0,2,120,1,38.2
+A Coruna,"flat, 1 W",0.5,10,2267,1,35.8
+A Coruna,"flat, 1 W",0.35,10,2600,1,35.2
+A Coruna,"flat, 1 W",0.25,10,2784,1,34.7
+Lugo,"flat, 1 W",1.0,5,246,1,40.0
+Lugo,"flat, 1 W",0.5,10,2209,1,38.1
+Lugo,"flat, 1 W",0.35,10,2556,1,37.6
+Lugo,"flat, 1 W",0.25,10,2757,1,37.2
+Burgos,"flat, 1 W",1.0,1,125,1,44.1
+Burgos,"flat, 1 W",0.5,10,2186,1,41.2
+Burgos,"flat, 1 W",0.35,10,2594,1,40.4
+Burgos,"flat, 1 W",0.25,10,2747,1,39.9
+Navacerrada,"flat, 1 W",1.0,3,578,0,37.1
+Navacerrada,"flat, 1 W",0.5,10,2220,0,34.0
+Navacerrada,"flat, 1 W",0.35,10,2590,0,33.3
+Navacerrada,"flat, 1 W",0.25,10,2775,0,33.0
+Madrid,"flat, 1 W",1.0,0,0,27,45.9
+Madrid,"flat, 1 W",0.5,10,1814,1,42.4
+Madrid,"flat, 1 W",0.35,10,2357,1,41.9
+Madrid,"flat, 1 W",0.25,10,2705,1,41.6
+Lleida,"flat, 1 W",1.0,0,0,67,48.2
+Lleida,"flat, 1 W",0.5,10,1464,1,45.7
+Lleida,"flat, 1 W",0.35,10,2196,1,44.9
+Lleida,"flat, 1 W",0.25,10,2622,1,44.4
+Barcelona,"flat, 1 W",1.0,0,0,69,39.3
+Barcelona,"flat, 1 W",0.5,10,1651,1,37.3
+Barcelona,"flat, 1 W",0.35,10,2258,1,36.8
+Barcelona,"flat, 1 W",0.25,10,2643,1,36.5
+Valencia,"flat, 1 W",1.0,0,0,57,47.6
+Valencia,"flat, 1 W",0.5,10,1396,1,45.3
+Valencia,"flat, 1 W",0.35,10,2195,1,44.6
+Valencia,"flat, 1 W",0.25,10,2560,1,44.1
+Sevilla,"flat, 1 W",1.0,0,0,62,48.3
+Sevilla,"flat, 1 W",0.5,10,1457,1,45.8
+Sevilla,"flat, 1 W",0.35,10,2239,1,45.0
+Sevilla,"flat, 1 W",0.25,10,2560,1,44.6
+A Coruna,"flat, 2 W",1.0,0,0,64,38.2
+A Coruna,"flat, 2 W",0.5,2,128,1,35.8
+A Coruna,"flat, 2 W",0.35,10,1410,1,35.2
+A Coruna,"flat, 2 W",0.25,10,2257,1,34.7
+Lugo,"flat, 2 W",1.0,0,0,43,40.0
+Lugo,"flat, 2 W",0.5,5,264,1,38.1
+Lugo,"flat, 2 W",0.35,10,1482,1,37.6
+Lugo,"flat, 2 W",0.25,10,2196,1,37.2
+Burgos,"flat, 2 W",1.0,0,0,63,44.1
+Burgos,"flat, 2 W",0.5,1,240,1,41.2
+Burgos,"flat, 2 W",0.35,10,1454,1,40.4
+Burgos,"flat, 2 W",0.25,10,2179,1,39.9
+Navacerrada,"flat, 2 W",1.0,1,154,1,37.1
+Navacerrada,"flat, 2 W",0.5,8,671,0,34.0
+Navacerrada,"flat, 2 W",0.35,10,1652,0,33.3
+Navacerrada,"flat, 2 W",0.25,10,2262,0,33.0
+Madrid,"flat, 2 W",1.0,0,0,66,45.9
+Madrid,"flat, 2 W",0.5,0,0,26,42.4
+Madrid,"flat, 2 W",0.35,8,731,1,41.9
+Madrid,"flat, 2 W",0.25,10,1827,1,41.6
+Lleida,"flat, 2 W",1.0,0,0,74,48.2
+Lleida,"flat, 2 W",0.5,0,0,66,45.7
+Lleida,"flat, 2 W",0.35,4,165,1,44.9
+Lleida,"flat, 2 W",0.25,10,1454,1,44.4
+Barcelona,"flat, 2 W",1.0,0,0,77,39.3
+Barcelona,"flat, 2 W",0.5,0,0,69,37.3
+Barcelona,"flat, 2 W",0.35,6,249,1,36.8
+Barcelona,"flat, 2 W",0.25,10,1638,1,36.5
+Valencia,"flat, 2 W",1.0,0,0,72,47.6
+Valencia,"flat, 2 W",0.5,0,0,56,45.3
+Valencia,"flat, 2 W",0.35,5,231,1,44.6
+Valencia,"flat, 2 W",0.25,10,1381,1,44.1
+Sevilla,"flat, 2 W",1.0,0,0,69,48.3
+Sevilla,"flat, 2 W",0.5,0,0,62,45.8
+Sevilla,"flat, 2 W",0.35,6,205,1,45.0
+Sevilla,"flat, 2 W",0.25,10,1423,1,44.6
+A Coruna,flat SW,1.0,0,0,33,37.9
+A Coruna,flat SW,0.5,10,1913,1,35.5
+A Coruna,flat SW,0.35,10,2547,1,35.0
+A Coruna,flat SW,0.25,10,2716,1,34.6
+Lugo,flat SW,1.0,0,0,18,39.3
+Lugo,flat SW,0.5,10,1931,1,37.8
+Lugo,flat SW,0.35,10,2459,1,37.3
+Lugo,flat SW,0.25,10,2650,1,37.0
+Burgos,flat SW,1.0,0,0,44,44.1
+Burgos,flat SW,0.5,10,1845,1,41.1
+Burgos,flat SW,0.35,10,2456,1,40.2
+Burgos,flat SW,0.25,10,2638,1,39.7
+Navacerrada,flat SW,1.0,1,112,1,35.9
+Navacerrada,flat SW,0.5,10,1412,0,33.4
+Navacerrada,flat SW,0.35,10,2407,0,32.8
+Navacerrada,flat SW,0.25,10,2638,0,32.6
+Madrid,flat SW,1.0,0,0,40,44.4
+Madrid,flat SW,0.5,8,772,1,42.2
+Madrid,flat SW,0.35,10,2159,1,41.6
+Madrid,flat SW,0.25,10,2476,1,41.4
+Lleida,flat SW,1.0,0,0,71,46.5
+Lleida,flat SW,0.5,0,0,22,44.7
+Lleida,flat SW,0.35,10,1994,1,44.2
+Lleida,flat SW,0.25,10,2404,1,43.9
+Barcelona,flat SW,1.0,0,0,71,39.5
+Barcelona,flat SW,0.5,8,1043,1,37.5
+Barcelona,flat SW,0.35,10,2109,1,37.0
+Barcelona,flat SW,0.25,10,2438,1,36.6
+Valencia,flat SW,1.0,0,0,66,46.2
+Valencia,flat SW,0.5,2,550,1,44.4
+Valencia,flat SW,0.35,10,2027,1,43.9
+Valencia,flat SW,0.25,10,2404,1,43.7
+Sevilla,flat SW,1.0,0,0,65,47.3
+Sevilla,flat SW,0.5,1,477,1,45.3
+Sevilla,flat SW,0.35,10,2154,1,44.7
+Sevilla,flat SW,0.25,10,2447,1,44.3
+A Coruna,flat W,1.0,10,2539,1,38.5
+A Coruna,flat W,0.5,10,2795,1,35.8
+A Coruna,flat W,0.35,10,2842,1,35.1
+A Coruna,flat W,0.25,10,2886,1,34.7
+Lugo,flat W,1.0,10,2525,1,39.8
+Lugo,flat W,0.5,10,2761,1,38.1
+Lugo,flat W,0.35,10,2843,1,37.5
+Lugo,flat W,0.25,10,2881,1,37.2
+Burgos,flat W,1.0,10,2428,1,44.1
+Burgos,flat W,0.5,10,2770,1,41.1
+Burgos,flat W,0.35,10,2834,1,40.2
+Burgos,flat W,0.25,10,2881,1,39.8
+Navacerrada,flat W,1.0,10,1943,1,35.9
+Navacerrada,flat W,0.5,10,2699,1,33.5
+Navacerrada,flat W,0.35,10,2795,0,32.9
+Navacerrada,flat W,0.25,10,2870,0,32.6
+Madrid,flat W,1.0,10,2244,1,43.8
+Madrid,flat W,0.5,10,2737,1,42.1
+Madrid,flat W,0.35,10,2781,1,41.7
+Madrid,flat W,0.25,10,2856,1,41.5
+Lleida,flat W,1.0,9,2337,1,46.7
+Lleida,flat W,0.5,10,2745,1,44.6
+Lleida,flat W,0.35,10,2772,1,44.1
+Lleida,flat W,0.25,10,2844,1,43.9
+Barcelona,flat W,1.0,10,2430,1,39.5
+Barcelona,flat W,0.5,10,2758,1,37.5
+Barcelona,flat W,0.35,10,2784,1,37.0
+Barcelona,flat W,0.25,10,2844,1,36.6
+Valencia,flat W,1.0,9,2426,1,46.8
+Valencia,flat W,0.5,10,2706,1,44.7
+Valencia,flat W,0.35,10,2747,1,44.1
+Valencia,flat W,0.25,10,2825,1,43.7
+Sevilla,flat W,1.0,9,2468,1,47.7
+Sevilla,flat W,0.5,10,2760,1,45.5
+Sevilla,flat W,0.35,10,2788,1,44.8
+Sevilla,flat W,0.25,10,2831,1,44.4
+A Coruna,timer reset,1.0,0,0,62,37.9
+A Coruna,timer reset,0.5,5,269,1,35.8
+A Coruna,timer reset,0.35,10,1506,1,35.1
+A Coruna,timer reset,0.25,10,2377,1,34.7
+Lugo,timer reset,1.0,0,0,42,39.9
+Lugo,timer reset,0.5,6,364,1,38.1
+Lugo,timer reset,0.35,10,1439,1,37.6
+Lugo,timer reset,0.25,10,2334,1,37.2
+Burgos,timer reset,1.0,0,0,61,43.7
+Burgos,timer reset,0.5,3,421,1,41.2
+Burgos,timer reset,0.35,10,1205,1,40.4
+Burgos,timer reset,0.25,10,2252,1,39.9
+Navacerrada,timer reset,1.0,1,196,1,37.1
+Navacerrada,timer reset,0.5,9,724,0,34.0
+Navacerrada,timer reset,0.35,10,1240,0,33.3
+Navacerrada,timer reset,0.25,10,2363,0,33.0
+Madrid,timer reset,1.0,0,0,63,45.8
+Madrid,timer reset,0.5,0,0,21,42.4
+Madrid,timer reset,0.35,7,421,1,41.9
+Madrid,timer reset,0.25,10,1836,1,41.6
+Lleida,timer reset,1.0,0,0,73,48.2
+Lleida,timer reset,0.5,0,0,66,45.7
+Lleida,timer reset,0.35,0,0,35,44.9
+Lleida,timer reset,0.25,10,1558,1,44.4
+Barcelona,timer reset,1.0,0,0,76,39.2
+Barcelona,timer reset,0.5,0,0,67,36.7
+Barcelona,timer reset,0.35,0,0,31,36.4
+Barcelona,timer reset,0.25,10,1711,1,36.2
+Valencia,timer reset,1.0,0,0,71,47.5
+Valencia,timer reset,0.5,0,0,55,45.2
+Valencia,timer reset,0.35,0,0,18,44.5
+Valencia,timer reset,0.25,10,1381,1,44.1
+Sevilla,timer reset,1.0,0,0,68,48.2
+Sevilla,timer reset,0.5,0,0,61,45.7
+Sevilla,timer reset,0.35,0,0,21,45.0
+Sevilla,timer reset,0.25,10,1429,1,44.6
+A Coruna,"flat, timer reset",1.0,0,0,59,38.2
+A Coruna,"flat, timer reset",0.5,8,789,1,35.8
+A Coruna,"flat, timer reset",0.35,10,1896,1,35.2
+A Coruna,"flat, timer reset",0.25,10,2494,1,34.7
+Lugo,"flat, timer reset",1.0,0,0,38,40.0
+Lugo,"flat, timer reset",0.5,8,847,1,38.1
+Lugo,"flat, timer reset",0.35,10,1911,1,37.6
+Lugo,"flat, timer reset",0.25,10,2439,1,37.2
+Burgos,"flat, timer reset",1.0,0,0,55,44.1
+Burgos,"flat, timer reset",0.5,5,543,1,41.2
+Burgos,"flat, timer reset",0.35,10,1768,1,40.4
+Burgos,"flat, timer reset",0.25,10,2423,1,39.9
+Navacerrada,"flat, timer reset",1.0,1,257,1,37.1
+Navacerrada,"flat, timer reset",0.5,10,838,0,34.0
+Navacerrada,"flat, timer reset",0.35,10,1949,0,33.3
+Navacerrada,"flat, timer reset",0.25,10,2491,0,33.0
+Madrid,"flat, timer reset",1.0,0,0,57,45.9
+Madrid,"flat, timer reset",0.5,0,0,15,42.4
+Madrid,"flat, timer reset",0.35,10,1214,1,41.9
+Madrid,"flat, timer reset",0.25,10,2115,1,41.6
+Lleida,"flat, timer reset",1.0,0,0,72,48.2
+Lleida,"flat, timer reset",0.5,0,0,58,45.7
+Lleida,"flat, timer reset",0.35,9,663,1,44.9
+Lleida,"flat, timer reset",0.25,10,1877,1,44.4
+Barcelona,"flat, timer reset",1.0,0,0,75,39.3
+Barcelona,"flat, timer reset",0.5,0,0,31,37.3
+Barcelona,"flat, timer reset",0.35,10,730,1,36.8
+Barcelona,"flat, timer reset",0.25,10,1957,1,36.5
+Valencia,"flat, timer reset",1.0,0,0,69,47.6
+Valencia,"flat, timer reset",0.5,0,0,46,45.3
+Valencia,"flat, timer reset",0.35,7,441,1,44.6
+Valencia,"flat, timer reset",0.25,10,1798,1,44.1
+Sevilla,"flat, timer reset",1.0,0,0,66,48.3
+Sevilla,"flat, timer reset",0.5,0,0,57,45.8
+Sevilla,"flat, timer reset",0.35,8,660,1,45.0
+Sevilla,"flat, timer reset",0.25,10,1854,1,44.6
+A Coruna,"flat SW, timer reset",1.0,0,0,47,37.9
+A Coruna,"flat SW, timer reset",0.5,10,1487,1,35.5
+A Coruna,"flat SW, timer reset",0.35,10,2400,1,35.0
+A Coruna,"flat SW, timer reset",0.25,10,2692,1,34.6
+Lugo,"flat SW, timer reset",1.0,0,0,26,39.3
+Lugo,"flat SW, timer reset",0.5,10,1386,1,37.8
+Lugo,"flat SW, timer reset",0.35,10,2338,1,37.3
+Lugo,"flat SW, timer reset",0.25,10,2619,1,37.0
+Burgos,"flat SW, timer reset",1.0,0,0,52,44.1
+Burgos,"flat SW, timer reset",0.5,10,1032,1,41.1
+Burgos,"flat SW, timer reset",0.35,10,2243,1,40.2
+Burgos,"flat SW, timer reset",0.25,10,2605,1,39.7
+Navacerrada,"flat SW, timer reset",1.0,1,86,1,35.9
+Navacerrada,"flat SW, timer reset",0.5,10,1095,0,33.4
+Navacerrada,"flat SW, timer reset",0.35,10,2236,0,32.8
+Navacerrada,"flat SW, timer reset",0.25,10,2585,0,32.6
+Madrid,"flat SW, timer reset",1.0,0,0,45,44.4
+Madrid,"flat SW, timer reset",0.5,6,243,1,42.2
+Madrid,"flat SW, timer reset",0.35,10,1803,1,41.6
+Madrid,"flat SW, timer reset",0.25,10,2384,1,41.4
+Lleida,"flat SW, timer reset",1.0,0,0,71,46.5
+Lleida,"flat SW, timer reset",0.5,0,0,38,44.7
+Lleida,"flat SW, timer reset",0.35,10,1605,1,44.2
+Lleida,"flat SW, timer reset",0.25,10,2258,1,43.9
+Barcelona,"flat SW, timer reset",1.0,0,0,71,39.5
+Barcelona,"flat SW, timer reset",0.5,0,0,23,37.5
+Barcelona,"flat SW, timer reset",0.35,10,1777,1,37.0
+Barcelona,"flat SW, timer reset",0.25,10,2363,1,36.6
+Valencia,"flat SW, timer reset",1.0,0,0,68,46.2
+Valencia,"flat SW, timer reset",0.5,0,0,17,44.4
+Valencia,"flat SW, timer reset",0.35,10,1568,1,43.9
+Valencia,"flat SW, timer reset",0.25,10,2268,1,43.7
+Sevilla,"flat SW, timer reset",1.0,0,0,65,47.3
+Sevilla,"flat SW, timer reset",0.5,0,0,5,45.3
+Sevilla,"flat SW, timer reset",0.35,10,1605,1,44.7
+Sevilla,"flat SW, timer reset",0.25,10,2321,1,44.3
+A Coruna,"flat W, timer reset",1.0,10,1137,1,38.5
+A Coruna,"flat W, timer reset",0.5,10,2637,1,35.8
+A Coruna,"flat W, timer reset",0.35,10,2819,1,35.1
+A Coruna,"flat W, timer reset",0.25,10,2885,1,34.7
+Lugo,"flat W, timer reset",1.0,10,1125,1,39.8
+Lugo,"flat W, timer reset",0.5,10,2592,1,38.1
+Lugo,"flat W, timer reset",0.35,10,2798,1,37.5
+Lugo,"flat W, timer reset",0.25,10,2888,1,37.2
+Burgos,"flat W, timer reset",1.0,10,794,1,44.1
+Burgos,"flat W, timer reset",0.5,10,2531,1,41.1
+Burgos,"flat W, timer reset",0.35,10,2764,1,40.2
+Burgos,"flat W, timer reset",0.25,10,2878,1,39.8
+Navacerrada,"flat W, timer reset",1.0,10,714,1,35.9
+Navacerrada,"flat W, timer reset",0.5,10,2439,1,33.5
+Navacerrada,"flat W, timer reset",0.35,10,2748,0,32.9
+Navacerrada,"flat W, timer reset",0.25,10,2875,0,32.6
+Madrid,"flat W, timer reset",1.0,4,211,1,43.8
+Madrid,"flat W, timer reset",0.5,10,2236,1,42.1
+Madrid,"flat W, timer reset",0.35,10,2661,1,41.7
+Madrid,"flat W, timer reset",0.25,10,2858,1,41.5
+Lleida,"flat W, timer reset",1.0,0,0,30,46.7
+Lleida,"flat W, timer reset",0.5,10,2232,1,44.6
+Lleida,"flat W, timer reset",0.35,10,2659,1,44.1
+Lleida,"flat W, timer reset",0.25,10,2846,1,43.9
+Barcelona,"flat W, timer reset",1.0,0,0,8,39.5
+Barcelona,"flat W, timer reset",0.5,10,2319,1,37.5
+Barcelona,"flat W, timer reset",0.35,10,2720,1,37.0
+Barcelona,"flat W, timer reset",0.25,10,2849,1,36.6
+Valencia,"flat W, timer reset",1.0,0,0,9,46.8
+Valencia,"flat W, timer reset",0.5,10,2140,1,44.7
+Valencia,"flat W, timer reset",0.35,10,2589,1,44.1
+Valencia,"flat W, timer reset",0.25,10,2849,1,43.7
+Sevilla,"flat W, timer reset",1.0,0,0,10,47.7
+Sevilla,"flat W, timer reset",0.5,10,2062,1,45.5
+Sevilla,"flat W, timer reset",0.35,10,2578,1,44.8
+Sevilla,"flat W, timer reset",0.25,10,2835,1,44.4

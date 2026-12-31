@@ -33,17 +33,22 @@ def site(c,face=(60,180)):
     v=np.load(f)['v'].astype(float) if f.exists() else np.full(N,3.)
     a,b=pvc.exposure(s,B,H,G,face[1],face[0],True); return g,T,a,b,pvc.ua(v*.4)
 def limit(volts,R3): t=volts/38e-6; return 1/(1/298.15+math.log(1/(1/t-1/R3)/10e3)/3950)-273.15
-def sim(S,light=1.,W=2.,y=.675,rx=8.,tx=3.,cap=4900.,R3=100e3,absorb=.25):
+def sim(S,light=1.,W=1.5,y=.675,rx=8.,tx=3.,cap=4900.,R3=100e3,absorb=.25,timer=360.):
     g,T,a,b,u=S; h=np.ascontiguousarray(np.column_stack([a*absorb*light,b*absorb*light,u])).ravel(); o=np.zeros(6*N)
-    fn(N,np.ascontiguousarray(g*light),np.ascontiguousarray(T),h,np.array([W,y,rx,tx,cap,200.,4.05,limit(1.0075,R3),limit(.82,R3),limit(.115,R3),limit(.135,R3),.6,360,.05]),o); return o.reshape(N,6)
+    fn(N,np.ascontiguousarray(g*light),np.ascontiguousarray(T),h,np.array([W,y,rx,tx,cap,200.,4.05,limit(1.0075,R3),limit(.82,R3),limit(.115,R3),limit(.135,R3),.6,timer,.05]),o); return o.reshape(N,6)
 WIN=[(D>=pd.Timestamp(f'{y}-11-01',tz='UTC'))&(D<pd.Timestamp(f'{y+1}-03-01',tz='UTC')) for y in range(2015,2025)]
 def score(o):
     h=[(60-o[m,2]).sum()/60 for m in WIN]
     return dict(winters_with_outage=sum(x>.5 for x in h),worst_winter_h=round(max(h)),lowest_charge_pct=round(100*min(o[m,0].min() for m in WIN)),hottest_cell_C=round(o[:,5].max(),1))
-CASES={'normal, 11 mA':{},'quiet, 8.5 mA':dict(tx=.5),'busy, 15 mA':dict(tx=7.),'maximum legal transmit, 18.5 mA':dict(tx=10.5),'weak panel':dict(y=.45),'3 W panel':dict(W=3.),'worn cell, 3900 mAh':dict(cap=3900.),'grey pipe':dict(absorb=.70),'R3 150k':dict(R3=150e3)}
+FACES={'tilted':(60,180),'flat':(90,180),'flat SW':(90,225),'flat W':(90,270)}
+CASES={'1.5 W panel, 11 mA':{},'quiet, 8.5 mA':dict(tx=.5),'busy, 15 mA':dict(tx=7.),'maximum legal transmit, 18.5 mA':dict(tx=10.5),'weak panel':dict(y=.45),'1 W panel':dict(W=1.),'2 W panel':dict(W=2.),'3 W panel':dict(W=3.),'worn cell, 3900 mAh':dict(cap=3900.),'grey pipe':dict(absorb=.70),'grey pipe, 2 W':dict(absorb=.70,W=2.),'R3 150k':dict(R3=150e3),
+ 'flat':dict(face='flat'),'flat, 1 W':dict(face='flat',W=1.),'flat, 2 W':dict(face='flat',W=2.),'flat SW':dict(face='flat SW'),'flat W':dict(face='flat W'),
+ 'timer reset':dict(timer=1e9),'flat, timer reset':dict(face='flat',timer=1e9),'flat SW, timer reset':dict(face='flat SW',timer=1e9),'flat W, timer reset':dict(face='flat W',timer=1e9)}
+def case(c,k,l): q=dict(CASES[k]); return score(sim(S[c,q.pop('face','tilted')],l,**q))
 with ThreadPoolExecutor(4) as ex:
-    S=dict(zip(SITES,ex.map(site,SITES))); J=[(c,k,l) for k in CASES for c in SITES for l in(1.,.5,.35,.25)]
-    d=pd.DataFrame(list(ex.map(lambda j:dict(site=j[0],case=j[1],light=j[2],**score(sim(S[j[0]],j[2],**CASES[j[1]]))),J)))
+    K=[(c,f) for c in SITES for f in FACES]; S=dict(zip(K,ex.map(lambda k:site(k[0],FACES[k[1]]),K)))
+    J=[(c,k,l) for k in CASES for c in SITES for l in(1.,.5,.35,.25)]
+    d=pd.DataFrame(list(ex.map(lambda j:dict(site=j[0],case=j[1],light=j[2],**case(*j)),J)))
 d.to_csv(HERE/'results.csv',index=False)
 d['s']=d.winters_with_outage.astype(str)+' / '+d.worst_winter_h.astype(str)+' h / '+d.lowest_charge_pct.astype(str)+' %'
 print('winters with an outage of 10 / worst winter / lowest charge')
