@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "0c178711-64be-52f6-aec0-824d2941076b") (paper "A4")
-(title_block (title "MeshTubo MT3") (date "2026-12-31") (rev "A / draft") (comment 1 "LR2021 + nRF54L15, resistor-set 4.05 V charging"))
+(title_block (title "MeshTubo") (date "2026-12-31") (rev "v1.0") (comment 1 "LR2021 + nRF54L15, resistor-set 4.05 V charging"))
 (lib_symbols (symbol "MT3:R"
 		(pin_numbers
 			(hide yes)

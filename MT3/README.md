@@ -1,4 +1,4 @@
-# MT3-A board
+# MeshTubo v1.0 board
 
 A fresh start for the board: LR2021 radio, nRF54L15 processor, and a charger set by resistors. 20 × 100 mm, two layers, parts on one side. **Draft layout under review: do not order it yet.**
 

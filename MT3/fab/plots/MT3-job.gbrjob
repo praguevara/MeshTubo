@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.9-10.0.9~ubuntu24.04.1"
     },
-    "CreationDate": "2026-12-31T11:23:31+00:00"
+    "CreationDate": "2026-12-31T11:24:13+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "MT3",
       "GUID": "4d54332e-6b69-4636-9164-5f7063625858",
-      "Revision": "A / prototype"
+      "Revision": "v1.0"
     },
     "Size": {
       "X": 20.05,
