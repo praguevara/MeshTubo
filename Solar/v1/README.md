@@ -15,7 +15,7 @@ Ten winters (November to February, 2015 to 2024) of hourly ERA5 weather, in one-
 
 - **Flat against the pipe:** fine in open sky. Worse with half the light: Madrid goes from 0 to 7 and Valencia from 0 to 3.
 - **1 W panel:** no outage in open sky in the south, the east and Madrid. It fails everywhere with half the light.
-- **Charger timer:** the BQ25185 stops after 6 hours of charging, or 1.5 hours from a flat cell, until night. Weak light uses that time up. If firmware could restart it, 1.5 W at a third of the light in Valencia would go from 7 bad winters to 0. Facing west in open sky would go from 9 to 0. This needs the CE pin on the processor.
+- **Charger timer:** the BQ25185 stops after 6 hours of charging, or 1.5 hours from a flat cell, until night. Weak light uses that time up. If firmware could restart it, 1.5 W at a third of the light in Valencia would go from 7 bad winters to 0. Facing west in open sky would go from 9 to 0. The board now has CE on P2.08 for this. The firmware is not written yet.
 - **Cold hills:** R3 is 100k, so charging stops near −1.3 °C and restarts near 3.8 °C. The worst parts would stop near −3.6 °C, below the 0 °C limit in most cell datasheets.
 - **Mountains:** use grey pipe. It keeps Navacerrada above 40 % in open sky.
 - **Hot sites:** keep the pipe white. Grey raises the hottest cell in Sevilla from 48 to 59 °C.

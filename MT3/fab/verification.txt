@@ -1,5 +1,5 @@
-One 20 x 100 mm outline. 141 holes match, of which 125 vias.
-150 paste openings. Via holes to solder openings 0.25 mm. Narrowest mask web 0.13 mm. Ink to solder openings 0.104 mm.
+One 20 x 100 mm outline. 143 holes match, of which 127 vias.
+152 paste openings. Via holes to solder openings 0.25 mm. Narrowest mask web 0.13 mm. Ink to solder openings 0.104 mm.
 Smallest paste area ratio with a 0.10 mm stencil 0.74 (want 0.66 or more)
 Bluetooth area is free of copper. Copper to board edge 0.3 mm.
-PASS: 163 pads and 33 nets. No opens or shorts in the plots.
+PASS: 165 pads and 34 nets. No opens or shorts in the plots.

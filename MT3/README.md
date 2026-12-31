@@ -10,7 +10,7 @@ Open `MT3.kicad_pro` in KiCad, or read [`Schematic.pdf`](Schematic.pdf). Parts a
 
 | Block | Choice | Why |
 |---|---|---|
-| Charger | BQ25185. R1 sets 4.05 V, R2 sets 200 mA | Charging never depends on firmware |
+| Charger | BQ25185. R1 sets 4.05 V, R2 sets 200 mA. R8 holds it on | Charging works without firmware. Firmware can restart the charger through P2.08 |
 | Cold limit | R3 beside the thermistor | Charging stops near −1.3 °C and restarts near 3.8 °C |
 | Protection | XB5353A, one chip with visible legs | Cuts off at 4.30 V, 2.4 V, 3 A or a short |
 | Radio | Same pins as MT1-E and MT2-A | The radio firmware carries over |
@@ -91,7 +91,7 @@ Not simulated: noise inside the modules, transmitter harmonics, static discharge
 
 ## Still open
 
-- **Charger timer.** CE is tied to ground, so firmware cannot restart the charger after its 6 hour timer stops it. See [`Solar/v1`](../Solar/v1/README.md).
+- **Charger timer.** The charger stops after 6 hours, or 1.5 hours from a flat cell. Firmware must raise P2.08 for a moment to restart it, only when the cell is not hot, cold or full, and keep a limit on repeats so a bad cell is not charged forever. A watchdog must reset the processor if it hangs with P2.08 high. Not written yet. See [`Solar/v1`](../Solar/v1/README.md).
 - **Panel size.** The bracket holds 165 × 65 mm, which is a 1.5 W panel. Common 2 W panels are about 136 × 110 mm and do not fit.
 
 - Firmware for the new charger. The old firmware expects the BQ25186.
