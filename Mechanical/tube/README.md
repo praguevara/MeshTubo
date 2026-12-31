@@ -40,7 +40,7 @@ Keep a metal post below the J-pole.
 
 - Use the 129.5 mm [MT2-A board](../../MT2/README.md). The 194 mm MT1-E board carries its own cell contacts and does not fit with this holder.
 - Cut the pipe to 500 mm for an 18650 or 21700, or 530 mm for the pouch.
-- Solder nothing directly to a cell. Buy it with tabs or wires. Between a bare cell and the board protector the wires have no protection, so insulate them well.
+- Solder nothing directly to a cell. Buy it with tabs or wires. The holder has no metal contacts. See [cell wiring](../../MT3/README.md#wiring-the-cell). Between a bare cell and the board protector the wires have no protection, so insulate them well.
 - The open floor drains water and gives gas a way out. It has not been tested with a failing cell.
 - Coat the board, because outside air enters the pipe.
 

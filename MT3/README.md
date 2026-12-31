@@ -1,0 +1,47 @@
+# MT3-A schematic
+
+A fresh start for the board: LR2021 radio, nRF54L15 processor, and a charger set by resistors. **Schematic only. There is no board layout yet, and nothing has been built.**
+
+![Schematic](schematic.png)
+
+Open `MT3.kicad_pro` in KiCad, or read [`Schematic.pdf`](Schematic.pdf). Parts are in [`BOM.csv`](BOM.csv), costs in [`cost.csv`](cost.csv).
+
+## Choices
+
+| Block | Choice | Why |
+|---|---|---|
+| Charger | BQ25185. R1 sets 4.05 V, R2 sets 200 mA | Charging never depends on firmware |
+| Cold limit | R3 beside the thermistor | Charging stops near 1 °C, not 4.6 °C |
+| Protection | XB5353A, one chip with visible legs | Cuts off at 4.30 V, 2.4 V, 3 A or a short |
+| Radio | Same pins as MT1-E and MT2-A | The radio firmware carries over |
+| Programming | J3: SWD and UART | The processor has no USB. Use a debug probe, or a 3.3 V serial adapter once firmware is on it |
+| Sensors | J4: I2C, Qwiic order | Optional |
+
+The charger is the only part with hidden pads apart from the radio and processor modules. Use the stencil and hot plate for it.
+
+To change the voltage limit, change R1: 9.1 k is 4.05 V, 100 k is 4.10 V, 18 k is 4.20 V.
+
+## Wiring the cell
+
+1. Use one 21700 cell with welded tabs. Never solder to the cell itself.
+2. Solder a red wire to the + tab and a black wire to the − tab. Insulate both tabs.
+3. The wires end in a 2-pin JST PH plug (PHR-2), which goes into J2. Bought leads come in both polarities, so **measure before plugging in**. There is no reverse protection.
+4. The cell sits in the printed [`holder-21700`](../Mechanical/tube/README.md). That holder has no metal contacts.
+5. Tape TH1 to the middle of the cell.
+6. The protector may stay off when a cell is first connected. Connect the panel once to wake it.
+
+The panel plug is a larger JST XH, so the two cannot be swapped.
+
+## Checks
+
+- KiCad electrical rules: no errors or warnings.
+- Every radio and processor pin matches the MT1-E netlist, except P1.14 and P2.01 (now charger status) and P1.02 and P1.03 (now the sensor bus).
+- Charger and protector pins match their datasheets.
+- LCSC part codes and prices were looked up on 2026-12-31.
+
+## Still open
+
+- Board layout.
+- Firmware for the new charger. The old firmware expects the BQ25186.
+- Fresh prices for the modules, panel and board.
+- XB5353A must be tested for recovery from a flat cell, and for radio transmit peaks, on the first board.
