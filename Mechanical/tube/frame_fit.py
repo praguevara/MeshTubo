@@ -1,0 +1,88 @@
+"""Exports the pull-out frame and checks it with the real v1.0 board, cells, plugs, wires, antenna and pipe. Needs OpenSCAD and KiCad 10."""
+import subprocess, tempfile, math, numpy as np, trimesh
+from concurrent.futures import ThreadPoolExecutor
+from scipy.interpolate import CubicSpline
+from trimesh.creation import cylinder, box
+def cyl(d, h, x=0, y=0, z=0):
+    m = cylinder(radius=d/2, height=h, sections=120); m.apply_translation([x, y, z+h/2]); return m
+def block(x0, x1, y0, y1, z0, z1):
+    m = box([x1-x0, y1-y0, z1-z0]); m.apply_translation([(x0+x1)/2, (y0+y1)/2, (z0+z1)/2]); return m
+def at(m, x=0, y=0, z=0): m = m.copy(); m.apply_translation([x, y, z]); return m
+def cut(a, *b): return trimesh.boolean.difference([a, *b], engine='manifold')
+def hit(a, b): return trimesh.boolean.intersection([a, b], engine='manifold').volume
+def pipe(bore): return cut(cyl(32, 500), cyl(bore, 512, z=-6))
+bad = 0
+def ok(text, good):
+    global bad; bad += not good; print('PASS' if good else 'FAIL', text)
+
+NAMES = ('battery', 'tray', 'mast', 'ring', 'tipring'); BASE, BACK, REACH, FEED = 96.8, -3.0, 14.5, 424
+with tempfile.TemporaryDirectory() as d:
+    def export(a):
+        n, p = a; f = f'print/frame-{n}.stl' if p else f'{d}/{n}.stl'
+        r = subprocess.run(['openscad', '-D', f'part="{n}"', '-D', f'print={"true" if p else "false"}', '-o', f, 'Frame.scad'], capture_output=True, text=True)
+        assert r.returncode == 0 and 'WARNING' not in r.stderr, r.stderr
+        return trimesh.load(f)
+    with ThreadPoolExecutor(4) as e:
+        L = list(e.map(export, [(n, p) for p in (0, 1) for n in NAMES]))
+        subprocess.run(['kicad-cli', 'pcb', 'export', 'stl', '--subst-models', '-f', '-o', d+'/b.stl', '../../MT3/MT3.kicad_pcb'], check=True, capture_output=True)
+    v = trimesh.load(d+'/b.stl').vertices
+M, S = dict(zip(NAMES, L)), dict(zip(NAMES, L[5:]))
+for n, m in S.items():
+    ok(f'{n}: one closed body, {m.volume*1.27e-3:.1f} g, {"x".join(f"{q:.0f}" for q in m.extents)} mm as printed', m.is_watertight and len(m.split()) == 1 and abs(m.bounds[0][2]) < .02)
+    bed = m.area_faces[(m.face_normals[:, 2] < -.99) & (m.triangles_center[:, 2] < .05)].sum()
+    over = m.area_faces[(m.face_normals[:, 2] < -.75) & (m.triangles_center[:, 2] > .3)].sum()
+    print(f'     bed contact {bed:.0f} mm2, overhang flatter than 45 degrees {over:.0f} mm2')
+B, T, A = M['battery'], M['tray'], M['mast']
+ok('the three main parts mate without overlap', max(hit(B, T), hit(T, A), hit(B, A)) < .02)
+
+# Everything beyond r = 12.95 must belong to a finger, which bends inward
+core = {n: trimesh.boolean.intersection([M[n], cyl(25.9, 600, z=-5)], engine='manifold') for n in ('battery', 'tray', 'mast')}
+for n in core:
+    out = M[n].vertices[np.hypot(*M[n].vertices[:, :2].T) > 12.95]; ang = np.degrees(np.arctan2(out[:, 1], out[:, 0]))
+    good = all(min(abs(a-q) for q in (0, 180, -180, -90)) < 12 for a in ang)
+    ok(f'{n}: only fingers reach past 12.95 mm ({len(out)} points)', good)
+for bore in (26.2, 27.2, 28.8):
+    ok(f'rigid parts clear a {bore} mm bore, fingers bend {max(0, REACH-bore/2):.1f} mm', max(hit(pipe(bore), m) for m in core.values()) < .02)
+ok('a finger pushed fully in stays clear of the largest cell and the board', 26.2/2-1.6 > 21.7/2 and 26.2/2-1.6 > 10.3)
+cap = at(trimesh.load('print/cap-bottom.stl'), z=-5.4); ok('foot stands on the bottom cap', hit(cap, B) < .02)
+
+for dia in (21.0, 21.4, 21.7):
+    for ln in (70.2, 73.5): ok(f'cell {dia} x {ln} mm fits the clip', hit(cyl(dia, ln, z=10.5), B)+hit(cyl(dia, ln, z=10.5), T) < .02)
+print(f'     opening between the clip arms {2*math.sqrt(10.95**2-4.2**2):.1f} mm, so a 21.2 mm cell snaps in')
+
+P = np.c_[v[:, 0]-110, v[:, 2]+BACK, -100-v[:, 1]+BASE]
+def deep(m, q):
+    q = q[np.all((q > m.bounds[0]-.1) & (q < m.bounds[1]+.1), 1)]; q = q[m.contains(q)] if len(q) else q
+    return max(0, trimesh.proximity.signed_distance(m, q).max()) if len(q) else 0
+for n, m in (('battery', B), ('tray', T), ('mast', A)): ok(f'real board clears the {n}: deepest contact {deep(m, P):.2f} mm', deep(m, P) < .02)
+pcb = block(-10, 10, BACK, BACK+1.6, BASE, BASE+100)
+ok('board body clears all three', max(hit(pcb, m) for m in (B, T, A)) < .02)
+for t, dy, dz in (('up', 0, .4), ('forward', .4, 0), ('back', -.4, 0), ('down', 0, -.4)):
+    ok(f'board cannot move {t}', sum(hit(at(pcb, y=dy, z=dz), m) for m in (B, T, A)) > .05)
+ok('board cannot move sideways', min(sum(hit(at(pcb, x=s), m) for m in (B, T, A)) for s in (-.5, .5)) > .05)
+way = [(0, y, 1.7) for y in (12, 9, 6, 3, 1.5, .5, 0)]+[(0, 0, z) for z in (1.2, .6, 0)]
+ok('board goes in from the front, then down into its slot, before the mast is on', max(max(hit(at(pcb, *w), m), deep(m, P+w)) for w in way for m in (B, T)) < .05)
+ok('mast slides in from above with the board in place', max(max(hit(at(A, z=z), pcb), hit(at(A, z=z), T)) for z in (12, 8, 4, 2, 1, .5)) < .05)
+
+face = BACK+1.6
+for n, q in (('panel plug', block(-9.25, -1.95, face+.3, face+6, BASE-3.3, BASE+4.4)), ('cell plug', block(3.45, 9.25, face+.2, face+4.7, BASE-2.5, BASE+3.5))):
+    ok(f'{n} clears the frame and a 26.2 mm bore', max(hit(q, m) for m in (B, T, pipe(26.2))) < .05)
+cell = cyl(21.4, 70.2, z=10.5)
+def cable(n, pts, d, bore, obs):
+    q = np.array(pts, float); t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; c = CubicSpline(t, q)(np.linspace(0, t[-1], 80))
+    g = {k: -trimesh.proximity.signed_distance(m, c).max()-d/2 for k, m in obs.items()}; g['pipe'] = bore/2-np.hypot(*c[:, :2].T).max()-d/2
+    ok(f'{n}, {bore} mm bore: gaps '+', '.join(f'{k} {x:.1f}' for k, x in g.items()), min(g.values()) > 0)
+for bore in (26.2, 27.2):
+    for s, x in (('+', -4.35), ('-', -6.85)): cable(f'panel wire {s} to the cable hole', [(x, 1.4, 93.4), (x+.8, 2.2, 91.2), (1 if s == '+' else -1, 8, 89.3), (1 if s == '+' else -1, 11.4, 89)], 1.7, bore, dict(clip=B, tray=T))
+    y = bore/2-1.05; cable('1.7 mm wire along the cell', [(1, y, z) for z in (88, 70, 50, 30, 12)], 1.7, bore, dict(clip=B, cell=cell))
+
+coax = cyl(1.8, 200, z=FEED-200); sleeve = cut(cyl(8, 82, z=342), cyl(7, 90, z=340))
+ok('antenna tube and coax sit in the mast', hit(sleeve, A) < .02 and hit(coax, A) < .02)
+R, W = M['ring'], M['tipring']
+ok('rings fit the antenna tube, the tip ring fits a 2 mm wire', hit(R, cyl(8, 82, z=342)) < .02 and hit(W, cyl(2, 73, z=FEED)) < .02)
+tie = cut(block(-5.9, 5.9, -9.5, 4.9, 347.5, 350), block(-5.1, 5.1, -8.6, 4.1, 347, 351))
+ok('a 2.5 mm cable tie sits in its groove around the antenna tube and stays inside a 26.2 mm bore', hit(tie, A) < .02 and hit(tie, sleeve) < .02 and hit(tie, pipe(26.2)) < .02)
+ok('nothing printed touches the last 37 mm of the antenna wire', max(m.bounds[1][2] for m in M.values()) <= 460.1)
+mid = sum(m.volume for m in M.values())*1.27e-3
+print(f'NOTE whole frame {mid:.0f} g of solid PETG. It reaches {A.bounds[1][2]:.0f} mm, the antenna tip {FEED+73} mm')
+print('All fits pass.' if not bad else f'{bad} FAILED'); raise SystemExit(bad > 0)
