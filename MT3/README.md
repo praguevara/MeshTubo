@@ -14,7 +14,7 @@ Open `MT3.kicad_pro` in KiCad, or read [`Schematic.pdf`](Schematic.pdf). Parts a
 | Cold limit | R3 beside the thermistor | Charging stops near 1 °C, not 4.6 °C |
 | Protection | XB5353A, one chip with visible legs | Cuts off at 4.30 V, 2.4 V, 3 A or a short |
 | Radio | Same pins as MT1-E and MT2-A | The radio firmware carries over |
-| Programming | J3: SWD and UART | The processor has no USB. Use a debug probe, or a 3.3 V serial adapter once firmware is on it |
+| Programming | J3: SWD and UART | The processor has no USB. Use a debug probe, or a 3.3 V serial adapter once firmware is on it. **Power the board from the cell while programming**, and use J3 3V3 only as the probe's voltage reference |
 | Sensors | J4: I2C, Qwiic order | Optional |
 
 The charger is the only part with hidden pads apart from the radio and processor modules. Use the stencil and hot plate for it.
