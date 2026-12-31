@@ -134,7 +134,22 @@ co   = -(hr-1.6-cr);              // cell sits low, wires run above
 hl   = foot+ci+2*end;
 
 module bar(h) cylinder(r=hr,h=h);
-module holder() if (cell=="pouch") pouch_holder(); else round_holder();
+gap    = 10;                      // from holder to board
+board_y = -3;                      // back face of the board
+module holder() {
+    if (cell=="pouch") pouch_holder(); else round_holder();
+    board_rest();
+}
+// The board's lower end stands on this ledge. A small tie through its hole and this one holds it.
+module board_rest() intersection() {
+    difference() {
+        translate([.75-3,0,hl]) rotate([90,0,90]) linear_extrude(6)
+            polygon([[-14,-end],[-9,-end],[-9,0],[board_y+1.5,gap-2.6],[board_y+1.5,gap],
+                     [board_y,gap],[board_y,gap+7],[board_y-3,gap+7],[-14,gap-4]]);
+        translate([.75,5,hl+gap+2.7]) rotate([90,0,0]) cylinder(d=3.2,h=30,$fn=24);
+    }
+    bar(hl+40);
+}
 
 // Both ends are open around the cell axis for its vent, tabs and wires.
 module end_openings() translate([0,co,foot-e]) {
@@ -243,19 +258,19 @@ module ring() difference() {      // print first
 // ---------------------------------------------------------------- views
 base = 20;                        // bracket base above the pipe end
 post  = 40;
-board_l = 129.5;
+board_l = 100;
 module extras(outside=true) {     // not printed
     if (outside) {
     color("MidnightBlue") translate([0,0,base]) tray_frame()
         translate([-panel_w/2,2.5,plate]) cube([panel_w,panel_l,panel_t]);
-    color("Silver") translate([0,-(sr+2+band[1]+3.5)-post/2/sin(vee/2),-60]) cylinder(d=post,h=270);
+    color("Silver") translate([0,-(sr+2+band[1]+3.5)-post/2/sin(vee/2),-60]) cylinder(d=post,h=250); // ends below the antenna
     }
     if (cell=="pouch") color("Gainsboro") translate([-pouch[0]/2,-pouch[1]/2,foot+end+1]) cube([pouch[0],pouch[1],pouch[2]]);
     else color("LimeGreen") translate([0,co,foot+end+1]) cylinder(d=cell=="21700"?21.2:18.4,h=cell=="21700"?70.2:65);
-    translate([0,-3,hl+10]) {         // MT2-A board, plugs toward the battery
+    translate([0,board_y,hl+gap]) {   // v1.0 board, plugs toward the battery
         color("Green") translate([-10,0,0]) cube([20,1.6,board_l]);
         color("White") { translate([-9.3,1.6,0]) cube([7.4,6.1,11.5]); translate([3.4,1.6,0]) cube([5.9,4.8,7.6]); }
-        color("Silver") { translate([-5.4,1.6,75.4]) cube([13,2.5,13]); translate([-6.5,1.6,100]) cube([13,2.8,22]); }
+        color("Silver") { translate([-9,1.6,47]) cube([13,2.5,13]); translate([-8,1.6,69]) cube([16,3,26]); }
     }
     color("Chocolate") { translate([-3,0,hl+16+board_l]) cylinder(d=1.8,h=250);
         translate([3,0,hl+16+board_l]) cylinder(d=1.8,h=85);

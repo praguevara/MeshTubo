@@ -42,9 +42,14 @@ for size,cr,dias,lens in (('18650',9.55,(18.2,18.6,18.9),(65,70)),('21700',10.95
 pc=at(box([25,5,102]),0,.05,z0+.5+51)
 ok('25 x 5 x 102 pouch fits holder and narrowest bore',hit(pc,M['holder-pouch'])<.01 and hit(pc,pipe(32,27.2))<.01)
 
-brd=trimesh.util.concatenate([box([20,1.6,129.5]),at(box([7.4,6.1,11.5]),-5.6,3.85,-59),at(box([5.9,4.8,7.6]),6.35,3.2,-60.95)])
-parts=[at(q,0,-2.2,100+64.75) for q in brd.split()]
-ok('MT2-A board and its connectors clear the narrowest bore',max(hit(q,pipe(32,27.2)) for q in parts)<.01)
+H={'holder-18650':84.8,'holder-21700':86.8,'holder-pouch':116.8}   # board starts 10 mm above these heights
+def board(z): # v1.0 outline, two plugs, programming header, and soldered pins behind the connectors
+    return [at(box(s),x,y,z+c) for s,x,y,c in (([20,1.6,100],0,-2.2,50),([7.4,6.1,11.5],-5.6,1.65,5.75),([5.9,4.8,7.6],6.35,1,3.8),([2.5,11.6,17.8],8.4,1.3,34.8),
+        ([4.2,2,1.7],-5.6,-4,9.2),([3.7,2,1.7],6.35,-4,6.25))]
+parts=board(110)
+for k,h in H.items():
+    q=board(h+10); ok(f'{k}: board stands on its ledge and touches nothing else',max(hit(p,M[k]) for p in q)<.01 and hit(at(q[0],z=-.1),M[k])>.3)
+ok('v1.0 board, connectors and header clear the narrowest bore',max(hit(q,pipe(32,27.2)) for q in parts)<.01)
 
 ang=math.radians(60)
 pan=box([65,165,3]); pan.apply_translation([0,2.5+82.5,2+1.5+.02])
@@ -64,9 +69,9 @@ ok('12 mm hose clamp passes round the pipe collar',hit(band,B)<.01)
 for wall in (1.6,2.4): ok(f'2.9 x 6.5 cap screw, {wall} wall: tip stays {16-wall-(6.5-3.2)+wall-10.8:.1f} mm from the holder foot',16-(6.5-3.2)-10.8>.5)
 vent=math.pi/4*(5**2+4*5.5**2+4*3.4**2)
 ok(f'bottom cap floor openings {vent:.0f} mm2 before mesh',vent>100)
-for k,h in (('holder-18650',0),('holder-21700',0),('holder-pouch',0)):
-    top=M[k].bounds[1][2]+10+129.5+6+250; need=math.ceil((top+8)/10)*10
-    ok(f'{k}: holder, 129.5 mm board and 250 mm J-pole reach {top:.0f} mm, use a pipe of at least {need} mm',need<=(530 if 'pouch' in k else 500))
+for k,h in H.items():
+    top=h+10+100+6+250; need=math.ceil((top+8)/10)*10
+    ok(f'{k}: holder, 100 mm board and 250 mm J-pole reach {top:.0f} mm, use a pipe of at least {need} mm',need<=(530 if 'pouch' in k else 500))
 print('\nDownward faces flatter than 45 degrees, away from the bed (area mm2 / smaller side of the box around it, mm):')
 for n,m in M.items():
     mask=(m.face_normals[:,2]<-.72)&(m.triangles_center[:,2]>.4)
