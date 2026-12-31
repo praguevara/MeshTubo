@@ -50,6 +50,19 @@ About €45 a node, plus filament and solder paste. See [`cost.csv`](cost.csv) f
 
 Checked on 31 December 2026.
 
+## Ordering from JLCPCB
+
+The upload files are in [`jlcpcb/`](jlcpcb/). Rebuild them with `python3 jlcpcb.py` after any board change.
+
+1. Upload `MeshTubo-v1.0-gerbers.zip`. Choose 2 layers, 1.6 mm, 10 pieces, **ENIG**, and turn on "Confirm production file".
+2. Turn on PCB Assembly: **Economic**, top side, 10 pieces, and turn on "Confirm parts placement". No separate stencil is needed.
+3. Upload the `bom` and `placements` files. All 18 part types should match. A1, A2, J3 and TH1 are left out on purpose.
+4. In the placement preview, check that U1, U2 and U3 have pin 1 on the board's marks, that the line on D1 is at K, and that J1 and J2 open toward the board edge.
+
+KiCad's own placement file has U1, U2, U3, J1 and J2 turned the wrong way for JLCPCB. `jlcpcb.py` corrects them.
+
+The module pads have no paste, so they arrive flat. Put low-temperature paste (138 °C) on them by hand, place both modules, and heat the board only enough to melt that paste.
+
 ## Simulated
 
 None of this has been measured yet.
