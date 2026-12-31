@@ -6688,8 +6688,18 @@
 			)
 		)
 	)
+	(gr_line
+		(start 107.78 113.4)
+		(end 107.78 115)
+		(stroke
+			(width 0.3)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "2dd14e4c-487b-44a8-897d-aef7d10ca8ec")
+	)
 	(gr_text "K"
-		(at 108.1 113.3 0)
+		(at 108.55 113.1 0)
 		(layer "F.SilkS")
 		(uuid "20ba6309-2eec-425b-9fff-1f640e1c0206")
 		(effects
