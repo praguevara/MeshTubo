@@ -3,7 +3,7 @@ E73 processor modules,60.90,"Earlier listing, recheck"
 E80 radio modules,84.90,"Earlier listing, recheck"
 2 W 6 V panels with delivery,30.80,"Earlier listing, recheck"
 "Boards, stencil and delivery",43.56,"Estimate from a longer board, requote after layout"
-Small parts,27.17,"Live prices 2026-12-31, resistors in packs of 100, 21 % tax added"
+Small parts,27.56,"Live prices 2026-12-31, resistors in packs of 100, 21 % tax added"
 Small parts delivery,12.00,Assumption
 Cell and panel plugs with wires,5.00,Assumption
 Antenna coax,10.41,Earlier price
@@ -13,8 +13,8 @@ Cable glands,3.90,Earlier store price
 "Silicone, ties, tape",7.40,Earlier store price
 "PETG, 2 kg and electricity",40.48,"About 150 g a node, so two spools"
 "Wire, screws, antenna material, seals",30.00,Assumption
-Subtotal without cells,381.78,
+Subtotal without cells,382.17,
 Option A: bare Tenpower 50SG cells,40.70,Live cell price. Old delivery price. Nickel strip. You weld the tabs
 Option B: Samsung 50E with factory tabs,84.05,Live cell price. Tab charge (1 each) and delivery are assumptions
-"Total, Option A",422.48,42.25 a node
-"Total, Option B",465.83,46.58 a node
+"Total, Option A",422.87,42.29 a node
+"Total, Option B",466.22,46.62 a node

@@ -43,5 +43,6 @@ The panel plug is a larger JST XH, so the two cannot be swapped.
 
 - Simulation and independent review of the layout.
 - Firmware for the new charger. The old firmware expects the BQ25186.
+- Firmware must stop transmitting below 3.2 V at the cell. In simulation, transmitting below about 3.1 V trips the charger's cutoff and resets the processor.
 - Fresh prices for the modules, panel and board.
 - XB5353A must be tested for recovery from a flat cell, and for radio transmit peaks, on the first board.

@@ -4,9 +4,9 @@ A2,1,E80-900M2212S,E80_900M2212S,E80-900M2212S,,,LR2021 module. Sub-GHz IPEX onl
 C1 C2 C3 C4 C5 C9 C11 C12,8,10u,C_0805,CL21A106KAYNNNE,C15850,0.0192,Charger input. Charger output. Regulator input. Regulator output. Charger battery pin
 C6 C7 C8 C10,4,100n,C_0805,CC0805KRX7R9BB104,C49678,0.0122,Protector supply filter
 D1,1,SS14,SMA_DO214AC,SS14,C2480,0.0191,Survives a reversed panel plug
-F1,1,1 A,JB12F1206,JFC1206-1100FS,C136343,0.0446,
-J1,1,Panel 6 V,JST_XH_S2B,S2B-XH-A(LF)(SN),C157931,0.05,"Side entry, 2.5 mm. Mates with XHP-2"
-J2,1,Cell,JST_PH_S2B,S2B-PH-K-S(LF)(SN),C173752,0.05,"Side entry, 2.0 mm. Mates with PHR-2. Check polarity"
+F1,1,2 A,JB12F1206,JFC1206-1200FS,C136345,0.0607,The 1 A version has 3.5 times the resistance
+J1,1,Panel 6 V,JST_XH_S2B,S2B-XH-A(LF)(SN),C157931,0.0785,"Side entry, 2.5 mm. Mates with XHP-2"
+J2,1,Cell,JST_PH_S2B,S2B-PH-K-S(LF)(SN),C173752,0.0399,"Side entry, 2.0 mm. Mates with PHR-2. Check polarity"
 J4,1,I2C sensors,JST_SH_4,SM04B-SRSS-TB or compatible,C2763614,0.0576,Optional. Qwiic / STEMMA QT order
 R1,1,9k1,R_0805,0805W8F9101T5E,C17855,0.003,"4.05 V charge limit, 500 mA input limit"
 RN1,1,4x100R,Array1206,YC164-FR-07100RL,C136838,0.0146,Softens SPI edges beside the receiver
