@@ -67,7 +67,7 @@ Checked on 31 December 2026.
 | Thermistor | 10 k 1 %, B 3950, bead up to 2.5 mm, insulated leads of 100 mm | 12 |
 | Test adapter | SMA male to U.FL (IPEX-1) **with a pin**, to join the antenna to a NanoVNA | 1 |
 | Solder paste | **Sn42Bi58** or Sn42Bi57.6Ag0.4, melts at 138 °C. Not Sn63Pb37. Never mix in leaded solder | 1 syringe |
-| Probe | Raspberry Pi Debug Probe, which is also the serial adapter | 1 |
+| Probe | Raspberry Pi Debug Probe, which is also the serial adapter. An ordinary ESP32 board can replace only the serial adapter | 1 |
 | For the first node | One 2.5 m bar of 32 mm PN16 pipe, one 8 mm brass or copper tube, 1 kg of PETG, black UV-resistant ties (7.6 × 370 mm and 2.5 mm wide) | 1 set |
 
 **Keeping import charges low.** Parcels from outside the EU worth up to €150 pay €3 duty and a €2 fee, plus VAT, for each type of product, not for each piece. So buy the cells and paste inside the EU, and put the panels, coax, leads and thermistors in one AliExpress basket. Pick "ships from Spain" or another EU country when it costs less than €6 more per type. At JLCPCB choose Global Standard Direct Line, which collects the charges at checkout. DHL, FedEx and UPS can add €15 or more for handling customs.
@@ -125,7 +125,7 @@ Running a real cell flat does not test the protector: the charger cuts the load 
 **5. Program and test.** **Connect the antenna first: the radio transmits 10 seconds after every start.**
 
 1. Power J2 with 3.7 V. J3's 3V3 is only the probe's reference.
-2. Load the firmware. A new chip can refuse the first time because it is locked. Erase it with `west flash --recover`.
+2. Load the firmware. With the Raspberry Pi Debug Probe, run `pip install pyocd`, then `pyocd load -t nrf54l build/zephyr/zephyr.hex`. It unlocks a locked new chip by erasing it. `west flash --recover` only works with a J-Link. Not tried on a real board yet.
 3. After a minute, `stats-core` must show no errors, and `stats-radio` a noise floor that is not 0. A dead radio gives no other warning.
 4. Send and receive packets with another node.
 
