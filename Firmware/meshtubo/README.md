@@ -24,6 +24,9 @@ Use `meshtubo/nrf54l15/cpuapp` for the LP(15). For a companion on the LP(10), se
 
 ## Still to do
 
-- Confirm the radio's oscillator voltage (2.2 V here) and the battery reading on a real board.
-- Read the two charger status pins, and stop transmitting below 3.2 V at the cell.
+- Confirm the battery reading on a real board. The radio's oscillator voltage, power mode and interrupt pin are the ones in Ebyte's own demo.
+- Turn on a watchdog. This board has none yet.
+- Check whether the E73 has its own 32 MHz crystal capacitors. The setting here assumes it does, and Ebyte does not say.
+- Read the two charger status pins, and restart the charger through P2.08.
+- Turn on `set lowbatt on` when setting up each node. It stops repeating below 3.3 V and hibernates below 3.2 V.
 - Bluetooth is off in the repeater build. Setup and updates use J3.

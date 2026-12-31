@@ -93,7 +93,8 @@
 		busy-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;
 		irq-gpios = <&gpio1 7 (GPIO_PULL_DOWN | GPIO_ACTIVE_HIGH)>;
 		irq-dio = <8>;
-		/* Provisional E80 configuration. Confirm module revision. */
+		/* Same settings as the demo Ebyte publishes for this module. */
+		regulator-dcdc;
 		tcxo-voltage = <2200>;
 		tcxo-power-startup-delay-ms = <10>;
 	};
