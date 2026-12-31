@@ -1,0 +1,283 @@
+// MeshTubo solar tube: bracket, battery holder and caps. All dimensions in mm.
+// The one-piece bracket with a flat panel tray and side cable entry follows
+// the idea of Karman's Tube Solar (Carlos Sancho, karman.cc). New geometry.
+// Axes: z up along the tube, +y toward the panel, -y toward the post.
+part = "assembly"; // [assembly,inside,bracket,holder,bottom,top,ring]
+
+/* [Tube] */
+tube_od   = 32;    // nominal pressure pipe
+bore_min  = 27.2;  // 2.4 wall. The 1.6 and 1.9 walls have more room
+tube_len  = 488;
+
+/* [Panel] */
+panel_l = 165;     // along the slope
+panel_w = 65;
+panel_t = 3;
+tilt    = 60;      // above horizontal
+
+/* [Battery] */
+cell = "21700";    // [18650,21700,pouch]
+pouch = [25,5,102];// largest pouch: width, thickness, length
+
+/* [Antenna] */
+connector = "sma"; // [none,sma,n]
+
+/* [Fits] */
+cap_id    = 32.6;  // caps slide over the pipe. Check with part="ring"
+sleeve_id = 32.7;  // closed by a hose clamp
+
+$fn = 96;
+e = 0.01;
+
+// ---------------------------------------------------------------- bracket
+wall   = 2.8;
+sr     = sleeve_id/2 + wall;      // sleeve outside radius
+sh     = 92;                      // sleeve height
+plate  = 2;
+pocket = [panel_w+1, panel_l+1];
+pw     = pocket[0]+4;             // tray width including side lips
+pl     = pocket[1]+4;
+rib_x  = 13;
+rib_t  = 2.4;
+reach  = pl*cos(tilt);
+rise   = pl*sin(tilt);
+y_top  = 18;                      // tray underside at its top edge
+hole_z = 69;                      // panel cable hole above bracket base
+clamp_z = 76;                     // hose clamp that grips the pipe
+band   = [14,4];                  // passage for 9-12 wide clamps or ties
+saddle_h = 18;
+saddle_z = [0,47];
+saddle_w = 34;
+vee    = 120;                     // included angle, round posts 25-65
+
+module tray_frame() translate([0,y_top+reach,0]) rotate([0,0,180])
+    multmatrix([[1,0,0,0],[0,cos(tilt),-sin(tilt),0],[0,sin(tilt),cos(tilt),0],[0,0,0,1]])
+    children();                   // local x across, y up the slope, z outward
+
+module house(w,h) polygon([[-w/2,0],[w/2,0],[w/2,h-w*.6],[0,h],[-w/2,h-w*.6]]);
+
+module tray() difference() {
+    tray_frame() difference() {
+        translate([-pw/2,-8,0]) cube([pw,pl+8,plate+2]);
+        // pocket open at the top edge
+        translate([-pocket[0]/2,2,plate]) cube([pocket[0],pl,5]);
+        // drains through the bottom lip
+        for (x=[-22,0,22]) translate([x-4,-9,plate]) cube([8,12,5]);
+        // cable window in the middle, two more to save plastic
+        for (y=[18,64,112]) translate([0,y,-1]) linear_extrude(9) house(20,42);
+        // wing openings
+        for (s=[-1,1], y=[14,48,82,116])
+            translate([s*24.5,y,-1]) linear_extrude(9) house(11,28);
+    }
+    translate([-100,-200,-50]) cube([200,500,50]);
+}
+
+module ribs() for (s=[-1,1]) translate([s*rib_x-rib_t/2,0,0])
+    rotate([90,0,90]) linear_extrude(rib_t) difference() {
+        polygon([[8,0],[y_top+reach+.5,0],[y_top+.5,rise],[8,rise]]);
+        // one large triangular opening, no flat roof to bridge
+        polygon([[25,7],[y_top+reach-14,7],[25,7+(y_top+reach-39)*tan(tilt)]]);
+    }
+
+module saddle(z) {
+    depth = saddle_w/2/tan(vee/2);
+    back  = sr+2+band[1]+3.5;     // V root
+    difference() {
+        union() {
+            translate([-saddle_w/2,-back-depth,z]) cube([saddle_w,back+depth-8,saddle_h]);
+            if (z>0) hull() {     // printable underside
+                translate([-saddle_w/2,-back-depth,z]) cube([saddle_w,back+depth-8,e]);
+                translate([-saddle_w/2+8,-sr+4,z-back-depth+sr-5]) cube([saddle_w-16,2,e]);
+            }
+        }
+        translate([0,-back,z-60]) linear_extrude(120)
+            polygon([[0,0],[-50,-50/tan(vee/2)],[50,-50/tan(vee/2)]]);
+        translate([-50,-sr-2-band[1],z+(saddle_h-band[0])/2]) cube([100,band[1],band[0]]);
+    }
+}
+
+module bracket() difference() {
+    union() {
+        cylinder(r=sr,h=sh);
+        tray();
+        ribs();
+        for (z=saddle_z) saddle(z);
+    }
+    translate([0,0,-1]) cylinder(d=sleeve_id,h=sh+2);
+    translate([0,0,-e]) cylinder(d1=sleeve_id+1.6,d2=sleeve_id,h=1);
+    // above the sleeve the ribs and tray stay clear of the pipe
+    translate([0,0,sh-e]) cylinder(d=tube_od+2,h=100);
+    // hose clamp channel, also frees the slit collar from the ribs
+    difference() {
+        union() {
+            translate([0,0,clamp_z]) cylinder(r=sr+band[1],h=sh-clamp_z);
+            translate([0,0,sh-e]) cylinder(r1=sr+band[1],r2=tube_od/2+1,h=8);
+        }
+        translate([0,0,clamp_z-1]) cylinder(r=sr,h=sh-clamp_z+1);
+    }
+    for (a=[0,90]) rotate(a) translate([-30,-.8,clamp_z-3]) cube([60,1.6,40]);
+    // panel cable, drill the pipe through this
+    translate([0,0,hole_z]) rotate([-90,0,0]) rotate(180) { cylinder(d=7,h=30);
+        translate([0,0,15]) linear_extrude(15) polygon([[-2.5,2.4],[2.5,2.4],[0,5]]); }
+    // side openings in the sleeve
+    for (a=[0,180]) rotate(a) translate([10,0,22]) rotate([90,0,90])
+        linear_extrude(20) house(17,40);
+}
+
+// ---------------------------------------------------------------- holder
+hr   = bore_min/2-.3;             // largest radius of any holder
+foot = 8;                         // clears the cap screws
+end  = 2.4;
+cr   = cell=="21700" ? 10.95 : 9.55;       // seat radius with sleeve allowance
+ci   = cell=="21700" ? 74 : cell=="18650" ? 72 : pouch[2]+2; // inside length
+co   = -(hr-1.6-cr);              // cell sits low, wires run above
+hl   = foot+ci+2*end;
+
+module bar(h) cylinder(r=hr,h=h);
+module holder() if (cell=="pouch") pouch_holder(); else round_holder();
+
+// Both ends are open around the cell axis for its vent, tabs and wires.
+module end_openings() translate([0,co,foot-e]) {
+    cylinder(r=8.2,h=hl);
+    translate([-8.2,0,0]) cube([16.4,30,hl]);
+}
+module feet() intersection() {
+    difference() {
+        union() {
+            cylinder(r=10.8,h=foot+e);
+            translate([0,0,foot-hr+10.8]) cylinder(r1=10.8,r2=hr,h=hr-10.8+e);
+        }
+        translate([0,0,-1]) cylinder(r=8.2,h=foot+3);
+        translate([-20,3,-1]) cube([40,20,foot+3]);
+    }
+    bar(foot+1);
+}
+module holder_cuts() {
+    // nothing above the walls, so the end plates print without support
+    translate([-20,3,-1]) cube([40,20,hl+2]);
+    // tie or tape passages
+    for (z=[foot+end+12, foot+end+ci-16]) translate([0,0,z]) difference() {
+        cylinder(r=hr+1,h=5);
+        translate([0,0,-1]) cylinder(r=hr-.8,h=7);
+    }
+    // link holes for the electronics carrier, plus a pull cord
+    for (x=[-10.5,10.5]) translate([x,-3,hl-end-1]) cylinder(d=2.2,h=5,$fn=24);
+}
+module round_holder() difference() {
+    union() {
+        difference() {
+            translate([0,0,foot]) bar(ci+2*end);
+            translate([0,co,foot+end]) cylinder(r=cr,h=ci);
+            // open above the cell centre
+            translate([-20,co+1.5,foot+end]) cube([40,30,ci]);
+            // openings under the cell
+            for (z=[foot+end+22]) translate([0,-5,z]) rotate([90,0,0])
+                linear_extrude(20) translate([0,0]) house(12,ci-44);
+        }
+        feet();
+    }
+    holder_cuts();
+    end_openings();
+}
+module pouch_holder() difference() {
+    union() {
+        difference() {
+            translate([0,0,foot]) bar(ci+2*end);
+            translate([-20,-pouch[1]/2,foot+end]) cube([40,30,ci]);
+            // hollow keel
+            translate([0,0,foot+end]) intersection() {
+                translate([-6,-20,6]) cube([12,20-pouch[1]/2-1.6,ci-12]);
+                cylinder(r=hr+1,h=ci);
+            }
+        }
+        feet();
+    }
+    holder_cuts();
+    pouch_ends();
+}
+module pouch_ends() {
+    translate([-8.2,-pouch[1]/2,-1]) cube([16.4,30,foot+end+1.01]);
+    translate([-20,-pouch[1]/2,hl-end-1]) cube([40,30,end+2]);
+}
+
+// ---------------------------------------------------------------- caps
+cap_w = 3.2;
+cap_r = cap_id/2+cap_w;
+pad   = 3;
+module screws(z) for (s=[0,180]) rotate(s) translate([0,0,z]) rotate([0,90,0]) {
+    cylinder(d=2.9,h=30,$fn=24);
+}
+// Permanently vented: rain running down the pipe drains between the pads and
+// gas from a failed cell leaves through the floor. Insect mesh sits on the pads.
+module bottom() difference() {
+    union() {
+        difference() {
+            cylinder(r=cap_r,h=2.4+pad+16);
+            translate([0,0,2.4]) cylinder(d=cap_id,h=40);
+            translate([0,0,2.4+pad+15]) cylinder(d1=cap_id,d2=cap_id+1.6,h=1+e);
+        }
+        intersection() {
+            for (a=[45:90:359]) rotate(a) translate([8.4,-4.5,2.4-e]) cube([9.2,9,pad+e]);
+            cylinder(d=cap_id+1,h=10);
+        }
+    }
+    translate([0,0,-1]) { cylinder(d=5,h=5,$fn=32);
+        for (a=[0:90:359]) rotate(a) translate([6.5,0,0]) cylinder(d=5.5,h=5,$fn=32);
+        for (a=[0:90:359]) rotate(a) translate([14,0,0]) cylinder(d=3.4,h=5,$fn=32); }
+    screws(2.4+pad+5);
+}
+// Print with the roof on the bed.
+module top() difference() {
+    cylinder(r=cap_r,h=3+20);
+    translate([0,0,3]) cylinder(d=cap_id,h=40);
+    translate([0,0,22]) cylinder(d1=cap_id,d2=cap_id+1.6,h=1+e);
+    if (connector=="sma") translate([0,0,-1]) cylinder(d=6.6,h=9);
+    if (connector=="n")   translate([0,0,-1]) cylinder(d=16.2,h=9);
+    screws(3+13);
+}
+module ring() difference() {      // print first
+    cylinder(d=cap_id+5,h=8);
+    translate([0,0,-1]) cylinder(d=cap_id,h=10);
+}
+
+// ---------------------------------------------------------------- views
+base = 20;                        // bracket base above the pipe end
+post  = 40;
+module extras(outside=true) {     // not printed
+    if (outside) {
+    color("MidnightBlue") translate([0,0,base]) tray_frame()
+        translate([-panel_w/2,2.5,plate]) cube([panel_w,panel_l,panel_t]);
+    color("Silver") translate([0,-(sr+2+band[1]+3.5)-post/2/sin(vee/2),-60]) cylinder(d=post,h=270);
+    }
+    if (cell=="pouch") color("Gainsboro") translate([-pouch[0]/2,-pouch[1]/2,foot+end+1]) cube([pouch[0],pouch[1],pouch[2]]);
+    else color("LimeGreen") translate([0,co,foot+end+1]) cylinder(d=cell=="21700"?21.2:18.4,h=cell=="21700"?70.2:65);
+    color("Green") translate([-10,-3,hl+4]) cube([20,1.6,117]);          // planned board
+    color("Chocolate") { translate([-3,0,hl+127]) cylinder(d=1.8,h=250);
+        translate([3,0,hl+127]) cylinder(d=1.8,h=85);
+        translate([-3,-.9,hl+127]) cube([6,1.8,1.8]); }
+}
+module assembly() {
+    color([.95,.95,.92,.3]) difference() { cylinder(d=tube_od,h=tube_len);
+        translate([0,0,-1]) cylinder(d=28.2,h=tube_len+2); }
+    color("DarkOrange") translate([0,0,base]) bracket();
+    color("SteelBlue") holder();
+    color("DimGray") translate([0,0,-2.4-pad]) bottom();
+    color("DimGray") translate([0,0,tube_len+3]) rotate([180,0,0]) top();
+    extras();
+}
+if (part=="assembly") assembly();
+if (part=="inside") {
+    color("White") difference() { cylinder(d=tube_od,h=tube_len);
+        translate([0,0,-1]) cylinder(d=28.2,h=tube_len+2);
+        translate([-50,0,-1]) cube([100,100,tube_len+2]);
+        translate([-50,-2,-1]) cube([50,100,tube_len+2]); }
+    color("SteelBlue") holder();
+    color("DimGray") translate([0,0,-2.4-pad]) bottom();
+    color("DimGray") translate([0,0,tube_len+3]) rotate([180,0,0]) top();
+    extras(false);
+}
+if (part=="bracket")  bracket();
+if (part=="holder")   holder();
+if (part=="bottom")   bottom();
+if (part=="top")      top();
+if (part=="ring")     ring();
