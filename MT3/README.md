@@ -70,6 +70,8 @@ Checked on 31 December 2026.
 | Probe | Raspberry Pi Debug Probe, which is also the serial adapter | 1 |
 | For the first node | One 2.5 m bar of 32 mm PN16 pipe, one 8 mm brass or copper tube, 1 kg of PETG, black UV-resistant ties (7.6 × 370 mm and 2.5 mm wide) | 1 set |
 
+**Keeping import charges low.** Parcels from outside the EU worth up to €150 pay €3 duty and a €2 fee, plus VAT, for each type of product, not for each piece. So buy the cells and paste inside the EU, and put the panels, coax, leads and thermistors in one AliExpress basket. Pick "ships from Spain" or another EU country when it costs less than €6 more per type. At JLCPCB choose Global Standard Direct Line, which collects the charges at checkout. DHL, FedEx and UPS can add €15 or more for handling customs.
+
 Buy the rest of the pipe, tube, filament, coating and outdoor cable after the first node works. Two bars of pipe give exactly ten pieces with nothing left for the saw, so buy three.
 
 ## Ordering from JLCPCB

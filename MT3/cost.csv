@@ -25,13 +25,13 @@ Neutral silicone 280 ml,6.95,Cached price
 "TOTAL parts, with spares",552.83,55.28 a node
 "PETG, 2 kg",33.98,Live price EUR 16.99 per kg. Delivery extra. Ten nodes need about 1.4 kg. Standoffs on all ten would use up the rest
 "Raspberry Pi Debug Probe, also the serial adapter",13.73,"Cached price, RS Spain, with VAT"
-"Solder paste 138 C, 35 g",37.02,"Cached price, Farnell, with VAT. A smaller syringe would do"
+"Solder paste 138 C, 35 g",13.95,"Search price, eBay.de seller in Germany, with VAT. Delivery not checked. Farnell asks EUR 37.02"
 Flux,5.00,Assumed
 Acrylic coating spray 200 ml,19.30,"Cached price EUR 15.95, taken as without VAT"
 "SMA male to U.FL male-pin adapter, with import",8.36,Live search price USD 2.02. Import assumed
 "Cable ties, 100",3.00,Cached price
-"Things needed once, subtotal",120.39,12.04 a node
-TOTAL with things needed once,673.22,67.32 a node
+"Things needed once, subtotal",97.32,9.73 a node
+TOTAL with things needed once,650.15,65.02 a node
 "Optional: NanoVNA-H, with import",65.48,Live search price USD 51.99. Import assumed. Not in the totals
 Optional: insect mesh roll,19.79,Cached price. Not in the totals. A scrap is enough
 Comparison: solder everything yourself,141.77,"Replaces the two JLCPCB lines (129.20). Part live, part estimated. Includes thermistors. Not in the totals"
