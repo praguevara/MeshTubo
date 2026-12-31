@@ -72,7 +72,7 @@ The module pads have no paste, so they arrive flat.
 Do all of this on one board before touching the others.
 
 1. **Before the modules:** measure SYS, BAT and 3V3 to GND. None may be shorted. Solder TH1, connect the cell, then the panel once to wake the protector. Expect 3.3 V on 3V3, about 200 mA into the cell in full sun and 4.05 V at the end.
-2. **Modules:** put low-temperature paste (138 °C) on their pads, including the hidden ground pads, and place both. J1 and J2 have pins under the board, so **let that end hang about 15 mm off the hot plate** or the board will not lie flat. Heat only enough to melt that paste.
+2. **Modules:** put low-temperature paste (138 °C) on their pads, including the hidden ground pads, and place both. J1, J2 and TH1 have pins under the board, so **let that end hang about 20 mm off the hot plate** or the board will not lie flat. Heat only enough to melt that paste.
 3. **Inspect:** check the edge pads with a magnifier, and measure 3V3 to GND again.
 4. **J3** last, with an iron, or press a probe on its holes.
 5. **Program** over SWDIO and SWCLK. Fit the 868 MHz antenna before the first transmission.

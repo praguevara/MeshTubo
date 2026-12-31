@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MeshTubo v1.0 technical manual</title><style>
+@page{size:A4;margin:18mm 17mm 17mm;@bottom-right{content:counter(page);font:8.5pt Inter;color:#59616a}@bottom-left{content:'MeshTubo v1.0 technical manual';font:8.5pt Inter;color:#59616a}}@page:first{@bottom-right{content:''}@bottom-left{content:''}}
+*{box-sizing:border-box}body{font:9.6pt/1.5 Inter,"Liberation Sans",sans-serif;color:#1c2024;margin:0}
+h1{font-size:19pt;line-height:1.2;margin:0 0 4mm;break-before:page;padding-bottom:2.5mm;border-bottom:.5mm solid #d9691e}
+h2{font-size:12pt;margin:6mm 0 2mm;break-after:avoid}p{margin:0 0 2.6mm}ul,ol{margin:0 0 3mm;padding-left:5.5mm}li{margin-bottom:1.2mm}
+table{border-collapse:collapse;width:100%;margin:1mm 0 4mm;font-size:8.7pt;line-height:1.4}th{text-align:left;font-weight:600;border-bottom:.35mm solid #1c2024;padding:1.3mm 2mm 1.3mm 0;vertical-align:bottom}
+td{border-bottom:.15mm solid #d5d9dd;padding:1.4mm 2mm 1.4mm 0;vertical-align:top}tr{break-inside:avoid}td.n,th.n{text-align:right;padding-right:5mm;font-variant-numeric:tabular-nums}
+code{font:8.6pt "DejaVu Sans Mono",monospace;background:#f1f3f5;padding:.2mm 1mm;border-radius:.6mm}pre{font:8.6pt/1.6 "DejaVu Sans Mono",monospace;background:#f1f3f5;padding:3mm 4mm;margin:1mm 0 4mm;break-inside:avoid;border-radius:1mm}
+.warn{border:.35mm solid #b42318;border-radius:1mm;padding:2.6mm 4mm;margin:2mm 0 4mm;break-inside:avoid}.warn b:first-child{color:#b42318}
+.note{background:#f4f6f8;border-radius:1mm;padding:2.6mm 4mm;margin:2mm 0 4mm;break-inside:avoid}
+figure{margin:2mm 0 4mm;break-inside:avoid}figure img,figure svg{width:100%;display:block}figcaption{font-size:8.2pt;color:#59616a;margin-top:1.5mm}
+.cover{height:258mm;display:grid;grid-template-rows:auto 1fr auto;}.cover h1{break-before:auto;border:0;font-size:34pt;margin:0;padding:0;letter-spacing:-.4pt}.cover .sub{font-size:13pt;color:#59616a;margin:2mm 0 0}
+.cover img{height:172mm;width:100%;object-fit:contain;background:#abb0b3;border-radius:1.5mm;align-self:center}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}.facts b{display:block;font-size:14pt;line-height:1.25}.facts span{font-size:8.4pt;color:#59616a}
+.st{white-space:nowrap;font-weight:600}.toc{columns:2;column-gap:10mm;list-style:none;padding:0}.toc a{color:inherit;text-decoration:none}a{color:#1a5fb4}
+.two{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:8mm}
+</style></head><body>
+<section class="cover"><div><h1>MeshTubo v1.0</h1><p class="sub">Technical manual. Solar mesh radio node in a 32 mm tube</p></div>
+<img src="img/exploded.jpg" alt="Exploded view of the node">
+<div><div class="facts"><div><b>868 MHz</b><span>LoRa mesh repeater, up to 22 dBm</span></div><div><b>1.5 W</b><span>solar panel, 165 × 65 mm</span></div><div><b>5000 mAh</b><span>one 21700 cell</span></div><div><b>32 × 500 mm</b><span>PVC pressure pipe</span></div></div>
+<p class="sub" style="font-size:9.5pt;margin-top:6mm"><b style="color:#b42318">Prototype manual, December 2026.</b> No node has been built yet. Every figure is from a datasheet, a calculation or a simulation, as section 2 shows. Section 11 lists what still has to be proved.</p></div></section>
+
+<h1 id="s1">1. What the node does</h1>
+<p>MeshTubo is an unattended radio relay. It hears messages from other MeshCore devices, repeats them, and so extends the reach of the network. It charges from the sun, has nothing outside to open or press, and hangs from a pole, a railing or a tree.</p>
+<h2>Capabilities</h2>
+<table><tr><th style="width:27%">Function</th><th>What you get</th><th style="width:25%">State</th></tr>
+<tr><td>MeshCore repeater</td><td>Relays messages, keeps a list of neighbours, filters by region, avoids loops, and listens before it transmits.</td><td class="st">In firmware</td></tr>
+<tr><td>Remote administration</td><td>Change settings over the radio with a password of up to 15 characters. No need to reach the node.</td><td class="st">In firmware</td></tr>
+<tr><td>Several speeds at once</td><td>The radio can listen on up to three slower spreading factors besides its own. It answers only on its own, so this works in one direction.</td><td class="st">In firmware</td></tr>
+<tr><td>Low-battery mode</td><td>Stops repeating below 3.3 V and sleeps below 3.2 V. Wakes at 3.6 V. Off until you turn it on.</td><td class="st">In firmware</td></tr>
+<tr><td>Room server</td><td>Stores messages for a group instead of repeating. A separate build.</td><td class="st">In firmware</td></tr>
+<tr><td>Companion</td><td>Pairs with the phone app over Bluetooth. Holds up to 300 contacts. A separate build.</td><td class="st">In firmware</td></tr>
+<tr><td>Charging</td><td>Works from the hardware alone, even with a blank processor.</td><td class="st">In hardware</td></tr>
+<tr><td>Restarting a stopped charge</td><td>Gets past the charger's 6-hour limit in weak light. The board is wired for it.</td><td class="st">Firmware to write</td></tr>
+<tr><td>Sensors</td><td>One 3.3 V I2C socket. The module must bring its own pull-up resistors.</td><td class="st">Socket fitted, sensors untried</td></tr>
+<tr><td>MeshCore and Meshtastic together</td><td>A fork called ZephtaCore repeats both on one radio, if they share the same frequency, bandwidth and spreading factor.</td><td class="st">Other firmware, not ported</td></tr>
+<tr><td>2.4 GHz LoRa</td><td>The radio supports it, up to 12 dBm. It needs a second antenna.</td><td class="st">Hardware only</td></tr></table>
+<p>“In firmware” means that the feature is in the version of ZephCore we build. Repeater, room server and companion builds compile for this board. None has run on it yet.</p>
+<h2>Contents</h2>
+<ol class="toc"><li><a href="#s1">1. What the node does</a></li><li><a href="#s2">2. Specifications</a></li><li><a href="#s3">3. How it works</a></li><li><a href="#s4">4. Board and connections</a></li><li><a href="#s5">5. Radio and antenna</a></li><li><a href="#s6">6. Solar and winter</a></li><li><a href="#s7">7. Assembly</a></li><li><a href="#s8">8. First start and settings</a></li><li><a href="#s9">9. Placing the node</a></li><li><a href="#s10">10. Care and faults</a></li><li><a href="#s11">11. Limits and proof</a></li><li>Appendix: schematic</li></ol>
+
+<h1 id="s2">2. Specifications</h1>
+<table><tr><th style="width:34%">Radio</th><th>Value</th><th style="width:24%">Source</th></tr>
+<tr><td>Module and chip</td><td>Ebyte E80-900M2212S, Semtech LR2021</td><td>Datasheet</td></tr>
+<tr><td>Frequency range</td><td>850 to 930 MHz, and 2400 to 2500 MHz</td><td>Datasheet</td></tr>
+<tr><td>Transmit power</td><td>Up to 22 dBm at 868 MHz, 12 dBm at 2.4 GHz</td><td>Datasheet</td></tr>
+<tr><td>Best sensitivity</td><td>−142 dBm, LoRa, 125 kHz</td><td>Datasheet</td></tr>
+<tr><td>Antenna</td><td>Sleeve dipole inside the pipe, about 2.2 dBi</td><td>Simulation</td></tr>
+<tr><th>Processor</th><th></th><th></th></tr>
+<tr><td>Module and chip</td><td>Ebyte E73-2G4M54LP(10), Nordic nRF54L10</td><td>Datasheet</td></tr>
+<tr><td>Memory and storage</td><td>192 KB RAM and 1012 KB. The repeater uses 34 % and 21 %</td><td>Compiled build</td></tr>
+<tr><td>Larger option</td><td>E73-2G4M54LP(15), same size and pads, 256 KB and 1524 KB</td><td>Datasheet</td></tr>
+<tr><th>Power</th><th></th><th></th></tr>
+<tr><td>Cell</td><td>One 21700, 5000 mAh, with factory-welded tabs</td><td>Design</td></tr>
+<tr><td>Charge limit</td><td>4.05 V, 200 mA. Set by resistors</td><td>Datasheet</td></tr>
+<tr><td>Panel</td><td>6 V, 1.5 W, 165 × 65 × 3 mm</td><td>Design</td></tr>
+<tr><td>Highest panel voltage</td><td>18 V working, 25 V absolute limit</td><td>Datasheet</td></tr>
+<tr><td>Average current</td><td>11 mA: 8 mA listening, 3 mA for transmitting</td><td>Estimate</td></tr>
+<tr><td>Radio current when transmitting</td><td>About 114 mA</td><td>Datasheet, 915 MHz</td></tr>
+<tr><td>Time without any sun</td><td>About two weeks from full</td><td>Calculation</td></tr>
+<tr><td>Board supply</td><td>3.3 V, 300 mA regulator</td><td>Datasheet</td></tr>
+<tr><th>Body</th><th></th><th></th></tr>
+<tr><td>Pipe</td><td>PVC <b>pressure</b> pipe, 32 mm outside, 27.2 mm or more inside, 500 mm long</td><td>3D check</td></tr>
+<tr><td>Board</td><td>20 × 100 × 1.6 mm, two layers, parts on one side</td><td>Design</td></tr>
+<tr><td>Posts</td><td>Round 25 to 65 mm, or square 40 mm</td><td>3D check</td></tr>
+<tr><td>Printed parts</td><td>About 139 g of PETG or ASA</td><td>3D model</td></tr>
+<tr><td>Charging temperature</td><td>About −1 to 54 °C, measured at the cell. The cell maker allows 0 to 45 °C</td><td>Calculation</td></tr>
+<tr><td>Water protection</td><td>No rating. Vented at the bottom, sealed at the cable hole. Coat the board</td><td>Untested</td></tr></table>
+
+<h1 id="s3">3. How it works</h1>
+<figure><svg viewBox="0 0 700 214" font-family="Inter" font-size="12.5"><defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#1c2024"/></marker></defs>
+<g fill="#f4f6f8" stroke="#1c2024" stroke-width="1.2"><rect x="4" y="20" width="104" height="52" rx="3"/><rect x="160" y="20" width="124" height="52" rx="3"/><rect x="336" y="20" width="118" height="52" rx="3"/><rect x="506" y="20" width="128" height="52" rx="3"/><rect x="160" y="142" width="124" height="52" rx="3"/><rect x="336" y="142" width="118" height="52" rx="3"/><rect x="506" y="142" width="128" height="52" rx="3"/></g>
+<g text-anchor="middle" fill="#1c2024"><g font-weight="600"><text x="56" y="42">Panel</text><text x="222" y="42">Charger</text><text x="395" y="42">Regulator</text><text x="570" y="42">Processor</text><text x="222" y="164">Protector</text><text x="395" y="164">Cell</text><text x="570" y="164">Radio</text></g>
+<g font-size="11" fill="#59616a"><text x="56" y="59">6 V, 1.5 W</text><text x="222" y="59">BQ25185</text><text x="395" y="59">3.3 V</text><text x="570" y="59">nRF54L10</text><text x="222" y="181">XB5353A</text><text x="395" y="181">21700</text><text x="570" y="181">LR2021, to antenna</text></g></g>
+<g stroke="#1c2024" stroke-width="1.4" fill="none"><path d="M108 46H158" marker-end="url(#a)"/><path d="M284 46H334" marker-end="url(#a)"/><path d="M454 46H504" marker-end="url(#a)"/><path d="M222 74V140" marker-end="url(#a)" marker-start="url(#a)"/><path d="M286 168H334" marker-end="url(#a)" marker-start="url(#a)"/><path d="M570 74V140" marker-end="url(#a)" marker-start="url(#a)"/><path d="M480 46V168H504" marker-end="url(#a)"/></g>
+<text x="578" y="111" font-size="11" fill="#59616a">commands and data</text><text x="230" y="111" font-size="11" fill="#59616a">charge and supply</text></svg><figcaption>Power and data. The protector sits in the cell's negative lead.</figcaption></figure>
+<h2>Charging</h2>
+<ul><li>The sun runs the node first. What is left charges the cell, at up to 200 mA.</li><li>Charging ends at 4.05 V instead of the usual 4.2 V. The cell gives up some capacity and ages more slowly.</li><li>A thermistor on the cell stops charging in frost and in great heat. It stops near −1.3 °C and starts again near 3.8 °C.</li><li>The charger gives up after 6 hours, or after 1.5 hours if the cell was flat. It starts afresh the next morning.</li></ul>
+<h2>What happens as the cell empties</h2>
+<table><tr><th class="n" style="width:16%">Cell</th><th>Event</th><th style="width:26%">Done by</th></tr>
+<tr><td class="n">3.3 V</td><td>Stops repeating. Remote administration still works</td><td>Firmware, if turned on</td></tr>
+<tr><td class="n">3.2 V</td><td>Radio off. Checks the cell every 10 minutes and resumes at 3.6 V</td><td>Firmware, if turned on</td></tr>
+<tr><td class="n">about 3.1 V</td><td>Transmitting at this level would reset the processor</td><td>Simulation</td></tr>
+<tr><td class="n">3.0 V</td><td>The charger disconnects the load. It needs about 3.15 V, or sun, to reconnect</td><td>Charger</td></tr>
+<tr><td class="n">2.4 V</td><td>The protector disconnects the cell. Sun should bring it back</td><td>Protector, to be tested</td></tr></table>
+<h2>Protection</h2>
+<p>The protector also opens at 4.30 V, 3 A or a short circuit, and a 2 A fuse stands behind it. A diode blocks a panel connected backwards. <b>Nothing protects against a reversed cell.</b></p>
+
+<h1 id="s4">4. Board and connections</h1>
+<figure><svg viewBox="0 0 700 246" font-family="Inter" font-size="11.5"><image href="img/board.png" x="20" y="54" width="660" height="132.4"/>
+<g stroke="#d9691e" stroke-width="1.3" fill="none"><path d="M44 58V34"/><path d="M52 184V206"/><path d="M250 58V34"/><path d="M247 184V206"/><path d="M123 116V34"/><path d="M367 184V206"/><path d="M545 184V206"/><path d="M629 82V34"/><path d="M629 158V206"/><path d="M157 128V206"/></g>
+<g text-anchor="middle" font-weight="600"><text x="44" y="26">J2 cell</text><text x="123" y="26">TH1</text><text x="250" y="26">J3 programming</text><text x="629" y="26">2.4 GHz, leave empty</text><text x="52" y="221">J1 panel</text><text x="157" y="221">U1 charger</text><text x="247" y="221">J4 sensors</text><text x="367" y="221">Processor</text><text x="545" y="221">Radio</text><text x="636" y="221">868 antenna</text></g></svg><figcaption>Front of the board, plug end on the left. The picture shows the LP(15) module, which looks the same as the LP(10).</figcaption></figure>
+<table><tr><th style="width:12%">Socket</th><th style="width:27%">Plug</th><th>Pins</th></tr>
+<tr><td>J1 panel</td><td>JST XH, 2 pins (XHP-2)</td><td>+ and −, printed on the board</td></tr>
+<tr><td>J2 cell</td><td>JST PH, 2 pins (PHR-2)</td><td>+ and −, printed on the board</td></tr>
+<tr><td>J3</td><td>7 pins, 2.54 mm</td><td>3V3, GND, RST, TX, RX, DIO, CLK. Signals are 3.3 V</td></tr>
+<tr><td>J4 sensors</td><td>4 pins, 1.0 mm, Qwiic order</td><td>GND, 3V3, SDA, SCL</td></tr>
+<tr><td>TH1</td><td>Two holes</td><td>10 kΩ thermistor, either way round</td></tr>
+<tr><td>868</td><td>IPEX-1</td><td>Antenna</td></tr></table>
+<div class="warn"><b>Measure before you plug in.</b> Bought JST leads come with red and black either way round. Check each one with a meter against the + and − on the board. A reversed cell will probably destroy the board.</div>
+<h2>Processor pins</h2>
+<div class="two"><table><tr><th>Signal</th><th>Pin</th></tr><tr><td>Radio chip select</td><td>P1.12</td></tr><tr><td>Radio clock</td><td>P1.11</td></tr><tr><td>Radio data</td><td>P1.09, P1.10</td></tr><tr><td>Radio busy</td><td>P1.13</td></tr><tr><td>Radio interrupt (DIO8)</td><td>P1.07</td></tr><tr><td>Radio reset</td><td>P1.08</td></tr></table>
+<table><tr><th>Signal</th><th>Pin</th></tr><tr><td>Charger on/off. High stops it</td><td>P2.08</td></tr><tr><td>Charger status 1, 2</td><td>P1.14, P2.01</td></tr><tr><td>Cell voltage, one third</td><td>P1.04</td></tr><tr><td>Sensor SDA, SCL</td><td>P1.02, P1.03</td></tr><tr><td>Serial TX, RX</td><td>P1.05, P1.06</td></tr></table></div>
+
+<h1 id="s5">5. Radio and antenna</h1>
+<p>The node uses the band from 869.4 to 869.65 MHz. European rules allow 500 mW radiated there, with the transmitter on for at most 10 % of the time. With 22 dBm and this antenna the node radiates about 160 mW. Check the rules where you install it.</p>
+<h2>Antenna</h2>
+<p>The antenna is made from thin 50 Ω coax and sits at the top of the pipe. It covers all directions at the horizon.</p>
+<table><tr><th style="width:30%">Part</th><th>Size</th></tr><tr><td>Upper wire</td><td>73 mm of the coax core, or a 2 mm wire soldered to it</td></tr><tr><td>Sleeve</td><td>Metal tube 82 mm long and 8 mm across, around the coax. Soldered to the braid at the top, open at the bottom</td></tr><tr><td>Position</td><td>Tip 3 mm below the top of the pipe</td></tr><tr><td>Coax to the board</td><td>About 300 mm, straight down the middle, with an IPEX-1 plug</td></tr><tr><td>Tuning</td><td>Trim the upper wire inside the pipe until the lowest SWR is at 870 MHz</td></tr></table>
+<div class="warn"><b>Never transmit without the antenna.</b> It can damage the radio. Use the socket marked 868, not 2.4G.</div>
+<div class="two"><figure><img src="img/horizon.png" alt="Gain around the horizon"><figcaption>Simulated gain in each direction, in dBi.</figcaption></figure><div><h2 style="margin-top:2mm">Metal posts</h2><p>End the post below the antenna: no higher than 300 mm above the bottom of the pipe.</p><p>If a metal post runs past the antenna, the side behind it loses 5 to 7 dB. The other side gains a little. The SWR goes from 1.4 to 1.7, which the radio tolerates.</p><h2>Common mistakes</h2><p>Stripped coax without a sleeve can lose up to 13 dB. A braid folded tightly back over the coax loses about 4 dB.</p></div></div>
+
+<h1 id="s6">6. Solar and winter</h1>
+<p>We simulated ten winters of real hourly weather, November to February from 2015 to 2024. The node drew 11 mA on average and its 1.5 W panel faced south at 60°.</p>
+<figure>@CHART@<figcaption>Lowest charge reached in the worst of ten winters, in open sky. Simulated.</figcaption></figure>
+<table><tr><th>Winters with an outage, out of ten</th><th class="n">Open sky</th><th class="n">Half the light</th></tr><tr><td>Valencia, Barcelona, Sevilla, Lleida, Madrid</td><td class="n">0</td><td class="n">0</td></tr><tr><td>A Coruña, Lugo</td><td class="n">0</td><td class="n">7</td></tr><tr><td>Burgos</td><td class="n">0</td><td class="n">5</td></tr><tr><td>Navacerrada, mountain</td><td class="n">1</td><td class="n">10</td></tr></table>
+<h2>Choosing a place</h2>
+<ul><li><b>Direction:</b> south is best. South-east and south-west also work in open sky. North does not.</li><li><b>Shade:</b> half the light is enough in the south, the east and Madrid. The north needs open sky.</li><li><b>Flat against the pipe:</b> works in open sky, but leaves less in reserve.</li><li><b>Mountains:</b> use grey pipe. It warms the cell and kept Navacerrada above 40 %.</li><li><b>Hot places:</b> use white pipe. Grey raised the hottest cell in Sevilla from 48 to 59 °C.</li></ul>
+<p>The model leaves out snow and ice on the panel, valley fog and nearby buildings.</p>
+
+<h1 id="s7">7. Assembly</h1>
+<figure><img src="img/inside.jpg" alt="Cutaway of the node"><figcaption>From left to right: vented cap, cell in its holder, board, coax, antenna, top cap.</figcaption></figure>
+<div class="warn"><b>Buy pressure pipe, not drainage pipe.</b> 32 mm drainage pipe has a 3 mm wall and is 26 mm inside. The battery holder does not fit in it.</div>
+<div class="note"><b>Build one node completely, and test it, before soldering modules to the other boards.</b></div>
+<h2>Board</h2>
+<ol><li>Before fitting the modules, measure from SYS, BAT and 3V3 to GND. None may be shorted.</li><li>Solder the thermistor on insulated leads. If its leads touch, the node can switch off until the sun returns.</li><li>Connect the cell, then the panel for a moment. Expect 3.3 V on 3V3.</li><li>Disconnect both. Put 138 °C solder paste on the pads of the two modules, hidden ones included, and place them.</li><li>Heat on the hot plate. Let the plug end hang 20 mm over the edge, because the pins of J1, J2 and the thermistor stick out underneath. Use only enough heat to melt the paste.</li><li>Check the joints with a magnifier and measure 3V3 to GND again. Fit J3 with an iron if you want it.</li></ol>
+<h2>Pipe</h2>
+<ol><li>Print the test ring and one holder. Check both on your pipe before printing the rest.</li><li>Slide the bracket on, 20 mm above the bottom of the pipe, and tighten its clamp. Drill the 7 mm cable hole through it, and the four cap screw holes. Do this with the pipe empty.</li><li>Glue the panel to the tray with neutral silicone.</li><li>The panel plug is too big for the hole. Use a lead with the plug fitted, push its bare wires out from inside, and join them to the panel cable outside with glue-lined heat shrink. Leave 150 mm of lead inside.</li><li>Put the cell in its holder and tape the thermistor to its middle. Stand the board on the holder and tie it.</li><li>Program the board, plug in the antenna, then the cell and the panel, all outside the pipe.</li><li>Slide everything in from the bottom, antenna first. Pull the spare lead back out as it goes. Hold the coax and the antenna in the middle with foam rings.</li><li>Seal the cable hole with neutral silicone and leave a drip loop outside.</li><li>Put insect mesh in the bottom cap and leave it unsealed. Fix both caps with 2.9 × 6.5 mm stainless screws. Longer ones could reach the cell.</li></ol>
+
+<h1 id="s8">8. First start and settings</h1>
+<h2>Program</h2>
+<ol><li>Power the board from its cell. Use 3V3 on J3 only as the voltage reference of the probe.</li><li>Connect a debug probe to DIO, CLK, GND and 3V3, and load the repeater firmware.</li><li>For settings, connect a 3.3 V serial adapter to TX, RX and GND, at 115200 baud. TX goes to RX. Do not use a 5 V adapter.</li></ol>
+<h2>Set up a repeater</h2>
+<p>The radio values below are examples. All nodes in a network must use the same frequency, bandwidth and spreading factor, so ask your local group.</p>
+<pre>set name Hilltop-1
+password your-password
+set radio 869.618,62.5,8,8
+set dutycycle 10
+set tx 22
+set lat 40.0
+set lon -4.0
+set lowbatt on
+reboot</pre>
+<table><tr><th style="width:40%">Command</th><th>Use</th></tr>
+<tr><td><code>ver</code></td><td>Firmware version</td></tr><tr><td><code>neighbors</code></td><td>Repeaters heard nearby</td></tr><tr><td><code>stats-core</code>, <code>stats-radio</code></td><td>Counters and radio state, over the serial port only</td></tr><tr><td><code>get lowbatt</code></td><td>Low-battery limits and the cell voltage now</td></tr><tr><td><code>set adc.multiplier target 3900</code></td><td>Corrects the voltage reading. Put in the millivolts your meter shows</td></tr><tr><td><code>set extra.sf 9</code></td><td>Also listens on spreading factor 9. Every extra one must be higher than the main one</td></tr><tr><td><code>set flood.max 10</code></td><td>Longest path, in hops, that it will repeat</td></tr><tr><td><code>set guest.password …</code></td><td>Closes guest access, which is open to anyone until you set this</td></tr><tr><td><code>advert</code></td><td>Announces the node to the network</td></tr></table>
+<h2>Tests before it goes outside</h2>
+<ol><li>Measure the average current. This manual assumes 11 mA.</li><li>Exchange messages with another node, some distance away.</li><li>Let the cell run down until it cuts off. Then check that the panel brings it back.</li><li>Cool the thermistor and check that charging stops.</li><li>Leave the node outside for a week and check the voltage every day.</li></ol>
+
+<h1 id="s9">9. Placing the node</h1>
+<div style="display:grid;grid-template-columns:1fr 48mm;gap:8mm"><div>
+<table><tr><th style="width:24%">Place</th><th>How</th></tr><tr><td>Post or railing</td><td>Two hose clamps up to 12 mm wide through the bracket. Round 25 to 65 mm, or square 40 mm</td></tr><tr><td>City roof</td><td>As high as you can, clear of metal. Look for four hours or more of winter sun</td></tr><tr><td>Hilltop</td><td>Grey pipe. Two clamps and a safety cord. Expect ice</td></tr><tr><td>Tree</td><td>Pass a UV-resistant rope through both ribs of the bracket and tie the pipe near its top, so it hangs upright. Leaves cost light and range</td></tr></table>
+<ul><li>Height matters more than power. A clear view beats any setting.</li><li>Keep the pipe upright, with the vented cap at the bottom.</li><li>Get permission from the owner, and write your contact details on the pipe.</li><li>The node has no lightning protection.</li><li>The bracket has not been tested in wind.</li></ul></div>
+<figure style="margin:0"><img src="img/mounted.png" alt="Node on a post"><figcaption>Node on a short post that ends below the antenna.</figcaption></figure></div>
+
+<h1 id="s10">10. Care and faults</h1>
+<p>Once a year, before winter: clean the panel, check the clamps and the silicone, clear the vents, and read the cell voltage by radio.</p>
+<table><tr><th style="width:29%">Symptom</th><th style="width:33%">Likely cause</th><th>What to do</th></tr>
+<tr><td>Dead with a new cell</td><td>The protector is asleep</td><td>Connect the panel in the sun for a moment</td></tr>
+<tr><td>Dead at night, alive in the sun</td><td>Empty cell, or shorted thermistor leads</td><td>Measure the cell. Check the thermistor for 10 kΩ at 25 °C</td></tr>
+<tr><td>Does not charge in the sun</td><td>Cell too cold or too hot, panel reversed, or the 6-hour limit</td><td>Check the plug with a meter. Wait for the next morning</td></tr>
+<tr><td>Resets when transmitting</td><td>Low cell voltage</td><td>Turn on low-battery mode</td></tr>
+<tr><td>Hears nobody</td><td>Other radio settings, or the antenna in the wrong socket</td><td>Compare <code>get radio</code> with a node that works. Use the socket marked 868</td></tr>
+<tr><td>Short range on one side</td><td>A metal post beside the antenna</td><td>Raise the node or shorten the post</td></tr>
+<tr><td>Wrong battery reading</td><td>Not calibrated</td><td>Use <code>set adc.multiplier target</code></td></tr></table>
+<h2>Battery safety</h2>
+<ul><li>Never solder directly to a cell. Buy it with welded tabs.</li><li>Do not use a cell that is dented, swollen, or has been below 2 V.</li><li>Keep the bottom cap open. It lets gas out if the cell fails.</li><li>Take the cell to a battery collection point at the end of its life.</li></ul>
+
+<h1 id="s11">11. Limits and proof</h1>
+<p>No board has been made and no part has been printed. This is what stands behind the figures in this manual.</p>
+<table><tr><th style="width:27%">Subject</th><th>Checked so far</th><th style="width:36%">Only a real node can show</th></tr>
+<tr><td>Circuit</td><td>Every pin compared with the datasheets, then again in a separate review</td><td>Behaviour with real parts</td></tr>
+<tr><td>Board</td><td>No rule errors. The factory files match the schematic. Module pads match the maker's drawings</td><td>Solder quality</td></tr>
+<tr><td>Power</td><td>Simulated voltage drops, heat and transmit peaks</td><td>Real current, recovery from an empty cell</td></tr>
+<tr><td>Radio</td><td>Antenna simulated with two programs. Radio settings match Ebyte's own demo</td><td>Output power, tuning, range</td></tr>
+<tr><td>Winter</td><td>Ten winters of weather at nine places</td><td>A winter outside</td></tr>
+<tr><td>Fit</td><td>The 3D board, plugs, cables and cell inside the pipe</td><td>Print accuracy, strength, water</td></tr>
+<tr><td>Firmware</td><td>Compiles for this board</td><td>Everything else</td></tr></table>
+<h2>Known gaps</h2>
+<ul><li>The charger restart is not written, so weak light is used less well than it could be.</li><li>There is no watchdog yet. A hang would last until the cell runs down and the sun resets the node.</li><li>The repeater build has Bluetooth off. Updates need a cable to J3.</li><li>Charging is allowed a little outside the cell maker's temperature range, at a low current and voltage.</li><li>The node has not been tested for CE marking. Whoever sells it must do that.</li></ul>
+<h2>Credits</h2>
+<p>The tube layout follows <a href="https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/">Karman's Tube Solar</a> by Carlos Sancho (CC BY-SA 4.0). Firmware is based on <a href="https://github.com/liquidraver/ZephCore">ZephCore</a> and <a href="https://github.com/meshcore-dev/MeshCore">MeshCore</a>. Weather data is from <a href="https://open-meteo.com/">Open-Meteo</a> and ERA5 (CC BY 4.0).</p>
+</body></html>

@@ -1,6 +1,6 @@
 # MeshTubo
 
-**The current board is v1.0, in [`MT3/`](MT3/README.md). Order only the files in [`MT3/jlcpcb/`](MT3/jlcpcb/).** Everything below describes the older MT1-E board, kept for reference.
+**The current board is v1.0, in [`MT3/`](MT3/README.md). Order only the files in [`MT3/jlcpcb/`](MT3/jlcpcb/).** The [technical manual](Manual/MeshTubo-v1.0-manual.pdf) explains the whole node. Everything below describes the older MT1-E board, kept for reference.
 
 ## Older board: MT1-E bench engineering package
 
