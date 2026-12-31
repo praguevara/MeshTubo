@@ -45,7 +45,7 @@ Make a sleeve dipole from thin 50 ohm coax and plug it into the socket marked 86
 
 Do not use stripped coax without a sleeve: it can lose 13 dB. Do not fold the braid tightly back over the jacket: that loses about 4 dB. These sizes come from simulation and have not been built.
 
-End a metal post below 300 mm from the bottom of the pipe. A mast that passes the antenna raises the SWR and takes 5-7 dB from the side behind it.
+End a metal post below 300 mm from the bottom of the pipe. In simulation, a mast that passes the antenna 16 mm from the pipe raises the SWR from 1.4 to 1.7 and takes 5-7 dB from the side behind it.
 
 ## Limits
 
