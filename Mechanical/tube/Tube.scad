@@ -272,9 +272,9 @@ module extras(outside=true) {     // not printed
         color("White") { translate([-9.3,1.6,0]) cube([7.4,6.1,11.5]); translate([3.4,1.6,0]) cube([5.9,4.8,7.6]); }
         color("Silver") { translate([-9,1.6,47]) cube([13,2.5,13]); translate([-8,1.6,69]) cube([16,3,26]); }
     }
-    color("Chocolate") { translate([-3,0,hl+16+board_l]) cylinder(d=1.8,h=250);
-        translate([3,0,hl+16+board_l]) cylinder(d=1.8,h=85);
-        translate([-3,-.9,hl+16+board_l]) cube([6,1.8,1.8]); }
+    feed = tube_len-3-73;             // antenna: 73 mm wire above, 82 mm sleeve below
+    color("Chocolate") translate([0,0,feed]) { cylinder(d=2,h=73); translate([0,0,-82]) cylinder(d=8,h=82); }
+    color("DimGray") translate([0,0,hl+gap+board_l-8]) cylinder(d=2,h=feed-82-(hl+gap+board_l-8));
 }
 module assembly() {
     color([.95,.95,.92,.3]) difference() { cylinder(d=tube_od,h=tube_len);

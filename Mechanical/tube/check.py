@@ -70,8 +70,8 @@ for wall in (1.6,2.4): ok(f'2.9 x 6.5 cap screw, {wall} wall: tip stays {16-wall
 vent=math.pi/4*(5**2+4*5.5**2+4*3.4**2)
 ok(f'bottom cap floor openings {vent:.0f} mm2 before mesh',vent>100)
 for k,h in H.items():
-    top=h+10+100+6+250; need=math.ceil((top+8)/10)*10
-    ok(f'{k}: holder, 100 mm board and 250 mm J-pole reach {top:.0f} mm, use a pipe of at least {need} mm',need<=(530 if 'pouch' in k else 500))
+    top=h+10+100+140+82+73; need=math.ceil((top+3)/10)*10
+    ok(f'{k}: holder, 100 mm board, 140 mm gap and 155 mm antenna reach {top:.0f} mm, use a pipe of at least {need} mm',need<=(530 if 'pouch' in k else 500))
 print('\nDownward faces flatter than 45 degrees, away from the bed (area mm2 / smaller side of the box around it, mm):')
 for n,m in M.items():
     mask=(m.face_normals[:,2]<-.72)&(m.triangles_center[:,2]>.4)

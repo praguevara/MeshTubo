@@ -39,9 +39,19 @@ The panel plug is a larger JST XH, so the two cannot be swapped.
 - Charger and protector pins match their datasheets.
 - LCSC part codes and prices were looked up on 2026-12-31.
 
+## Simulated
+
+None of this has been measured yet.
+
+- **Power:** 4 mV lost from cell to regulator, 7 mV to the radio, and a 16 mV dip when transmitting. In a 50 °C pipe the charger slows from 200 to 182 mA.
+- **Signals:** no ringing or crosstalk problem at 8 MHz. The clock radiates at least 27 dB under the EN 55032 class B limit. Bus traffic during reception can add noise, so firmware should not poll the radio constantly.
+- **Bluetooth:** the area without copper is enough. About 25 dB to spare at 10 m.
+- **868 MHz:** leave pads 12 and 15 of the radio open, and never transmit without the antenna. See [the antenna](../Mechanical/tube/README.md#antenna).
+
+Not simulated: noise inside the modules, transmitter harmonics, static discharge.
+
 ## Still open
 
-- Simulation and independent review of the layout.
 - Firmware for the new charger. The old firmware expects the BQ25186.
 - Firmware must stop transmitting below 3.2 V at the cell. In simulation, transmitting below about 3.1 V trips the charger's cutoff and resets the processor.
 - Fresh prices for the modules, panel and board.

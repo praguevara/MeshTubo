@@ -34,7 +34,18 @@ Use PETG or ASA in the orientation supplied. The model is drawn to print without
 7. Fix each cap with two 2.9 × 6.5 mm stainless screws. Drill the pipe before the cell goes in. Longer screws could reach the battery.
 8. Fix to a post with two clamps or UV-resistant straps through the slots. For a tree, pass the rope through both triangular ribs and tie the pipe near its top so it hangs upright.
 
-Keep a metal post below the J-pole.
+## Antenna
+
+Make a sleeve dipole from thin 50 ohm coax and plug it into the socket marked 868:
+
+- **Upper wire:** 73 mm of the coax core, or a 2 mm wire soldered to it.
+- **Sleeve:** a metal tube 82 mm long and 8 mm across, going down over the coax. Solder it to the braid at the top and leave the bottom open. Copper tape on a plastic tube works.
+- **Position:** tip 3 mm below the top of the pipe. About 300 mm of coax runs straight down the middle.
+- **Tuning:** trim the upper wire inside the pipe until the lowest SWR is at 870 MHz.
+
+Do not use stripped coax without a sleeve: it can lose 13 dB. Do not fold the braid tightly back over the jacket: that loses about 4 dB. These sizes come from simulation and have not been built.
+
+End a metal post below 300 mm from the bottom of the pipe. A mast that passes the antenna raises the SWR and takes 5-7 dB from the side behind it.
 
 ## Limits
 
