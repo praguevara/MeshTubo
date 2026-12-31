@@ -15,23 +15,26 @@ def export(item):
     if r.returncode or 'WARNING' in r.stderr: sys.exit(name+'\n'+r.stderr)
     return name,trimesh.load(f)
 with ThreadPoolExecutor(4) as p: M=dict(p.map(export,JOBS.items()))
-fails=0
+fails=0; CAP=13.4   # bottom cap floor below the pipe end
 def ok(text,good):
     global fails; fails+=not good; print(('PASS ' if good else 'FAIL ')+text)
 def hit(a,b): return trimesh.boolean.intersection([a,b],engine='manifold').volume
 def at(m,x=0,y=0,z=0): m=m.copy(); m.apply_translation([x,y,z]); return m
 def cyl(d,h,z=0,x=0,y=0): return at(cylinder(radius=d/2,height=h,sections=180),x,y,z+h/2)
 def pipe(od,bore): return trimesh.boolean.difference([cyl(od,500),cyl(bore,512,-6)],engine='manifold')
+def holes(p,z=13,d=6):
+    q=cylinder(radius=d/2,height=60,sections=64,transform=trimesh.transformations.rotation_matrix(math.pi/2,[0,1,0])); q.apply_translation([0,0,z])
+    return trimesh.boolean.difference([p,q],engine='manifold')
 for n,m in M.items(): ok(f'{n}: closed single body, {m.volume*1.27e-3:.0f} g if solid PETG, box {"x".join(f"{v:.0f}" for v in m.extents)} mm',m.is_watertight and len(m.split())==1)
 
 ok('control: a 33 mm pipe and a 22.5 mm cell are caught',hit(cyl(33,500),at(M['bracket'],z=20))>10 and hit(cyl(22.5,70,10.6,0,-.75),M['holder-21700'])>10)
-B=at(M['bracket'],z=20); C=at(M['cap-bottom'],z=-5.4)
+B=at(M['bracket'],z=20); C=at(M['cap-bottom'],z=-CAP)
 flip=M['cap-top-sma'].copy(); flip.apply_transform(trimesh.transformations.rotation_matrix(math.pi,[1,0,0])); T=at(flip,z=503)
 for od,bore in ((32,27.2),(32,28.8),(32.3,27.5)):
-    P=pipe(od,bore); v={'bracket':hit(P,B),'bottom cap':hit(P,C),'top cap':hit(P,T),**{k:hit(P,M[k]) for k in M if k.startswith('holder')}}
+    P=holes(pipe(od,bore)); v={'bracket':hit(P,B),'bottom cap':hit(P,C),'top cap':hit(P,T),**{k:hit(P,M[k]) for k in M if k.startswith('holder')}}
     ok(f'pipe {od} OD, {bore} bore clears everything',max(v.values())<.01)
 ok('bracket clears bottom cap',hit(B,C)<.01)
-for k in ('holder-18650','holder-21700','holder-pouch'): ok(f'{k} stands on the bottom cap without overlap',hit(M[k],C)<.01)
+for k in ('holder-18650','holder-21700','holder-pouch'): ok(f'{k} stands on the bottom cap without overlap',hit(M[k],C)<.01 and hit(at(M[k],z=-.3),C)>5)
 
 z0=8+2.4; hr=13.3
 for size,cr,dias,lens in (('18650',9.55,(18.2,18.6,18.9),(65,70)),('21700',10.95,(21.0,21.4,21.7),(70.2,73.5))):
@@ -66,7 +69,9 @@ for z in (9,56):
     ok(f'12 x 1 mm clamp band passes at height {z}',hit(at(box([90,1,12]),0,-(32.7/2+2.8+4),20+z),B)<.01)
 r=32.7/2+2.8; band=trimesh.boolean.difference([cyl(2*r+2.4,12,20+78),cyl(2*r+.04,14,20+77)],engine='manifold')
 ok('12 mm hose clamp passes round the pipe collar',hit(band,B)<.01)
-for wall in (1.6,2.4): ok(f'2.9 x 6.5 cap screw, {wall} wall: tip stays {16-wall-(6.5-3.2)+wall-10.8:.1f} mm from the holder foot',16-(6.5-3.2)-10.8>.5)
+for od,bore in ((32,27.2),(32,28.8),(32.3,27.5)):
+    P=holes(pipe(od,bore)); pull=hit(P,at(C,z=-.6)); ok(f'cap studs sit in 6 mm holes, {od} pipe, and hold when pulled. The pads stop the pipe',hit(P,C)<.01 and pull>1 and hit(P,at(C,z=.3))>10)
+G=at(M['test-ring'],z=-2); ok('drill guide clears the pipe and its holes line up with the studs',hit(pipe(32,27.2),G)<.01 and hit(cylinder(radius=2.9,height=60,sections=64,transform=trimesh.transformations.translation_matrix([0,0,13])@trimesh.transformations.rotation_matrix(math.pi/2,[0,1,0])),G)<.01)
 vent=math.pi/4*(5**2+4*5.5**2+4*3.4**2)
 ok(f'bottom cap floor openings {vent:.0f} mm2 before mesh',vent>100)
 for k,h in H.items():

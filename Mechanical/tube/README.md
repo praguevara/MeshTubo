@@ -10,23 +10,26 @@ The layout follows [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/gu
 
 ![Pull-out frame, assembled and apart](frame.png)
 
-**The pull-out frame** holds the 21700 cell, the v1.0 board and the antenna in the middle of the pipe. Undo the bottom cap and pull the cord, and everything comes out in one piece. Spring fingers and rings take up the play in pipes from 26.2 to 28.8 mm inside.
+**The pull-out frame** holds the 21700 cell, the v1.0 board and the antenna in the middle of the pipe. Lift the two lips of the bottom cap to take it off and pull the cord, and everything comes out in one piece. Nothing in the pipe or the caps needs a screw. Spring fingers and rings take up the play in pipes from 26.2 to 28.8 mm inside.
+
+![Snap tongues on the cap and buckle on the frame](snaps.png)
 
 | Part | Solid PETG | Notes |
 |---|---:|---|
 | `bracket` | 102 g | 165 × 65 × 3 mm panel at 60°. Posts 25-65 mm round or 40 mm square |
 | `frame-battery` | 11 g | Clip for a 21700 cell up to 21.7 × 73.5 mm, bare, tabbed or wired |
-| `frame-tray` | 15 g | Holds the board on all sides without screws |
+| `frame-tray` | 16 g | Holds the board on all sides |
 | `frame-mast` | 10 g | Carries the coax and the antenna tube |
 | `frame-ring` (print 2) | 1 g each | Slide on the antenna tube |
 | `frame-tipring` | 1 g | Slides on the antenna wire |
 | `holder-18650` | 10 g | Bare, tabbed or wired cells up to 18.9 × 70 mm |
 | `holder-21700` | 9 g | Simpler holder without the frame, up to 21.7 × 73.5 mm |
 | `holder-pouch` | 19 g | Up to 25 × 5 × 102 mm |
-| `cap-bottom` | 13 g | Vented floor |
-| `cap-top-*` | 13-14 g | Plain, SMA or N. A bought PVC cap replaces the plain one |
+| `cap-bottom` | 18 g | Vented floor. Clicks onto the pipe |
+| `cap-top-*` | 13-14 g | Plain, SMA or N. Glued on. A bought PVC cap replaces the plain one |
+| `test-ring` | 8 g | Fit test and drill guide |
 
-Print one bracket, the frame and two caps: about 167 g, or €3.20 at €18.99/kg. For an 18650 or a pouch, print its holder instead of the frame.
+Print one bracket, the frame and two caps: about 174 g, or €3.31 at €18.99/kg. For an 18650 or a pouch, print its holder instead of the frame.
 
 ## Print
 
@@ -37,15 +40,15 @@ Use PETG or ASA in the orientation supplied. The model is drawn to print without
 ## Assemble
 
 1. Slide the bracket on, 20 mm above the bottom of the pipe. Tighten a hose clamp up to 12 mm wide around the slit collar.
-2. With the pipe empty, drill the 7 mm cable hole through the bracket and clean its edge.
+2. With the pipe empty, drill the 7 mm cable hole through the bracket. Push the test ring onto the bottom of the pipe and drill the two 6 mm cap holes through it. Clean all the edges, inside too.
 3. Bond the panel to the tray with neutral silicone. Check first that its solder joints fall in the openings of the tray. If not, raise it on a thicker layer.
 4. **Antenna:** make it and put it on the mast with its rings and a small cable tie, as in the [video](../../Manual/antenna/sleeve-dipole.mp4).
-5. **Board:** screw the tray to the battery clip with a 2.9 × 6.5 mm screw. Lay the board in the tray from the front and push it down into its slot. Slide the mast in from above, so its lip holds the top edge, and fix it with a second screw. Plug the antenna into the socket marked 868.
+5. **Board:** push the tray into the battery clip until its buckle clicks. Lay the board in the tray from the front and push it down into its slot. Push the mast in from above until it clicks. Its lip holds the top edge of the board. To open a buckle, squeeze its two arms through the side windows. Plug the antenna into the socket marked 868.
 6. **Cell:** snap it into the clip and fill spare length with foam. Tape the thermistor to one side of its open face, halfway up. Tie a cord through the hole in the foot.
 7. **Panel cable:** the plug is 9.3 mm across and cannot pass the 7 mm hole. Take two thin wires, up to 1.7 mm thick, with the plug already on them. Push the bare ends out through the hole from inside, and join them to the panel cable outside with glue-lined heat shrink. Leave 120 mm inside, so the plug can hang out of the bottom of the pipe. Seal the hole with neutral silicone and leave a drip loop outside.
 8. Connect the cell and the panel, then slide the frame in from the bottom, antenna first. The spare lead folds down in front of the cell. To take the frame out, pull it until the board shows and unplug the panel.
 9. Put insect mesh on the four pads inside the bottom cap. Do not seal this cap.
-10. Fix each cap with two 2.9 × 6.5 mm stainless screws. Drill the pipe before the cell goes in. Longer screws could reach the battery.
+10. Glue the top cap on. It never has to come off. PVC cement does not hold PETG, so use it only for a bought PVC cap, and neutral silicone for a printed one. Push the bottom cap on until both studs click into their holes.
 11. Fix to a post with two clamps or UV-resistant straps through the slots. For a tree, pass the rope through both triangular ribs and tie the pipe near its top so it hangs upright.
 
 ## Antenna
@@ -69,6 +72,7 @@ End a metal post below 300 mm from the bottom of the pipe. In simulation, a mast
 - Cut the pipe to 500 mm for an 18650 or 21700, or 530 mm for the pouch.
 - Solder nothing directly to a cell. Buy it with tabs or wires. The holder has no metal contacts. See [cell wiring](../../MT3/README.md#wiring-the-cell). Between a bare cell and the board protector the wires have no protection, so insulate them well.
 - The open floor drains water and gives gas a way out. It has not been tested with a failing cell.
+- The snaps have only been checked on the computer. Before you print a set, click the cap and one buckle on and off about ten times. PETG gets brittle in strong sun, so ASA is better for the bottom cap.
 - Coat the board, because outside air enters the pipe.
 
 ## Rebuild

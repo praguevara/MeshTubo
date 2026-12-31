@@ -35,6 +35,13 @@ for n, m in S.items():
 B, T, A = M['battery'], M['tray'], M['mast']
 ok('the three main parts mate without overlap', max(hit(B, T), hit(T, A), hit(B, A)) < .02)
 
+def arms(m, z0, z1): return trimesh.boolean.intersection([m, trimesh.util.concatenate([block(4.8, 7.6, -9.6, -6.3, z0, z1), block(-7.6, -4.8, -9.6, -6.3, z0, z1)])], engine='manifold')
+for n, a, b, z in (('battery clip and tray', T, B, 87.1), ('tray and mast', A, T, 175)):
+    s = [hit(at(a, z=q), b) for q in (0, .4, .8)]; ok(f'buckle between {n} is free when closed and locks when pulled', s[0] < .02 and s[1] > .5 and s[2] > 1.5)
+    tip = arms(a, z, z+4); sq = trimesh.util.concatenate([at(q, x=-1.05*np.sign(q.centroid[0])) for q in tip.split()])
+    rail = trimesh.boolean.intersection([a, block(-3.75, 3.75, -9.6, -6.3, z, z+4)], engine='manifold')
+    ok(f'  squeezed 1.05 mm, both arms leave the windows and miss the rail', max(hit(at(sq, z=q), b) for q in (0, 1, 3, 5)) < .02 and hit(sq, rail) < .02)
+
 # Everything beyond r = 12.95 must belong to a finger, which bends inward
 core = {n: trimesh.boolean.intersection([M[n], cyl(25.9, 600, z=-5)], engine='manifold') for n in ('battery', 'tray', 'mast')}
 for n in core:
@@ -44,7 +51,7 @@ for n in core:
 for bore in (26.2, 27.2, 28.8):
     ok(f'rigid parts clear a {bore} mm bore, fingers bend {max(0, REACH-bore/2):.1f} mm', max(hit(pipe(bore), m) for m in core.values()) < .02)
 ok('a finger pushed fully in stays clear of the largest cell and the board', 26.2/2-1.6 > 21.7/2 and 26.2/2-1.6 > 10.3)
-cap = at(trimesh.load('print/cap-bottom.stl'), z=-5.4); ok('foot stands on the bottom cap', hit(cap, B) < .02)
+cap = at(trimesh.load('print/cap-bottom.stl'), z=-13.4); ok('foot stands on the bottom cap', hit(cap, B) < .02 and hit(cap, at(B, z=-.3)) > 5)
 
 for dia in (21.0, 21.4, 21.7):
     for ln in (70.2, 73.5): ok(f'cell {dia} x {ln} mm fits the clip', hit(cyl(dia, ln, z=10.5), B)+hit(cyl(dia, ln, z=10.5), T) < .02)
@@ -62,7 +69,8 @@ for t, dy, dz in (('up', 0, .4), ('forward', .4, 0), ('back', -.4, 0), ('down', 
 ok('board cannot move sideways', min(sum(hit(at(pcb, x=s), m) for m in (B, T, A)) for s in (-.5, .5)) > .05)
 way = [(0, y, 1.7) for y in (12, 9, 6, 3, 1.5, .5, 0)]+[(0, 0, z) for z in (1.2, .6, 0)]
 ok('board goes in from the front, then down into its slot, before the mast is on', max(max(hit(at(pcb, *w), m), deep(m, P+w)) for w in way for m in (B, T)) < .05)
-ok('mast slides in from above with the board in place', max(max(hit(at(A, z=z), pcb), hit(at(A, z=z), T)) for z in (12, 8, 4, 2, 1, .5)) < .05)
+solid = cut(A, block(4.8, 7.6, -9.6, -6.3, 170, 196.9), block(-7.6, -4.8, -9.6, -6.3, 170, 196.9))      # without the spring arms, tested above
+ok('mast slides in from above with the board in place', max(max(hit(at(solid, z=z), pcb), hit(at(solid, z=z), T)) for z in (26, 20, 12, 8, 4, 2, 1, .5)) < .05)
 
 face = BACK+1.6
 for n, q in (('panel plug', block(-9.25, -1.95, face+.3, face+6, BASE-3.3, BASE+4.4)), ('cell plug', block(3.45, 9.25, face+.2, face+4.7, BASE-2.5, BASE+3.5))):

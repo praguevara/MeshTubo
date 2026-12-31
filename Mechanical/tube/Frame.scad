@@ -17,18 +17,22 @@ $fn = 96; e = .01;
 module box(x0,x1,y0,y1,z0,z1) translate([x0,y0,z0]) cube([x1-x0,y1-y0,z1-z0]);
 module inside(r=env) intersection() { children(); translate([0,0,-5]) cylinder(r=r,h=600); }
 module side(a) mirror([a<0?1:0,0,0]) children();
-// Spring finger. The free tip points to -z when dir=-1. L long, 4 wide, 1.6 thick.
+// Spring finger. The free tip points to -z when dir=-1. L long, 4 wide, 1.25 thick.
 module finger(z,dir=1,base=env,L=24) translate([0,0,z]) scale([1,1,dir]) intersection() {
     translate([0,2,0]) rotate([90,0,0]) linear_extrude(4)
-        polygon([[base-1.6,-2],[base,-2],[base,0],[reach,L*.68],[reach,L*.72],[base-.5,L],[base-1.9,L],[reach-1.6,L*.7]]);
+        polygon([[base-1.6,-2],[base,-2],[base,0],[reach,L*.68],[reach,L*.72],[base-.5,L],[base-1.75,L],[reach-1.25,L*.7],[base-1.25,0]]);
     translate([0,0,-5]) cylinder(r=reach,h=60);
 }
 module finger_gap(z,dir=1,L=24,deep=3.5) translate([0,0,z]) scale([1,1,dir]) box(env-deep,env+3,-2.5,2.5,0,L+1.5);
-// Self-tapping cap screw 2.9 x 6.5 from the back, head sunk
-module screw(z) translate([.4,-20,z]) rotate([-90,0,0]) { cylinder(d=6.2,h=20-env+2.2,$fn=32); cylinder(d=3.2,h=20-9.5,$fn=32); }
-module pilot(z) translate([.4,-12,z]) rotate([-90,0,0]) cylinder(d=2.3,h=8.2,$fn=24);
-module tongue(z0,z1) box(-4.5,4.5,-9.5,-6.4,z0,z1);
-module pocket(z0,z1) box(-4.65,4.65,-9.65,-6.25,z0,z1);
+// Buckle: a rail between two spring arms that click into side windows. Squeeze the arms to open it. No screws.
+// zt = tip, zr = root of the arms
+module buckle(zt,zr) { box(-3.7,3.7,-9.5,-6.4,zt,zr);
+    for (a=[-1,1]) side(a) translate([0,-6.4,0]) rotate([90,0,0]) linear_extrude(3.1)
+        polygon([[4.9,zr+e],[4.9,zt+.3],[6,zt+.3],[7.5,zt+2.8],[7.5,zt+3.6],[6.5,zt+3.8],[6.5,zr+e]]); }
+module pocket(z0,z1) box(-6.65,6.65,-9.65,-6.25,z0,z1);
+module windows(zt) for (a=[-1,1]) side(a) box(6.6,20,-9.65,-6.25,zt+1,zt+3.9);
+t1 = z_j-6.9;  r1 = 110;     // buckle between battery clip and tray
+t2 = z_t-22;   r2 = z_t;     // buckle between tray and mast
 
 module battery() difference() {
     union() {
@@ -46,11 +50,11 @@ module battery() difference() {
         // walls that carry the side fingers
         for (a=[-1,1]) side(a) inside() difference() { box(cr,env,-3,3,28,58); }
         // socket for the tray, and the slot for the lower edge of the board
-        inside() box(-6.3,6.3,-env,-4.6,z_cap-2.4,z_j);
+        inside() box(-8.5,8.5,-env,-4.6,z_cap-2.4,z_j);
         translate([-1.3,0,0]) rotate([90,0,90]) linear_extrude(4.1)
             polygon([[-4.7,88.5],[0,93.2],[0,z_b+1.5],[-1.25,z_b+1.5],[-1.25,z_b],[-3.15,z_b],[-3.15,z_b+1],[-4.7,z_j]]);
     }
-    pocket(z_cap,z_j+1); screw(90.5);
+    pocket(z_cap,z_j+1); windows(t1);
     translate([0,-20,3.5]) rotate([-90,0,0]) cylinder(d=3.2,h=20,$fn=32);               // pull cord
     for (a=[-1,1]) side(a) difference() { finger_gap(31,1,24,3); }
     translate([0,0,z_in]) cylinder(r=cr,h=ci);
@@ -64,18 +68,16 @@ module tray() {
                 inside() union() {
                     difference() { translate([0,0,z_j]) cylinder(r=env,h=z_t-z_j); translate([0,0,z_j-1]) cylinder(r=11.3,h=z_t); box(-20,20,-.5,30,z_j-1,z_t+1); }
                     for (a=[-1,1]) side(a) { box(10.25,env,-5.5,-.5,z_j,z_t); box(10.25,env,-5.5,3,140,180); }
-                    box(-6.3,6.3,-env,-5.2,z_j,z_t);
+                    box(-8.5,8.5,-env,-5.2,z_j,z_t);
                     box(-3.2,-1.2,-5.3,back-.1,z_b+3,z_t); box(2,4.2,-5.3,back-.1,z_b+3,z_t);  // rests behind the board
                 }
-                pocket(z_j+3,z_t+1);
+                pocket(z_j-1,z_t+1); windows(t2);
                 box(-20,-9,back-.2,30,z_b+27,z_b+42);                        // sensor plug
             }
-            tongue(87.1,z_j+3+e);
+            buckle(t1,r1-3+e); box(-3.7,3.7,-9.8,-6.1,z_j,r1); box(-6.8,6.8,-9.8,-6.1,r1-3,r1);
         }
-        screw(193); pilot(90.5);
-        translate([.4,-9,193]) rotate([-90,0,0]) cylinder(d=3.2,h=8,$fn=24);
         for (a=[-1,1]) side(a) finger_gap(174,-1,24,2);
-        translate([0,0,0]) rotate(-90) finger_gap(138,-1,24,3);
+        translate([0,0,0]) rotate(-90) finger_gap(138,-1,24,3.6);
     }
     for (a=[-1,1]) side(a) finger(174,-1);
     rotate(-90) finger(138,-1);
@@ -83,8 +85,8 @@ module tray() {
 
 module mast() difference() {
     union() {
-        tongue(189.2,z_t+1);
-        box(-6,6,-9.5,-1.3,z_t,z_t+6); box(1,8,-9.5+4,0,z_t,z_t+6);
+        buckle(t2,r2);
+        box(-6.5,6.5,-9.5,-1.3,z_t,z_t+6); box(1,8,-9.5+4,0,z_t,z_t+6);
         box(1,8,-1.2,0,z_t-1.7,z_t+1);                                      // holds the upper edge of the board
         box(-4.5,4.5,-9.5,-7.9,z_t,z_s+14);
         box(-1.2,1.2,-9.5,-1.5,z_t,z_s+14);
@@ -96,7 +98,6 @@ module mast() difference() {
     box(-.75,.75,0,5,z_t-1,z_s+1);
     translate([0,0,z_s]) cylinder(r=4.1,h=20);
     translate([0,0,z_s-5]) { cylinder(r=1.6,h=10); box(-1.6,1.6,0,5,-0,6); }
-    pilot(193);
     // groove for a cable tie, so the antenna comes out with the frame and does not pull on its plug
     translate([0,0,z_s+5]) difference() { box(-10,10,-12,1.8,0,3.4); box(-5.1,5.1,-8.6,2,-1,5); }
 }
