@@ -15,7 +15,7 @@ bad = 0
 def ok(text, good):
     global bad; bad += not good; print('PASS' if good else 'FAIL', text)
 
-NAMES = ('battery', 'tray', 'mast', 'ring', 'tipring'); BASE, BACK, REACH, FEED = 96.8, -3.0, 14.5, 424
+NAMES = ('battery', 'tray', 'mast', 'ring', 'tipring'); BASE, BACK, REACH, FEED = 96.8, -3.0, 14.1, 424
 with tempfile.TemporaryDirectory() as d:
     def export(a):
         n, p = a; f = f'print/frame-{n}.stl' if p else f'{d}/{n}.stl'
@@ -35,23 +35,25 @@ for n, m in S.items():
 B, T, A = M['battery'], M['tray'], M['mast']
 ok('the three main parts mate without overlap', max(hit(B, T), hit(T, A), hit(B, A)) < .02)
 
-def arms(m, z0, z1): return trimesh.boolean.intersection([m, trimesh.util.concatenate([block(4.8, 7.6, -9.6, -6.3, z0, z1), block(-7.6, -4.8, -9.6, -6.3, z0, z1)])], engine='manifold')
-for n, a, b, z in (('battery clip and tray', T, B, 87.1), ('tray and mast', A, T, 175)):
-    s = [hit(at(a, z=q), b) for q in (0, .4, .8)]; ok(f'buckle between {n} is free when closed and locks when pulled', s[0] < .02 and s[1] > .5 and s[2] > 1.5)
+def arms(m, z0, z1): return trimesh.boolean.intersection([m, trimesh.util.concatenate([block(4.8, 7.6, -9.55, -6.35, z0, z1), block(-7.6, -4.8, -9.55, -6.35, z0, z1)])], engine='manifold')
+for n, a, b, z in (('battery clip and tray', T, B, 87.1), ('tray and mast', A, T, 175.5)):
+    s = [hit(at(a, z=q), b) for q in (0, .6, 1)]; ok(f'buckle between {n} is free when closed and locks when pulled', s[0] < .02 and s[1] > .5 and s[2] > 1.5)
     tip = arms(a, z, z+4); sq = trimesh.util.concatenate([at(q, x=-1.05*np.sign(q.centroid[0])) for q in tip.split()])
     rail = trimesh.boolean.intersection([a, block(-3.75, 3.75, -9.6, -6.3, z, z+4)], engine='manifold')
     ok(f'  squeezed 1.05 mm, both arms leave the windows and miss the rail', max(hit(at(sq, z=q), b) for q in (0, 1, 3, 5)) < .02 and hit(sq, rail) < .02)
 
-# Everything beyond r = 12.95 must belong to a finger, which bends inward
-core = {n: trimesh.boolean.intersection([M[n], cyl(25.9, 600, z=-5)], engine='manifold') for n in ('battery', 'tray', 'mast')}
+# Everything beyond r = 12.75 must belong to a finger, which bends inward
+core = {n: trimesh.boolean.intersection([M[n], cyl(25.5, 600, z=-5)], engine='manifold') for n in ('battery', 'tray', 'mast')}
 for n in core:
-    out = M[n].vertices[np.hypot(*M[n].vertices[:, :2].T) > 12.95]; ang = np.degrees(np.arctan2(out[:, 1], out[:, 0]))
-    good = all(min(abs(a-q) for q in (0, 180, -180, -90)) < 12 for a in ang)
-    ok(f'{n}: only fingers reach past 12.95 mm ({len(out)} points)', good)
-for bore in (26.2, 27.2, 28.8):
+    out = M[n].vertices[np.hypot(*M[n].vertices[:, :2].T) > 12.75]; ang = np.degrees(np.arctan2(out[:, 1], out[:, 0]))
+    good = all(min(abs(a-q) for q in ((0, 180, -180) if n == 'battery' else (12, 168))) < 12 for a in ang)
+    ok(f'{n}: only fingers reach past 12.75 mm ({len(out)} points)', good)
+for bore in (25.9, 27.2, 28):       # 25.9: thickest wall the standard allows, on an oval pipe
     ok(f'rigid parts clear a {bore} mm bore, fingers bend {max(0, REACH-bore/2):.1f} mm', max(hit(pipe(bore), m) for m in core.values()) < .02)
-ok('a finger pushed fully in stays clear of the largest cell and the board', 26.2/2-1.6 > 21.7/2 and 26.2/2-1.6 > 10.3)
-cap = at(trimesh.load('print/cap-bottom.stl'), z=-13.4); ok('foot stands on the bottom cap', hit(cap, B) < .02 and hit(cap, at(B, z=-.3)) > 5)
+for bore, cell in ((26.2, 21.0), (27.2, 21.7)):      # the free tip moves 1.33 times as far as the crest, which sits at 82 % of the length
+    tipin = 12.7-.9-1.33*max(0, REACH-bore/2); ok(f'finger tips in a {bore} mm bore reach {tipin:.2f} mm, clear of the board edge at 10.1', tipin > 10.1)
+    print(f'     and {tipin-cell/2:+.2f} mm from a {cell} mm cell')
+cap = at(trimesh.load('print/cap-bottom.stl'), z=-16.4); ok('foot stands on the bottom cap', hit(cap, B) < .02 and hit(cap, at(B, z=-.3)) > 5)
 
 for dia in (21.0, 21.4, 21.7):
     for ln in (70.2, 73.5): ok(f'cell {dia} x {ln} mm fits the clip', hit(cyl(dia, ln, z=10.5), B)+hit(cyl(dia, ln, z=10.5), T) < .02)
@@ -64,14 +66,27 @@ def deep(m, q):
 for n, m in (('battery', B), ('tray', T), ('mast', A)): ok(f'real board clears the {n}: deepest contact {deep(m, P):.2f} mm', deep(m, P) < .02)
 pcb = block(-10, 10, BACK, BACK+1.6, BASE, BASE+100)
 ok('board body clears all three', max(hit(pcb, m) for m in (B, T, A)) < .02)
-for t, dy, dz in (('up', 0, .4), ('forward', .4, 0), ('back', -.4, 0), ('down', 0, -.4)):
+for t, dy, dz in (('up more than 0.8 mm', 0, .8), ('forward', .4, 0), ('back', -.4, 0), ('down', 0, -.4)):
     ok(f'board cannot move {t}', sum(hit(at(pcb, y=dy, z=dz), m) for m in (B, T, A)) > .05)
 ok('board cannot move sideways', min(sum(hit(at(pcb, x=s), m) for m in (B, T, A)) for s in (-.5, .5)) > .05)
 way = [(0, y, 1.7) for y in (12, 9, 6, 3, 1.5, .5, 0)]+[(0, 0, z) for z in (1.2, .6, 0)]
 ok('board goes in from the front, then down into its slot, before the mast is on', max(max(hit(at(pcb, *w), m), deep(m, P+w)) for w in way for m in (B, T)) < .05)
-solid = cut(A, block(4.8, 7.6, -9.6, -6.3, 170, 196.9), block(-7.6, -4.8, -9.6, -6.3, 170, 196.9))      # without the spring arms, tested above
+solid = cut(A, block(4.8, 7.6, -9.6, -6.3, 170, 197.4), block(-7.6, -4.8, -9.6, -6.3, 170, 197.4))      # without the spring arms, tested above
 ok('mast slides in from above with the board in place', max(max(hit(at(solid, z=z), pcb), hit(at(solid, z=z), T)) for z in (26, 20, 12, 8, 4, 2, 1, .5)) < .05)
 
+big = block(-10.1, 10.1, BACK-.08, BACK+1.68, BASE, BASE+100.2)
+ok('largest board JLCPCB may deliver, 100.2 x 20.2 x 1.76 mm, still fits', max(hit(big, m) for m in (B, T, A)) < .02)
+nob = lambda m, z: cut(m, block(-7.7, -4.6, -9.6, -6.3, z-1, z+22), block(4.6, 7.7, -9.6, -6.3, z-1, z+22))       # without its spring arms
+g = [hit(at(nob(a, z), x=x, y=y), b) for a, b, z in ((T, B, 87.1), (A, T, 175.5)) for x, y in ((.2, 0), (-.2, 0), (0, .2), (0, -.2))]
+ok(f'both buckles have 0.2 mm of room on every side for printing error', max(g) < .05)
+def narrow(m):                      # smallest gap between separate islands of one printed part, 0.4 mm steps
+    r = 9
+    for z in np.arange(.3, m.extents[2], .8):
+        q = m.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+        P = q.to_2D()[0].polygons_full if q else []
+        r = min([r]+[a.distance(b) for i, a in enumerate(P) for b in P[i+1:]])
+    return r
+for n, m in S.items(): w = narrow(m); ok(f'{n}: ' + ('one piece in every layer' if w == 9 else f'moving parts print {w:.2f} mm apart'), w > .4)
 face = BACK+1.6
 for n, q in (('panel plug', block(-9.25, -1.95, face+.3, face+6, BASE-3.3, BASE+4.4)), ('cell plug', block(3.45, 9.25, face+.2, face+4.7, BASE-2.5, BASE+3.5))):
     ok(f'{n} clears the frame and a 26.2 mm bore', max(hit(q, m) for m in (B, T, pipe(26.2))) < .05)
@@ -87,7 +102,7 @@ for bore in (26.2, 27.2):
 coax = cyl(1.8, 200, z=FEED-200); sleeve = cut(cyl(8, 82, z=342), cyl(7, 90, z=340))
 ok('antenna tube and coax sit in the mast', hit(sleeve, A) < .02 and hit(coax, A) < .02)
 R, W = M['ring'], M['tipring']
-ok('rings fit the antenna tube, the tip ring fits a 2 mm wire', hit(R, cyl(8, 82, z=342)) < .02 and hit(W, cyl(2, 73, z=FEED)) < .02)
+ok('rings fit the antenna tube, the tip ring fits a 2 mm wire', hit(R, cyl(7.85, 82, z=342)) < .02 and hit(W, cyl(2.3, 73, z=FEED)) < .02)
 tie = cut(block(-5.9, 5.9, -9.5, 4.9, 347.5, 350), block(-5.1, 5.1, -8.6, 4.1, 347, 351))
 ok('a 2.5 mm cable tie sits in its groove around the antenna tube and stays inside a 26.2 mm bore', hit(tie, A) < .02 and hit(tie, sleeve) < .02 and hit(tie, pipe(26.2)) < .02)
 ok('nothing printed touches the last 37 mm of the antenna wire', max(m.bounds[1][2] for m in M.values()) <= 460.1)

@@ -1,6 +1,6 @@
 # Solar tube parts
 
-![Assembly, cutaway and battery holder](tube.png)
+![The node on a post, and the inside with the pipe cut open](tube.png)
 
 Printed bracket, pull-out frame and caps for a 32 mm PVC **pressure** pipe (PN16, 2.4 mm wall, 27.2 mm inside). **Do not buy 32 mm drainage pipe:** its 3 mm wall leaves 26 mm. The battery holder does not fit, and the pull-out frame has no real room.
 
@@ -10,46 +10,60 @@ The layout follows [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/gu
 
 ![Pull-out frame, assembled and apart](frame.png)
 
-**The pull-out frame** holds the 21700 cell, the v1.0 board and the antenna in the middle of the pipe. Lift the two lips of the bottom cap to take it off and pull the cord, and everything comes out in one piece. Nothing in the pipe or the caps needs a screw. Spring fingers and rings take up the play in pipes from 26.2 to 28.8 mm inside.
+**The pull-out frame** holds the 21700 cell, the v1.0 board and the antenna in the middle of the pipe. Lift the two lips of the bottom cap to take it off and pull the cord, and everything comes out in one piece. Nothing in the pipe or the caps needs a screw. Spring fingers and rings take up the play in pipes from 25.9 to 28 mm inside.
 
 ![Snap tongues on the cap and buckle on the frame](snaps.png)
 
 | Part | Solid PETG | Notes |
 |---|---:|---|
-| `bracket` | 102 g | 165 × 65 × 3 mm panel at 60°. Posts 25-65 mm round or 40 mm square |
-| `frame-battery` | 11 g | Clip for a 21700 cell up to 21.7 × 73.5 mm, bare, tabbed or wired |
-| `frame-tray` | 16 g | Holds the board on all sides |
+| `bracket` | 104 g | 165 × 65 × 3 mm panel at 60°. Posts 25-65 mm round or 40 mm square |
+| `frame-battery` | 10 g | Clip for a 21700 cell up to 21.7 × 73.5 mm, bare, tabbed or wired |
+| `frame-tray` | 15 g | Holds the board on all sides |
 | `frame-mast` | 10 g | Carries the coax and the antenna tube |
 | `frame-ring` (print 2) | 1 g each | Slide on the antenna tube |
 | `frame-tipring` | 1 g | Slides on the antenna wire |
 | `holder-18650` | 10 g | Bare, tabbed or wired cells up to 18.9 × 70 mm |
 | `holder-21700` | 9 g | Simpler holder without the frame, up to 21.7 × 73.5 mm |
 | `holder-pouch` | 19 g | Up to 25 × 5 × 102 mm |
-| `cap-bottom` | 18 g | Vented floor. Clicks onto the pipe |
+| `cap-bottom` | 20 g | Vented floor. Clicks onto the pipe |
 | `cap-top-*` | 13-14 g | Plain, SMA or N. Glued on. A bought PVC cap replaces the plain one |
 | `test-ring` | 8 g | Fit test and drill guide |
 
-Print one bracket, the frame and two caps: about 174 g, or €3.31 at €18.99/kg. For an 18650 or a pouch, print its holder instead of the frame.
+Print one bracket, the frame and two caps: about 174 g, or €2.96 at €16.99/kg. For an 18650 or a pouch, print its holder instead of the frame.
 
 ## Print
 
-Print `test-ring.stl`, `frame-battery.stl` and one `frame-ring.stl` first. The test ring should slide on the pipe with little play. The other two should slide inside with light pressure and not rattle. If not, change `cap_id` and `sleeve_id` in `Tube.scad`, or `reach` in `Frame.scad`.
+**Print these first, in this order:** `test-ring`, one `frame-ring`, then `frame-battery` and `frame-tray` together. The test ring should slide on the pipe with little play, and the frame ring should slide on the 8 mm tube and into the pipe. Click the tray into the battery clip and open it about ten times. If something is tight or loose, change `cap_id` and `sleeve_id` in `Tube.scad`, or `reach` in `Frame.scad`.
 
-Use PETG or ASA in the orientation supplied. The model is drawn to print without supports, but no slicer or printer has confirmed it. The bracket needs a 70 × 146 mm bed area and 150 mm of height. The mast lies flat and is 167 mm long. Use a brim for the battery clip and the tray, because they stand on little area.
+Black PETG works for every part. Dry it first. Do not use carbon-fibre PETG near the antenna. ASA lasts longer in strong sun, so it is a little better for the bottom cap.
+
+| Part | Walls and infill | Brim |
+|---|---|---|
+| `bracket` | 4 walls, 25 % | 5 mm |
+| `frame-battery`, `frame-tray` | 4 walls, 100 % | 5 mm, outside only |
+| `frame-mast` | 3 walls, 25 % | Only at the four corners |
+| Rings | 3 walls, 100 % | None |
+| Caps, `test-ring` | 4 walls, 25 % | None |
+
+Use a 0.4 mm nozzle, 0.2 mm layers, 235-245 °C, bed at 80 °C, little fan, and slow outer walls (25-30 mm/s) for strong layers. Set elephant-foot compensation to 0.2 mm. Print every part as supplied, with no supports. The bracket needs a 70 × 146 mm bed area and 150 mm of height, and the mast is 181 mm long.
 
 ## Assemble
 
-1. Slide the bracket on, 20 mm above the bottom of the pipe. Tighten a hose clamp up to 12 mm wide around the slit collar.
-2. With the pipe empty, drill the 7 mm cable hole through the bracket. Push the test ring onto the bottom of the pipe and drill the two 6 mm cap holes through it. Clean all the edges, inside too.
-3. Bond the panel to the tray with neutral silicone. Check first that its solder joints fall in the openings of the tray. If not, raise it on a thicker layer.
-4. **Antenna:** make it and put it on the mast with its rings and a small cable tie, as in the [video](../../Manual/antenna/sleeve-dipole.mp4).
-5. **Board:** push the tray into the battery clip until its buckle clicks. Lay the board in the tray from the front and push it down into its slot. Push the mast in from above until it clicks. Its lip holds the top edge of the board. To open a buckle, squeeze its two arms through the side windows. Plug the antenna into the socket marked 868.
-6. **Cell:** snap it into the clip and fill spare length with foam. Tape the thermistor to one side of its open face, halfway up. Tie a cord through the hole in the foot.
-7. **Panel cable:** the plug is 9.3 mm across and cannot pass the 7 mm hole. Take two thin wires, up to 1.7 mm thick, with the plug already on them. Push the bare ends out through the hole from inside, and join them to the panel cable outside with glue-lined heat shrink. Leave 120 mm inside, so the plug can hang out of the bottom of the pipe. Seal the hole with neutral silicone and leave a drip loop outside.
-8. Connect the cell and the panel, then slide the frame in from the bottom, antenna first. The spare lead folds down in front of the cell. To take the frame out, pull it until the board shows and unplug the panel.
-9. Put insect mesh on the four pads inside the bottom cap. Do not seal this cap.
-10. Glue the top cap on. It never has to come off. PVC cement does not hold PETG, so use it only for a bought PVC cap, and neutral silicone for a printed one. Push the bottom cap on until both studs click into their holes.
-11. Fix to a post with two clamps or UV-resistant straps through the slots. For a tree, pass the rope through both triangular ribs and tie the pipe near its top so it hangs upright.
+1. **Pipe:** cut it to 500 mm. Pressure pipe is often grey. Paint it white with a paint that has no metal in it, or the cell runs about 10 °C hotter in summer. Leave it grey only on cold mountains. Push the empty tray through the pipe to check the bore.
+2. **Holes:** push the test ring onto the bottom of the pipe, and slide the bracket down until it touches the ring. That sets the 20 mm. Tighten a hose clamp up to 12 mm wide around the slit collar. Drill the 7 mm cable hole through the bracket. Drill the two 6 mm cap holes through the ring, **at the two sides, 90° from the cable hole**. Clean all the edges, inside too. Draw a line down the pipe from the cable hole to the bottom.
+3. **Panel cable:** the plug is 9.3 mm across and cannot pass the 7 mm hole. Take two thin wires, up to 1.7 mm thick, with the plug already on them. Pull the bare ends out through the hole from inside with a stiff wire. **Leave 150 mm inside**, or you cannot unplug it later. Join them to the panel cable outside with glue-lined heat shrink, before the panel is glued on. Seal the hole with neutral silicone and leave a drip loop.
+4. **Panel:** bond it to the tray of the bracket with neutral silicone. Check first that its solder joints fall in the openings. If not, raise it on a thicker layer.
+5. **Antenna:** make it and put it on the mast with its rings and a small cable tie, as in the [video](../../Manual/antenna/sleeve-dipole.mp4). Wrap a turn of tape above and below each ring so they cannot slide.
+6. **Board:** push the tray into the battery clip until its buckle clicks. Lay the board in the tray from the front and push it down into its slot. Push the mast in from above until it clicks. Its lip holds the top edge of the board. Plug the antenna into the socket marked 868. You only open a buckle to replace a board: push both arms in through the side windows with thin pliers, tips under 2.8 mm.
+7. **Cell:** put the + end towards the board and snap it into the clip, with a ribbon behind it to pull it out later. Fill spare length with foam. Tape the thermistor to its open face, halfway up, with no wire crossing over it. Tie a cord through the hole in the foot.
+8. **Slide in:** plug in the cell. Turn the frame so its **open side faces the panel**, on the line you drew. The other way round it crushes the wires. Slide it in from the bottom, antenna first, until only the cell clip and the board's plugs stick out. Plug in the panel. Push the frame home and guide the spare lead in front of the cell.
+9. **Try it before you glue anything.** Rest the top cap in place and tune the antenna. Check that it charges and reaches another node.
+10. **Caps:** glue the top cap on. It never has to come off. PVC cement does not hold PETG, so use it only for a bought PVC cap, and neutral silicone for a printed one. For the bottom cap, cut a 26 mm disc of insect mesh and glue it to the four pads. It must sit inside the pipe, not under its edge, or the cap will not click. Push the cap on until both studs click into their holes. Do not seal it.
+11. **Mount:** use two clamps or UV-resistant straps through the slots, and leave 0.5 m free below the pipe so the frame can come out. On a tree, strap it to a limb or tie it in two places. If it hangs from one rope it turns, and the panel must face south. Tighten the collar again after the first hot week.
+
+Outside the pipe, hold the frame by the board tray, not by the battery end.
+
+To take the frame out, lift the two lips of the bottom cap, pull the cord until the board's plugs show, and unplug the panel.
 
 ## Antenna
 
@@ -72,7 +86,7 @@ End a metal post below 300 mm from the bottom of the pipe. In simulation, a mast
 - Cut the pipe to 500 mm for an 18650 or 21700, or 530 mm for the pouch.
 - Solder nothing directly to a cell. Buy it with tabs or wires. The holder has no metal contacts. See [cell wiring](../../MT3/README.md#wiring-the-cell). Between a bare cell and the board protector the wires have no protection, so insulate them well.
 - The open floor drains water and gives gas a way out. It has not been tested with a failing cell.
-- The snaps have only been checked on the computer. Before you print a set, click the cap and one buckle on and off about ten times. PETG gets brittle in strong sun, so ASA is better for the bottom cap.
+- The snaps have only been checked on the computer. Before you print a set, click the cap and one buckle on and off about ten times. PETG gets brittle in strong sun, so ASA is a little better for the bottom cap.
 - Coat the board, because outside air enters the pipe.
 
 ## Rebuild
@@ -84,4 +98,6 @@ python3 check.py
 
 This needs OpenSCAD. It exports every STL and checks fits against several pipe, cell and post sizes.
 
-`python3 fit.py` puts the real v1.0 board, its plugs and its cables in the pipe. It needs KiCad 10. The board has 2.4 mm to spare in the narrowest pressure pipe. A whole 5.5 mm panel cable fits, but only just, so use two thin wires inside. `python3 frame_fit.py` exports the frame and checks it with the same board. All three check shape only, not spring force or strength.
+`python3 fit.py` puts the real v1.0 board, its plugs and its cables in the pipe. It needs KiCad 10. The board has 2.4 mm to spare in the narrowest pressure pipe. A whole 5.5 mm panel cable fits, but only just, so use two thin wires inside. `python3 frame_fit.py` exports the frame and checks it with the same board. All three check shape only. `frame_fit.py` also allows for printing error and for the largest board JLCPCB may deliver.
+
+Strength was calculated apart, for PETG: the highest stress is about 14 MPa in the cap snaps and 18 MPa in the spring fingers in the narrowest pipe. Data sheets give 13 to 29 MPa between printed layers, so **choose a PETG with strong layers and print it hot**.

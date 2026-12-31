@@ -15,7 +15,7 @@ def export(item):
     if r.returncode or 'WARNING' in r.stderr: sys.exit(name+'\n'+r.stderr)
     return name,trimesh.load(f)
 with ThreadPoolExecutor(4) as p: M=dict(p.map(export,JOBS.items()))
-fails=0; CAP=13.4   # bottom cap floor below the pipe end
+fails=0; CAP=16.4   # bottom cap floor below the pipe end
 def ok(text,good):
     global fails; fails+=not good; print(('PASS ' if good else 'FAIL ')+text)
 def hit(a,b): return trimesh.boolean.intersection([a,b],engine='manifold').volume
@@ -70,9 +70,9 @@ for z in (9,56):
 r=32.7/2+2.8; band=trimesh.boolean.difference([cyl(2*r+2.4,12,20+78),cyl(2*r+.04,14,20+77)],engine='manifold')
 ok('12 mm hose clamp passes round the pipe collar',hit(band,B)<.01)
 for od,bore in ((32,27.2),(32,28.8),(32.3,27.5)):
-    P=holes(pipe(od,bore)); pull=hit(P,at(C,z=-.6)); ok(f'cap studs sit in 6 mm holes, {od} pipe, and hold when pulled. The pads stop the pipe',hit(P,C)<.01 and pull>1 and hit(P,at(C,z=.3))>10)
+    P=holes(pipe(od,bore)); pull=hit(P,at(C,z=-1)); ok(f'cap studs sit in 6 mm holes, {od} pipe, and hold when pulled. The pads stop the pipe',hit(P,C)<.01 and pull>1 and hit(P,at(C,z=.3))>10)
 G=at(M['test-ring'],z=-2); ok('drill guide clears the pipe and its holes line up with the studs',hit(pipe(32,27.2),G)<.01 and hit(cylinder(radius=2.9,height=60,sections=64,transform=trimesh.transformations.translation_matrix([0,0,13])@trimesh.transformations.rotation_matrix(math.pi/2,[0,1,0])),G)<.01)
-vent=math.pi/4*(5**2+4*5.5**2+4*3.4**2)
+vent=math.pi/4*(5**2+4*5.5**2+2*3.4**2)
 ok(f'bottom cap floor openings {vent:.0f} mm2 before mesh',vent>100)
 for k,h in H.items():
     top=h+10+100+140+82+73; need=math.ceil((top+3)/10)*10

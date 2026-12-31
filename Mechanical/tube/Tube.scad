@@ -218,18 +218,18 @@ module pouch_ends() {
 // ---------------------------------------------------------------- caps
 cap_w = 3.2;
 cap_r = cap_id/2+cap_w;
-pad   = 11;                       // gives the snap tongues their length
+pad   = 14;                       // gives the snap tongues their length
 snap_z = 13;                      // 6 mm holes in the pipe, from its end
-snap_t = 1.5;
+snap_t = 1.4;
 // Two spring tongues carry round studs that click into holes in the pipe. Lift both lips to take the cap off.
 module tongue_cut(z) for (s=[0,180]) rotate(s) translate([0,-6.2,z]) cube([30,12.4,60]);
 module tongues(z0,z1) for (s=[0,180]) rotate(s) {
     intersection() {
         translate([0,-5,z0]) cube([30,10,z1-z0]);
         difference() { union() { cylinder(r=cap_id/2+snap_t,h=z1); translate([0,0,z1-3.2]) cylinder(r1=cap_id/2+snap_t-.2,r2=cap_r,h=2.2); translate([0,0,z1-1]) cylinder(r=cap_r,h=1); }
-            translate([0,0,-1]) cylinder(d=cap_id,h=z1+2); } }
+            translate([0,0,2.4]) cylinder(d1=cap_id-1,d2=cap_id,h=12+e); translate([0,0,14.4]) cylinder(d=cap_id,h=z1); } }   // tapers up to the pipe end, so the root carries less stress
     zs = 2.4+pad+snap_z;
-    intersection() { translate([10,0,zs]) rotate([0,90,0]) cylinder(d=5.4,h=7,$fn=48);
+    intersection() { translate([10,0,zs]) rotate([0,90,0]) cylinder(d=5,h=7,$fn=48);
         translate([0,2.8,zs]) rotate([90,0,0]) linear_extrude(5.6) polygon([[14.7,-3],[14.7,-.8],[16.4,2.9],[17,2.9],[17,-3]]); }
 }
 // Permanently vented: rain running down the pipe drains between the pads and
@@ -242,7 +242,7 @@ module bottom() difference() {
             translate([0,0,2.4+pad+15]) cylinder(d1=cap_id,d2=cap_id+1.6,h=1+e);
             tongue_cut(3.4);
         }
-        tongues(3.4-e,2.4+pad+17);
+        tongues(2.4-e,2.4+pad+17);
         intersection() {
             for (a=[45:90:359]) rotate(a) translate([8.4,-4.5,2.4-e]) cube([9.2,9,pad+e]);
             cylinder(d=cap_id+1,h=2.4+pad);
@@ -250,14 +250,14 @@ module bottom() difference() {
     }
     translate([0,0,-1]) { cylinder(d=5,h=5,$fn=32);
         for (a=[0:90:359]) rotate(a) translate([6.5,0,0]) cylinder(d=5.5,h=5,$fn=32);
-        for (a=[0:90:359]) rotate(a) translate([14,0,0]) cylinder(d=3.4,h=5,$fn=32); }
+        for (a=[90,270]) rotate(a) translate([14,0,0]) cylinder(d=3.4,h=5,$fn=32); }
 }
 // Stays on for good: glue it, or use a bought PVC cap. Print with the roof on the bed.
 module top() difference() {
     cylinder(r=cap_r,h=3+20);
     translate([0,0,3]) cylinder(d=cap_id,h=40);
     translate([0,0,22]) cylinder(d1=cap_id,d2=cap_id+1.6,h=1+e);
-    if (connector=="sma") translate([0,0,-1]) cylinder(d=6.6,h=9);
+    if (connector=="sma") translate([0,0,-1]) cylinder(d=6.8,h=9);
     if (connector=="n")   translate([0,0,-1]) cylinder(d=16.2,h=9);
 }
 module ring() difference() {      // print first: fit test, and drill guide for the two snap holes
