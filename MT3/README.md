@@ -57,8 +57,8 @@ Checked on 31 December 2026.
 
 | Buy now | Exact type | How many |
 |---|---|---|
-| Radio | Ebyte E80-**900M**2212S(LR2021) | 10, better 11 |
-| Processor | Ebyte E73-2G4M54**LP**(10) | 10, better 12 |
+| Radio | Ebyte E80-**900M**2212S(LR2021) | **11 ordered** |
+| Processor | Ebyte E73-2G4M54**LP**(10) | **11 ordered** |
 | Cell | Samsung 50E with U tags. Tags take 1-2 weeks | 10-11 |
 | Panel | 6 V, 1.5 W, 165 × 65 mm, up to 3 mm thick | 10-11 |
 | Antenna cable | RG178, 50 cm, **IPEX-1** plug on one end. Not IPEX-4, not the thin 1.13 mm cable | 12 |
