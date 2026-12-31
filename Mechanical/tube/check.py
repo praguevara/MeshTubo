@@ -6,12 +6,12 @@ from pathlib import Path
 import numpy as np,trimesh
 from trimesh.creation import cylinder,box
 HERE=Path(__file__).parent; OUT=HERE/'print'; OUT.mkdir(exist_ok=True)
-JOBS={'bracket':{'part':'bracket'},'standoff':{'part':'standoff'},'holder-18650':{'part':'holder','cell':'18650'},'holder-21700':{'part':'holder','cell':'21700'},
+JOBS={'bracket':{'part':'bracket'},'standoff':{'part':'standoff'},'panel-holder-165x65':{'part':'panel-holder'},'panel-holder-136x110':{'part':'panel-holder','panel_l':136,'panel_w':110},'holder-18650':{'part':'holder','cell':'18650'},'holder-21700':{'part':'holder','cell':'21700'},
  'holder-pouch':{'part':'holder','cell':'pouch'},'cap-bottom':{'part':'bottom'},'cap-top-plain':{'part':'top','connector':'none'},
  'cap-top-sma':{'part':'top','connector':'sma'},'cap-top-n':{'part':'top','connector':'n'},'test-ring':{'part':'ring'}}
 def export(item):
     name,d=item; f=OUT/(name+'.stl')
-    r=subprocess.run(['openscad','-o',str(f),*sum((['-D',f'{k}="{v}"'] for k,v in d.items()),[]),str(HERE/'Tube.scad')],capture_output=True,text=True)
+    r=subprocess.run(['openscad','-o',str(f),*sum((['-D',f'{k}={v}' if isinstance(v,int) else f'{k}="{v}"'] for k,v in d.items()),[]),str(HERE/'Tube.scad')],capture_output=True,text=True)
     if r.returncode or 'WARNING' in r.stderr: sys.exit(name+'\n'+r.stderr)
     return name,trimesh.load(f)
 with ThreadPoolExecutor(4) as p: M=dict(p.map(export,JOBS.items()))

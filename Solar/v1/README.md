@@ -1,28 +1,45 @@
-# Winter check for the v1.0 board
+# Sun check for the v1.0 board
 
-Ten winters (November to February, 2015 to 2024) of hourly ERA5 weather, in one-minute steps. Run `python3 winter.py`. It needs numpy, pandas, pvlib and a C compiler, and downloads missing weather from Open-Meteo ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). All cases are in [`results.csv`](results.csv).
+Hourly ERA5 weather in one-minute steps, 2015 to 2025. It needs numpy, pandas, pvlib and a C compiler, and downloads missing weather from Open-Meteo ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
-**The 165 × 65 mm panel is 1.5 W.** Facing south in open sky it had no outage at eight of nine sites, tilted or flat against the pipe. The standard mount is flat. This table is for a panel tilted at 60°. Each cell shows winters with an outage out of ten.
+- `python3 year.py`: every month of ten years, by panel lean and shade. Results in [`year.csv`](year.csv). **Use this one.**
+- `python3 winter.py`: November to February only, with more cases. Results in [`results.csv`](results.csv).
 
-| Site | 1.5 W open sky | 1.5 W half the light | 2 W open sky | 2 W half the light |
-|---|---|---|---|---|
-| Valencia, Barcelona, Sevilla, Lleida | 0 | 0 | 0 | 0 |
-| Madrid | 0 | 0 | 0 | 0 |
-| A Coruña | 0 | 7 | 0 | 0 |
-| Lugo | 0 | 7 | 0 | 2 |
-| Burgos | 0 | 5 | 0 | 1 |
-| Navacerrada (mountain) | 1 | 10 | 1 | 5 |
+## How far the panel should lean
 
-- **Flat against the pipe, the standard mount:** the same as tilted in open sky. With half the light, winters with an outage are 1 in Lleida, 2 in Sevilla, 3 in Valencia and Barcelona, 7 in Madrid and 10 in the north and the mountains. Use the tilted bracket there.
-- **1 W panel:** no outage in open sky in the south, the east and Madrid. It fails everywhere with half the light.
-- **Charger timer:** the BQ25185 stops after 6 hours of charging, or 1.5 hours from a flat cell, until night. Weak light uses that time up. If firmware could restart it, 1.5 W at a third of the light in Valencia would go from 7 bad winters to 0. Facing west in open sky would go from 9 to 0. The board now has CE on P2.08 for this. The firmware is not written yet.
-- **Cold hills:** R3 is 100k, so charging stops near −1.3 °C and restarts near 3.8 °C. The worst parts would stop near −3.6 °C, below the 0 °C limit in most cell datasheets.
-- **Mountains:** use grey pipe. It keeps Navacerrada above 40 % in open sky.
+**The holder leans the panel 15° off upright, facing south.** Years with an outage out of ten, worst site in each row:
+
+| Site | Panel | Lean | Open sky | 70 % light | 60 % light | 50 % light | 40 % light | 35 % light |
+|---|---|---|---|---|---|---|---|---|
+| Madrid | 1.5 W | 0° | 0 | 0 | 0 | 10 | 10 | 10 |
+| Madrid | 1.5 W | 15° | 0 | 0 | 0 | 0 | 10 | 10 |
+| Madrid | 1.5 W | 30° | 0 | 0 | 0 | 0 | 7 | 10 |
+| Madrid | 2 W | 15° | 0 | 0 | 0 | 0 | 0 | 0 |
+| Lleida, Barcelona, Valencia, Sevilla | 1.5 W | 0° | 0 | 0 | 1 | 10 | 10 | 10 |
+| Lleida, Barcelona, Valencia, Sevilla | 1.5 W | 15° | 0 | 0 | 0 | 0 | 10 | 10 |
+| Lleida, Barcelona, Valencia, Sevilla | 1.5 W | 30° | 0 | 0 | 0 | 0 | 0 | 10 |
+| Lleida, Barcelona, Valencia, Sevilla | 2 W | 15° | 0 | 0 | 0 | 0 | 0 | 0 |
+| A Coruña, Lugo, Burgos | 1.5 W | 0° | 0 | 5 | 9 | 10 | 10 | 10 |
+| A Coruña, Lugo, Burgos | 1.5 W | 15° | 0 | 1 | 6 | 9 | 10 | 10 |
+| A Coruña, Lugo, Burgos | 1.5 W | 30° | 0 | 0 | 6 | 9 | 10 | 10 |
+| A Coruña, Lugo, Burgos | 2 W | 15° | 0 | 0 | 0 | 4 | 9 | 10 |
+| Navacerrada (mountain) | 1.5 W | 0° | 1 | 5 | 10 | 10 | 10 | 10 |
+| Navacerrada (mountain) | 1.5 W | 15° | 1 | 2 | 8 | 10 | 10 | 10 |
+| Navacerrada (mountain) | 1.5 W | 30° | 1 | 2 | 8 | 10 | 10 | 10 |
+| Navacerrada (mountain) | 2 W | 15° | 1 | 1 | 1 | 6 | 10 | 10 |
+
+- **Upright (0°) is not good enough.** With half the light it runs out at every site every year, mostly in summer, when the sun is high. The winter check alone missed this.
+- **15° is enough.** With half the light or more it does nearly as well as 30°. Leaning 30° helps only with about 40 % of the light.
+- **In shade, a 2 W panel helps far more than more lean.** In Madrid, the south and the east it copes with 35 % of the light.
+- **The north needs more light:** 80 % with 1.5 W, or 60 % with 2 W.
+- **South-west:** fine in open sky. Madrid with half the light goes from 0 to 5 bad years with 1.5 W.
+- **Mountains:** use grey pipe. Navacerrada goes from 1 bad year to none in open sky.
 - **Hot sites:** keep the pipe white. Grey raises the hottest cell in Sevilla from 48 to 59 °C.
-- **Direction:** south-east and south-west are fine in open sky. North does not work.
+- **Charger timer:** the BQ25185 stops after 6 hours of charging, or 1.5 hours from a flat cell, until night. If firmware restarts it, 1.5 W leaning 15° in Valencia with 40 % of the light goes from 10 bad years to 0. CE is on P2.08 for this. The firmware is not written yet.
+- **Cold hills:** R3 is 100k, so charging stops near −1.3 °C and restarts near 3.8 °C. The worst parts would stop near −3.6 °C, below the 0 °C limit in most cell datasheets.
 
 ## Assumptions
 
-Panel at 60° unless a case says flat (vertical), giving 67.5 % of its rating. 8 mA receiving plus 3 mA average for transmitting (about 3 % of the time). 4900 mAh cell. Charger rules from the BQ25185 datasheet. "Half the light" removes half of all light, direct and diffuse. Transmitting stops below 3.2 V, which the firmware does not do yet. An outage is any winter with more than half an hour without transmitting.
+The panel gives 67.5 % of its rating. In `winter.py` it leans 30° (`tilted`) unless a case says `flat`, which is upright. 8 mA receiving plus 3 mA average for transmitting (about 3 % of the time). 4900 mAh cell. Charger rules from the BQ25185 datasheet. "Half the light" removes half of all light, direct and diffuse. Transmitting stops below 3.2 V, which the firmware does not do yet. An outage is any year or winter with more than half an hour without transmitting.
 
 Checked against `../screen.c` with matching settings: total charge agrees within 0.4 %. Not included: snow or ice on the panel, valley fog, and nearby buildings. The receive current is from datasheets and has not been measured.

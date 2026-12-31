@@ -99,22 +99,28 @@ for bore in (26.2, 27.2):
     for s, x in (('+', -4.35), ('-', -6.85)): cable(f'panel wire {s} to the cable hole', [(x, 1.4, 93.4), (x+.8, 2.2, 91.2), (1 if s == '+' else -1, 8, 89.3), (1 if s == '+' else -1, 11.4, 89)], 1.7, bore, dict(clip=B, tray=T))
     y = bore/2-1.05; cable('1.7 mm wire along the cell', [(1, y, z) for z in (88, 70, 50, 30, 12)], 1.7, bore, dict(clip=B, cell=cell))
 
-# ---- zip-tie mount: panel flat on the pipe from z = 50 to 215, cable hole 45 degrees to the side, post behind
-w = 11.6/math.sqrt(2)
-for bore in (26.2, 27.2):
-    for q, x, y, z in (('+', -4.35, 1.2, 90.4), ('-', -6.85, -1.2, 87.6)): cable(f'panel wire {q} to the side hole', [(x, 1.4, 93.4), (x-.3, 2.6, 91.4), (-w+y, w+y, z)], 1.7, bore, dict(clip=B, tray=T))
+# ---- mounts: panel in its rigid holder, 15 degrees off upright. Pipe tied to a post, or on standoffs beside a mast
+def Rx(m, deg, x=0, y=0, z=0): m = m.copy(); m.apply_transform(trimesh.transformations.rotation_matrix(math.radians(deg), [1, 0, 0])); return at(m, x=x, y=y, z=z)
 def band(a, b, z, h, t):            # tie pulled tight round two outlines
     from shapely.geometry import MultiPoint
     o = MultiPoint(np.vstack([a, b])).convex_hull; m = trimesh.creation.extrude_polygon(o.buffer(t).difference(o.buffer(.05)), h); m.apply_translation([0, 0, z]); return m
 ring = lambda r, y=0: np.c_[r*np.cos(np.linspace(0, 6.28, 90)), y+r*np.sin(np.linspace(0, 6.28, 90))]
-solar = block(-32.5, 32.5, 18, 21, 50, 215); outer = cyl(32, 500)
-for d in (25, 40, 65, 100):
-    post = cyl(d, 750, y=-16.1-d/2, z=-500); ties = [band(ring(16), ring(d/2, -16.1-d/2), z, 7.6, 1.6) for z in (31, 221, 236)]
-    ok(f'zip-tie mount on a {d} mm post: ties, post, panel and bottom cap clear each other', max(hit(t, q) for t in ties+[post] for q in (solar, cap, outer)) < 3)
-    print(f'     each tie goes {ties[0].section(plane_origin=[0, 0, 35], plane_normal=[0, 0, 1]).length/2:.0f} mm round')
-ends = [band(ring(16), np.array([(x, y) for x in (-32.5, 32.5) for y in (18, 21)]), z, 2.5, 1.1) for z in (50, 212.5)]
-ok('two 2.5 mm ties hold the ends of the panel to the pipe', max(hit(t, q) for t in ends for q in (solar, outer, cap)) < 3)
-print(f'     behind the panel there is {18-16*math.cos(math.pi/4):.1f} mm of room at the cable hole')
+outer = cut(cyl(32, 500), Rx(cylinder(radius=3.5, height=30), 90, 0, 20, 89))
+Z = 38                              # holder base above the pipe end
+for name, L, W in (('165x65', 165, 65), ('136x110', 136, 110)):
+    H = at(trimesh.load(f'print/panel-holder-{name}.stl'), z=Z); top = H.bounds[1][2]; a = math.radians(15); y = 21+L*math.sin(a)
+    def panel(l, w, th, out=.3, up=.1, side=0): return Rx(block(-w/2+side, w/2+side, out, out+th, up, l+up), 15, 0, y, Z+3)
+    for l, w, th in ((L, W, 2.0), (L, W, 3.0), (L+.5, W+.5, 3.2)): ok(f'{name} holder: a {l} x {w} x {th} mm panel fits, with 0.2 mm to spare behind', hit(panel(l, w, th, .2), H) < .05)
+    q = panel(L, W, 3); ok('     panel cannot go forward, back, sideways or down', min(hit(panel(L, W, 3, 1.5), H), hit(panel(L, W, 3, -.5), H), hit(panel(L, W, 3, side=1), H), hit(panel(L, W, 3, up=-.5), H)) > 5)
+    ok('     slides in from the top', max(hit(panel(L, W, 3, up=u), H) for u in (20, 60, 120)) < .05)
+    own = [band(ring(16), np.array([(x, y) for x in (-14.5, 14.5) for y in (20.5, 21.8)]), z, 7.6, 1.2) for z in (Z+8, top-34.5)]
+    ok('     touches neither pipe nor cable hole. Two 7.6 mm ties pass the slots without touching the panel', hit(H, outer) < .05 and hit(H, Rx(cylinder(radius=3.3, height=16), 90, 0, 16, 89)) < .05 and max(hit(t, o) for t in own for o in (q, outer)) < 3)
+    for z in (Z+8, top-34.5): ok('     tie path through both ribs is open', hit(block(-40, 40, 20.3, 23, z, z+7.6), H) < .05)
+    for d in (25, 40, 65, 100):
+        post = cyl(d, 750, y=-18-d/2, z=-530); ties = [band(ring(16), ring(d/2, -18-d/2), z, 7.6, 1.6) for z in (26, 204)]
+        ok(f'     tied to a {d} mm post that ends at 220 mm, with 2 mm of rubber: all clear', max(hit(t, o) for t in ties+[post] for o in (q, cap, outer, H, *own)) < 3)
+    S = trimesh.load('print/standoff.stl'); st = [at(S, z=z) for z in (20, 197)]; tie = [band(ring(16), np.array([(x, y) for x in (-13, 13) for y in (-22, -10)]), z, 7.6, 1.5) for z in (26, 203.5)]
+    ok('     on standoffs beside a tall mast: all clear', max(hit(t, o) for t in tie for o in (q, cap, H, *own)) < .5 and max(hit(o, r) for o in st for r in (q, cap, H, *own)) < .5)
 
 coax = cyl(1.8, 200, z=FEED-200); sleeve = cut(cyl(8, 82, z=342), cyl(7, 90, z=340))
 ok('antenna tube and coax sit in the mast', hit(sleeve, A) < .02 and hit(coax, A) < .02)

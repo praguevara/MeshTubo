@@ -2,7 +2,7 @@
 // The one-piece bracket with a flat panel tray and side cable entry follows
 // the idea of Karman's Tube Solar (Carlos Sancho, karman.cc). New geometry.
 // Axes: z up along the tube, +y toward the panel, -y toward the post.
-part = "assembly"; // [assembly,inside,bracket,holder,bottom,top,ring,standoff]
+part = "assembly"; // [assembly,inside,bracket,holder,bottom,top,ring,standoff,panel-holder]
 
 /* [Tube] */
 tube_od   = 32;    // nominal pressure pipe
@@ -284,6 +284,49 @@ module standoff() difference() {
     for (y=[-24.4,-47.6]) translate([-30,y,(so_h-13)/2]) cube([60,3.2,13]);           // up to 12 mm wide bands
 }
 
+// ---------------------------------------------------------------- panel holder
+// One rigid piece, 15 degrees off upright. The panel slides in from the top: held at the back, both sides and the
+// bottom. Two ties hold it to the pipe. Print upright, as supplied. Set panel_l and panel_w for another panel.
+ph_a = 15; ph_t = panel_t+.6; ph_w = panel_w+1; ph_o = ph_w/2+2;     // slot depth and width, half outside width
+ph_h = panel_l*cos(ph_a)+3; ph_y = 21;                               // height, panel back at the top edge
+ph_yb = ph_y+panel_l*sin(ph_a);                                      // panel back at the bottom edge
+ph_hole = 51;                                                        // cable hole above the base: base sits at 38
+ph_ties = [7, ph_h-36];
+module ph_tilt() translate([0,ph_yb,3]) rotate([ph_a,0,0]) children();         // x across, z up the panel, y out
+module ph_rib(s) hull() { translate([s*11.6,13]) circle(d=2.8,$fn=24); translate([s*(ph_o*.62),ph_yb+3]) circle(d=2.8,$fn=24); }
+module ph_window(w,h) translate([0,60,0]) rotate([90,0,0]) linear_extrude(120) house(w,h);
+module panel_holder() difference() {
+    union() {
+        intersection() {                                             // tray
+            ph_tilt() difference() {
+                translate([-ph_o,-2.2,-30]) cube([2*ph_o,2.2+ph_t+1.8,panel_l+30]);
+                translate([-ph_w/2,0,0]) cube([ph_w,ph_t,300]);
+                translate([-ph_w/2+1.8,0,2]) cube([ph_w-3.6,30,300]);
+                bays = ph_w>90 ? 5 : 3; bw = (ph_w-4)/bays;          // windows in the back
+                for (k=[0:bays-1], z=[8:(panel_l-12)/3:panel_l-40]) translate([-ph_w/2+2+bw*(k+.5),0,z]) ph_window(bw-5,(panel_l-12)/3-6);
+            }
+            translate([-100,0,0]) cube([200,120,ph_h]);
+        }
+        difference() {                                               // ribs and saddle, up to the back of the tray
+            union() {
+                linear_extrude(ph_h) { ph_rib(1); ph_rib(-1); translate([-13,10]) square([26,9]); }
+                linear_extrude(2) hull() { ph_rib(1); ph_rib(-1); }
+            }
+            ph_tilt() translate([-150,-1,-60]) cube([300,200,400]);
+        }
+    }
+    translate([0,0,-1]) cylinder(d=32.6,h=400);
+    for (z=ph_ties) translate([-60,20,z]) { cube([120,3.4,10]); translate([0,0,10-e]) rotate([90,0,90]) linear_extrude(120) polygon([[0,0],[3.4,0],[1.7,1.7]]); }
+    translate([0,0,ph_hole]) rotate([-90,0,0]) cylinder(d=7,h=26);   // guide for the cable hole
+    intersection() { translate([-10,0,0]) cube([20,24,ph_h]);        // lighter saddle
+        union() { translate([0,0,24]) ph_window(13,18); for (z=[62:30:ph_h-62]) translate([0,0,z]) ph_window(13,24); } }
+    difference() {                                                   // lighter ribs
+        for (z=[8:34:ph_h-70]) translate([-100,30,z]) rotate([90,0,90]) linear_extrude(200) translate([0,0]) polygon([[0,0],[60,0],[60,12],[0,26]]);
+        ph_tilt() translate([-150,-9,-60]) cube([300,200,400]);
+    }
+    for (x=[-ph_w/2+9,ph_w/2-9]) translate([x-5,ph_yb-.5,-1]) cube([10,3.4,8]);        // drains
+}
+
 // ---------------------------------------------------------------- views
 base = 20;                        // bracket base above the pipe end
 post  = 40;
@@ -315,6 +358,7 @@ module assembly() {
     extras();
 }
 if (part=="standoff") standoff();
+if (part=="panel-holder") panel_holder();
 if (part=="assembly") assembly();
 if (part=="inside") {
     color("White") difference() { cylinder(d=tube_od,h=tube_len);

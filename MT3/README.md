@@ -150,14 +150,14 @@ None of this has been measured yet.
 - **Bluetooth:** the area without copper is enough. About 25 dB to spare at 10 m.
 - **868 MHz:** leave pads 12 and 15 of the radio open, and never transmit without the antenna. See [the antenna](../Mechanical/tube/README.md#antenna).
 
-- **Winter:** with the 1.5 W panel facing south in open sky, no outage in ten winters at eight of nine Spanish sites. Mountains need a grey pipe, and shade in the north needs a bigger panel. See [`Solar/v1`](../Solar/v1/README.md).
+- **Winter:** with the 1.5 W panel facing south in open sky, no outage in ten years at eight of nine Spanish sites. Mountains need a grey pipe, and shade needs the 2 W panel. See [`Solar/v1`](../Solar/v1/README.md).
 
 Not simulated: noise inside the modules, transmitter harmonics, static discharge.
 
 ## Still open
 
 - **Charger timer.** The charger stops after 6 hours, or 1.5 hours from a flat cell. Firmware must raise P2.08 for a moment to restart it, only when the cell is not hot, cold or full, and keep a limit on repeats so a bad cell is not charged forever. A watchdog must reset the processor if it hangs with P2.08 high. Not written yet. See [`Solar/v1`](../Solar/v1/README.md).
-- **Panel size.** The design uses a 165 × 65 mm panel, which is 1.5 W. A common 2 W panel, about 136 × 110 mm, could be tied to the pipe too, but its wind load and effect on the antenna have not been checked. It does not fit the bracket.
+- **Panel size.** There is a printed holder for a 165 × 65 mm panel (1.5 W) and one for 136 × 110 mm (2 W). The 2 W panel copes with much more shade. Measure the panel you buy before you print.
 
 - Firmware for the new charger. The old firmware expects the BQ25186.
 - Turn on the firmware's low-battery mode with `set lowbatt on`. It stops repeating below 3.3 V and switches the radio off below 3.2 V. In simulation, transmitting below about 3.1 V trips the charger's cutoff and resets the processor.

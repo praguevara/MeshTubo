@@ -45,12 +45,13 @@ CASES={'1.5 W panel, 11 mA':{},'quiet, 8.5 mA':dict(tx=.5),'busy, 15 mA':dict(tx
  'flat':dict(face='flat'),'flat, 1 W':dict(face='flat',W=1.),'flat, 2 W':dict(face='flat',W=2.),'flat SW':dict(face='flat SW'),'flat W':dict(face='flat W'),
  'timer reset':dict(timer=1e9),'flat, timer reset':dict(face='flat',timer=1e9),'flat SW, timer reset':dict(face='flat SW',timer=1e9),'flat W, timer reset':dict(face='flat W',timer=1e9)}
 def case(c,k,l): q=dict(CASES[k]); return score(sim(S[c,q.pop('face','tilted')],l,**q))
-with ThreadPoolExecutor(4) as ex:
-    K=[(c,f) for c in SITES for f in FACES]; S=dict(zip(K,ex.map(lambda k:site(k[0],FACES[k[1]]),K)))
-    J=[(c,k,l) for k in CASES for c in SITES for l in(1.,.5,.35,.25)]
-    d=pd.DataFrame(list(ex.map(lambda j:dict(site=j[0],case=j[1],light=j[2],**case(*j)),J)))
-d.to_csv(HERE/'results.csv',index=False)
-d['s']=d.winters_with_outage.astype(str)+' / '+d.worst_winter_h.astype(str)+' h / '+d.lowest_charge_pct.astype(str)+' %'
-print('winters with an outage of 10 / worst winter / lowest charge')
-for k in CASES: print('\n'+k); print(d[d.case==k].pivot(index='site',columns='light',values='s').reindex(SITES)[[1.,.5,.35,.25]].to_string())
-print('\nhottest cell, grey pipe'); print(d[(d.case=='grey pipe')&(d.light==1)][['site','hottest_cell_C']].to_string(index=False))
+if __name__=='__main__':
+    with ThreadPoolExecutor(4) as ex:
+        K=[(c,f) for c in SITES for f in FACES]; S=dict(zip(K,ex.map(lambda k:site(k[0],FACES[k[1]]),K)))
+        J=[(c,k,l) for k in CASES for c in SITES for l in(1.,.5,.35,.25)]
+        d=pd.DataFrame(list(ex.map(lambda j:dict(site=j[0],case=j[1],light=j[2],**case(*j)),J)))
+    d.to_csv(HERE/'results.csv',index=False)
+    d['s']=d.winters_with_outage.astype(str)+' / '+d.worst_winter_h.astype(str)+' h / '+d.lowest_charge_pct.astype(str)+' %'
+    print('winters with an outage of 10 / worst winter / lowest charge')
+    for k in CASES: print('\n'+k); print(d[d.case==k].pivot(index='site',columns='light',values='s').reindex(SITES)[[1.,.5,.35,.25]].to_string())
+    print('\nhottest cell, grey pipe'); print(d[(d.case=='grey pipe')&(d.light==1)][['site','hottest_cell_C']].to_string(index=False))

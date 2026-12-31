@@ -1,0 +1,1009 @@
+site,tilt,facing,panel,light,years_with_outage,lowest_charge_pct,hottest_cell_C
+A Coruna,90,S,1.5 W,1.0,0,56,38.2
+A Coruna,90,S,1.5 W,0.8,0,25,37.2
+A Coruna,90,S,1.5 W,0.7,1,1,36.7
+A Coruna,90,S,1.5 W,0.6,9,1,36.2
+A Coruna,90,S,1.5 W,0.5,10,1,35.8
+A Coruna,90,S,1.5 W,0.4,10,1,35.4
+A Coruna,90,S,1.5 W,0.35,10,1,35.2
+A Coruna,90,S,2 W,1.0,0,64,38.2
+A Coruna,90,S,2 W,0.8,0,59,37.2
+A Coruna,90,S,2 W,0.7,0,52,36.7
+A Coruna,90,S,2 W,0.6,0,24,36.2
+A Coruna,90,S,2 W,0.5,2,1,35.8
+A Coruna,90,S,2 W,0.4,10,1,35.4
+A Coruna,90,S,2 W,0.35,10,1,35.2
+A Coruna,90,S,"1.5 W, timer reset",1.0,0,59,38.2
+A Coruna,90,S,"1.5 W, timer reset",0.8,0,50,37.2
+A Coruna,90,S,"1.5 W, timer reset",0.7,0,22,36.7
+A Coruna,90,S,"1.5 W, timer reset",0.6,2,1,36.2
+A Coruna,90,S,"1.5 W, timer reset",0.5,10,1,35.8
+A Coruna,90,S,"1.5 W, timer reset",0.4,10,1,35.4
+A Coruna,90,S,"1.5 W, timer reset",0.35,10,1,35.2
+A Coruna,90,S,"1.5 W, grey pipe",1.0,0,56,47.3
+A Coruna,90,S,"1.5 W, grey pipe",0.8,0,25,44.5
+A Coruna,90,S,"1.5 W, grey pipe",0.7,1,1,43.1
+A Coruna,90,S,"1.5 W, grey pipe",0.6,9,1,41.7
+A Coruna,90,S,"1.5 W, grey pipe",0.5,10,1,40.2
+A Coruna,90,S,"1.5 W, grey pipe",0.4,10,1,38.8
+A Coruna,90,S,"1.5 W, grey pipe",0.35,10,1,38.1
+A Coruna,75,S,1.5 W,1.0,0,60,38.0
+A Coruna,75,S,1.5 W,0.8,0,42,37.1
+A Coruna,75,S,1.5 W,0.7,0,17,36.7
+A Coruna,75,S,1.5 W,0.6,2,1,36.2
+A Coruna,75,S,1.5 W,0.5,9,1,35.8
+A Coruna,75,S,1.5 W,0.4,10,1,35.4
+A Coruna,75,S,1.5 W,0.35,10,1,35.2
+A Coruna,75,S,2 W,1.0,0,64,38.0
+A Coruna,75,S,2 W,0.8,0,61,37.1
+A Coruna,75,S,2 W,0.7,0,56,36.7
+A Coruna,75,S,2 W,0.6,0,42,36.2
+A Coruna,75,S,2 W,0.5,0,6,35.8
+A Coruna,75,S,2 W,0.4,9,1,35.4
+A Coruna,75,S,2 W,0.35,10,1,35.2
+A Coruna,75,S,"1.5 W, timer reset",1.0,0,61,38.0
+A Coruna,75,S,"1.5 W, timer reset",0.8,0,54,37.1
+A Coruna,75,S,"1.5 W, timer reset",0.7,0,42,36.7
+A Coruna,75,S,"1.5 W, timer reset",0.6,0,2,36.2
+A Coruna,75,S,"1.5 W, timer reset",0.5,6,1,35.8
+A Coruna,75,S,"1.5 W, timer reset",0.4,10,1,35.4
+A Coruna,75,S,"1.5 W, timer reset",0.35,10,1,35.2
+A Coruna,75,S,"1.5 W, grey pipe",1.0,0,60,46.1
+A Coruna,75,S,"1.5 W, grey pipe",0.8,0,42,43.5
+A Coruna,75,S,"1.5 W, grey pipe",0.7,0,17,42.2
+A Coruna,75,S,"1.5 W, grey pipe",0.6,2,1,40.9
+A Coruna,75,S,"1.5 W, grey pipe",0.5,9,1,39.7
+A Coruna,75,S,"1.5 W, grey pipe",0.4,10,1,38.5
+A Coruna,75,S,"1.5 W, grey pipe",0.35,10,1,37.9
+A Coruna,60,S,1.5 W,1.0,0,61,37.9
+A Coruna,60,S,1.5 W,0.8,0,49,37.0
+A Coruna,60,S,1.5 W,0.7,0,25,36.6
+A Coruna,60,S,1.5 W,0.6,2,1,36.2
+A Coruna,60,S,1.5 W,0.5,9,1,35.8
+A Coruna,60,S,1.5 W,0.4,10,1,35.3
+A Coruna,60,S,1.5 W,0.35,10,1,35.1
+A Coruna,60,S,2 W,1.0,0,65,37.9
+A Coruna,60,S,2 W,0.8,0,62,37.0
+A Coruna,60,S,2 W,0.7,0,58,36.6
+A Coruna,60,S,2 W,0.6,0,49,36.2
+A Coruna,60,S,2 W,0.5,0,12,35.8
+A Coruna,60,S,2 W,0.4,7,1,35.3
+A Coruna,60,S,2 W,0.35,9,1,35.1
+A Coruna,60,S,"1.5 W, timer reset",1.0,0,62,37.9
+A Coruna,60,S,"1.5 W, timer reset",0.8,0,55,37.0
+A Coruna,60,S,"1.5 W, timer reset",0.7,0,46,36.6
+A Coruna,60,S,"1.5 W, timer reset",0.6,0,7,36.2
+A Coruna,60,S,"1.5 W, timer reset",0.5,5,1,35.8
+A Coruna,60,S,"1.5 W, timer reset",0.4,9,1,35.3
+A Coruna,60,S,"1.5 W, timer reset",0.35,10,1,35.1
+A Coruna,60,S,"1.5 W, grey pipe",1.0,0,61,45.6
+A Coruna,60,S,"1.5 W, grey pipe",0.8,0,49,43.2
+A Coruna,60,S,"1.5 W, grey pipe",0.7,0,25,42.0
+A Coruna,60,S,"1.5 W, grey pipe",0.6,2,1,40.8
+A Coruna,60,S,"1.5 W, grey pipe",0.5,9,1,39.6
+A Coruna,60,S,"1.5 W, grey pipe",0.4,10,1,38.4
+A Coruna,60,S,"1.5 W, grey pipe",0.35,10,1,37.8
+A Coruna,75,SW,1.5 W,1.0,0,52,37.8
+A Coruna,75,SW,1.5 W,0.8,0,4,36.9
+A Coruna,75,SW,1.5 W,0.7,4,1,36.4
+A Coruna,75,SW,1.5 W,0.6,9,1,35.9
+A Coruna,75,SW,1.5 W,0.5,10,1,35.5
+A Coruna,75,SW,1.5 W,0.4,10,1,35.0
+A Coruna,75,SW,1.5 W,0.35,10,1,34.8
+A Coruna,75,SW,2 W,1.0,0,64,37.8
+A Coruna,75,SW,2 W,0.8,0,56,36.9
+A Coruna,75,SW,2 W,0.7,0,42,36.4
+A Coruna,75,SW,2 W,0.6,0,3,35.9
+A Coruna,75,SW,2 W,0.5,6,1,35.5
+A Coruna,75,SW,2 W,0.4,10,1,35.0
+A Coruna,75,SW,2 W,0.35,10,1,34.8
+A Coruna,75,SW,"1.5 W, timer reset",1.0,0,55,37.8
+A Coruna,75,SW,"1.5 W, timer reset",0.8,0,17,36.9
+A Coruna,75,SW,"1.5 W, timer reset",0.7,2,1,36.4
+A Coruna,75,SW,"1.5 W, timer reset",0.6,8,1,35.9
+A Coruna,75,SW,"1.5 W, timer reset",0.5,10,1,35.5
+A Coruna,75,SW,"1.5 W, timer reset",0.4,10,1,35.0
+A Coruna,75,SW,"1.5 W, timer reset",0.35,10,1,34.8
+A Coruna,75,SW,"1.5 W, grey pipe",1.0,0,52,47.2
+A Coruna,75,SW,"1.5 W, grey pipe",0.8,0,4,44.3
+A Coruna,75,SW,"1.5 W, grey pipe",0.7,4,1,42.8
+A Coruna,75,SW,"1.5 W, grey pipe",0.6,9,1,41.3
+A Coruna,75,SW,"1.5 W, grey pipe",0.5,10,1,39.8
+A Coruna,75,SW,"1.5 W, grey pipe",0.4,10,1,38.4
+A Coruna,75,SW,"1.5 W, grey pipe",0.35,10,1,37.7
+Lugo,90,S,1.5 W,1.0,0,37,40.0
+Lugo,90,S,1.5 W,0.8,0,6,39.3
+Lugo,90,S,1.5 W,0.7,5,1,38.9
+Lugo,90,S,1.5 W,0.6,9,1,38.5
+Lugo,90,S,1.5 W,0.5,10,1,38.1
+Lugo,90,S,1.5 W,0.4,10,1,37.8
+Lugo,90,S,1.5 W,0.35,10,1,37.6
+Lugo,90,S,2 W,1.0,0,43,40.0
+Lugo,90,S,2 W,0.8,0,38,39.3
+Lugo,90,S,2 W,0.7,0,34,38.9
+Lugo,90,S,2 W,0.6,0,4,38.5
+Lugo,90,S,2 W,0.5,6,1,38.1
+Lugo,90,S,2 W,0.4,10,1,37.8
+Lugo,90,S,2 W,0.35,10,1,37.6
+Lugo,90,S,"1.5 W, timer reset",1.0,0,38,40.0
+Lugo,90,S,"1.5 W, timer reset",0.8,0,25,39.3
+Lugo,90,S,"1.5 W, timer reset",0.7,1,1,38.9
+Lugo,90,S,"1.5 W, timer reset",0.6,6,1,38.5
+Lugo,90,S,"1.5 W, timer reset",0.5,10,1,38.1
+Lugo,90,S,"1.5 W, timer reset",0.4,10,1,37.8
+Lugo,90,S,"1.5 W, timer reset",0.35,10,1,37.6
+Lugo,90,S,"1.5 W, grey pipe",1.0,0,37,49.4
+Lugo,90,S,"1.5 W, grey pipe",0.8,0,7,45.9
+Lugo,90,S,"1.5 W, grey pipe",0.7,5,1,44.2
+Lugo,90,S,"1.5 W, grey pipe",0.6,9,1,42.5
+Lugo,90,S,"1.5 W, grey pipe",0.5,10,1,41.5
+Lugo,90,S,"1.5 W, grey pipe",0.4,10,1,40.5
+Lugo,90,S,"1.5 W, grey pipe",0.35,10,1,39.9
+Lugo,75,S,1.5 W,1.0,0,39,40.0
+Lugo,75,S,1.5 W,0.8,0,23,39.3
+Lugo,75,S,1.5 W,0.7,1,1,38.9
+Lugo,75,S,1.5 W,0.6,6,1,38.5
+Lugo,75,S,1.5 W,0.5,9,1,38.1
+Lugo,75,S,1.5 W,0.4,10,1,37.8
+Lugo,75,S,1.5 W,0.35,10,1,37.6
+Lugo,75,S,2 W,1.0,0,45,40.0
+Lugo,75,S,2 W,0.8,0,40,39.3
+Lugo,75,S,2 W,0.7,0,38,38.9
+Lugo,75,S,2 W,0.6,0,22,38.5
+Lugo,75,S,2 W,0.5,4,1,38.1
+Lugo,75,S,2 W,0.4,9,1,37.8
+Lugo,75,S,2 W,0.35,10,1,37.6
+Lugo,75,S,"1.5 W, timer reset",1.0,0,40,40.0
+Lugo,75,S,"1.5 W, timer reset",0.8,0,35,39.3
+Lugo,75,S,"1.5 W, timer reset",0.7,0,15,38.9
+Lugo,75,S,"1.5 W, timer reset",0.6,3,1,38.5
+Lugo,75,S,"1.5 W, timer reset",0.5,8,1,38.1
+Lugo,75,S,"1.5 W, timer reset",0.4,10,1,37.8
+Lugo,75,S,"1.5 W, timer reset",0.35,10,1,37.6
+Lugo,75,S,"1.5 W, grey pipe",1.0,0,39,49.3
+Lugo,75,S,"1.5 W, grey pipe",0.8,0,24,45.9
+Lugo,75,S,"1.5 W, grey pipe",0.7,1,1,44.2
+Lugo,75,S,"1.5 W, grey pipe",0.6,6,1,42.5
+Lugo,75,S,"1.5 W, grey pipe",0.5,9,1,41.5
+Lugo,75,S,"1.5 W, grey pipe",0.4,10,1,40.5
+Lugo,75,S,"1.5 W, grey pipe",0.35,10,1,39.9
+Lugo,60,S,1.5 W,1.0,0,41,39.9
+Lugo,60,S,1.5 W,0.8,0,30,39.2
+Lugo,60,S,1.5 W,0.7,0,3,38.8
+Lugo,60,S,1.5 W,0.6,6,1,38.5
+Lugo,60,S,1.5 W,0.5,9,1,38.1
+Lugo,60,S,1.5 W,0.4,10,1,37.7
+Lugo,60,S,1.5 W,0.35,10,1,37.6
+Lugo,60,S,2 W,1.0,0,47,39.9
+Lugo,60,S,2 W,0.8,0,42,39.2
+Lugo,60,S,2 W,0.7,0,39,38.8
+Lugo,60,S,2 W,0.6,0,29,38.5
+Lugo,60,S,2 W,0.5,2,1,38.1
+Lugo,60,S,2 W,0.4,8,1,37.7
+Lugo,60,S,2 W,0.35,9,1,37.6
+Lugo,60,S,"1.5 W, timer reset",1.0,0,42,39.9
+Lugo,60,S,"1.5 W, timer reset",0.8,0,37,39.2
+Lugo,60,S,"1.5 W, timer reset",0.7,0,21,38.8
+Lugo,60,S,"1.5 W, timer reset",0.6,2,1,38.5
+Lugo,60,S,"1.5 W, timer reset",0.5,7,1,38.1
+Lugo,60,S,"1.5 W, timer reset",0.4,10,1,37.7
+Lugo,60,S,"1.5 W, timer reset",0.35,10,1,37.6
+Lugo,60,S,"1.5 W, grey pipe",1.0,0,41,49.0
+Lugo,60,S,"1.5 W, grey pipe",0.8,0,31,45.7
+Lugo,60,S,"1.5 W, grey pipe",0.7,0,4,44.0
+Lugo,60,S,"1.5 W, grey pipe",0.6,6,1,42.5
+Lugo,60,S,"1.5 W, grey pipe",0.5,9,1,41.4
+Lugo,60,S,"1.5 W, grey pipe",0.4,10,1,40.4
+Lugo,60,S,"1.5 W, grey pipe",0.35,10,1,39.9
+Lugo,75,SW,1.5 W,1.0,0,33,38.9
+Lugo,75,SW,1.5 W,0.8,2,1,38.2
+Lugo,75,SW,1.5 W,0.7,7,1,38.0
+Lugo,75,SW,1.5 W,0.6,9,1,37.7
+Lugo,75,SW,1.5 W,0.5,10,1,37.5
+Lugo,75,SW,1.5 W,0.4,10,1,37.3
+Lugo,75,SW,1.5 W,0.35,10,1,37.1
+Lugo,75,SW,2 W,1.0,0,46,38.9
+Lugo,75,SW,2 W,0.8,0,41,38.2
+Lugo,75,SW,2 W,0.7,0,22,38.0
+Lugo,75,SW,2 W,0.6,2,1,37.7
+Lugo,75,SW,2 W,0.5,7,1,37.5
+Lugo,75,SW,2 W,0.4,10,1,37.3
+Lugo,75,SW,2 W,0.35,10,1,37.1
+Lugo,75,SW,"1.5 W, timer reset",1.0,0,40,38.9
+Lugo,75,SW,"1.5 W, timer reset",0.8,0,9,38.2
+Lugo,75,SW,"1.5 W, timer reset",0.7,6,1,38.0
+Lugo,75,SW,"1.5 W, timer reset",0.6,8,1,37.7
+Lugo,75,SW,"1.5 W, timer reset",0.5,10,1,37.5
+Lugo,75,SW,"1.5 W, timer reset",0.4,10,1,37.3
+Lugo,75,SW,"1.5 W, timer reset",0.35,10,1,37.1
+Lugo,75,SW,"1.5 W, grey pipe",1.0,0,33,48.2
+Lugo,75,SW,"1.5 W, grey pipe",0.8,2,1,44.7
+Lugo,75,SW,"1.5 W, grey pipe",0.7,7,1,42.9
+Lugo,75,SW,"1.5 W, grey pipe",0.6,9,1,41.3
+Lugo,75,SW,"1.5 W, grey pipe",0.5,10,1,40.3
+Lugo,75,SW,"1.5 W, grey pipe",0.4,10,1,39.3
+Lugo,75,SW,"1.5 W, grey pipe",0.35,10,1,38.9
+Burgos,90,S,1.5 W,1.0,0,55,44.1
+Burgos,90,S,1.5 W,0.8,0,24,42.9
+Burgos,90,S,1.5 W,0.7,1,1,42.3
+Burgos,90,S,1.5 W,0.6,6,1,41.7
+Burgos,90,S,1.5 W,0.5,10,1,41.2
+Burgos,90,S,1.5 W,0.4,10,1,40.7
+Burgos,90,S,1.5 W,0.35,10,1,40.4
+Burgos,90,S,2 W,1.0,0,63,44.1
+Burgos,90,S,2 W,0.8,0,49,42.9
+Burgos,90,S,2 W,0.7,0,46,42.3
+Burgos,90,S,2 W,0.6,0,20,41.7
+Burgos,90,S,2 W,0.5,1,1,41.2
+Burgos,90,S,2 W,0.4,10,1,40.7
+Burgos,90,S,2 W,0.35,10,1,40.4
+Burgos,90,S,"1.5 W, timer reset",1.0,0,55,44.1
+Burgos,90,S,"1.5 W, timer reset",0.8,0,41,42.9
+Burgos,90,S,"1.5 W, timer reset",0.7,0,8,42.3
+Burgos,90,S,"1.5 W, timer reset",0.6,1,1,41.7
+Burgos,90,S,"1.5 W, timer reset",0.5,7,1,41.2
+Burgos,90,S,"1.5 W, timer reset",0.4,10,1,40.7
+Burgos,90,S,"1.5 W, timer reset",0.35,10,1,40.4
+Burgos,90,S,"1.5 W, grey pipe",1.0,0,59,54.7
+Burgos,90,S,"1.5 W, grey pipe",0.8,0,41,51.4
+Burgos,90,S,"1.5 W, grey pipe",0.7,0,16,49.8
+Burgos,90,S,"1.5 W, grey pipe",0.6,5,1,48.1
+Burgos,90,S,"1.5 W, grey pipe",0.5,10,1,46.4
+Burgos,90,S,"1.5 W, grey pipe",0.4,10,1,44.8
+Burgos,90,S,"1.5 W, grey pipe",0.35,10,1,43.9
+Burgos,75,S,1.5 W,1.0,0,58,44.1
+Burgos,75,S,1.5 W,0.8,0,41,42.9
+Burgos,75,S,1.5 W,0.7,0,10,42.3
+Burgos,75,S,1.5 W,0.6,2,1,41.7
+Burgos,75,S,1.5 W,0.5,7,1,41.2
+Burgos,75,S,1.5 W,0.4,10,1,40.7
+Burgos,75,S,1.5 W,0.35,10,1,40.4
+Burgos,75,S,2 W,1.0,0,65,44.1
+Burgos,75,S,2 W,0.8,0,51,42.9
+Burgos,75,S,2 W,0.7,0,48,42.3
+Burgos,75,S,2 W,0.6,0,36,41.7
+Burgos,75,S,2 W,0.5,1,1,41.2
+Burgos,75,S,2 W,0.4,6,1,40.7
+Burgos,75,S,2 W,0.35,9,1,40.4
+Burgos,75,S,"1.5 W, timer reset",1.0,0,58,44.1
+Burgos,75,S,"1.5 W, timer reset",0.8,0,46,42.9
+Burgos,75,S,"1.5 W, timer reset",0.7,0,28,42.3
+Burgos,75,S,"1.5 W, timer reset",0.6,1,1,41.7
+Burgos,75,S,"1.5 W, timer reset",0.5,5,1,41.2
+Burgos,75,S,"1.5 W, timer reset",0.4,10,1,40.7
+Burgos,75,S,"1.5 W, timer reset",0.35,10,1,40.4
+Burgos,75,S,"1.5 W, grey pipe",1.0,0,61,54.7
+Burgos,75,S,"1.5 W, grey pipe",0.8,0,49,51.4
+Burgos,75,S,"1.5 W, grey pipe",0.7,0,35,49.8
+Burgos,75,S,"1.5 W, grey pipe",0.6,2,1,48.1
+Burgos,75,S,"1.5 W, grey pipe",0.5,7,1,46.4
+Burgos,75,S,"1.5 W, grey pipe",0.4,10,1,44.8
+Burgos,75,S,"1.5 W, grey pipe",0.35,10,1,43.9
+Burgos,60,S,1.5 W,1.0,0,61,43.7
+Burgos,60,S,1.5 W,0.8,0,43,42.7
+Burgos,60,S,1.5 W,0.7,0,17,42.2
+Burgos,60,S,1.5 W,0.6,1,1,41.7
+Burgos,60,S,1.5 W,0.5,6,1,41.2
+Burgos,60,S,1.5 W,0.4,10,1,40.6
+Burgos,60,S,1.5 W,0.35,10,1,40.4
+Burgos,60,S,2 W,1.0,0,66,43.7
+Burgos,60,S,2 W,0.8,0,51,42.7
+Burgos,60,S,2 W,0.7,0,49,42.2
+Burgos,60,S,2 W,0.6,0,41,41.7
+Burgos,60,S,2 W,0.5,1,1,41.2
+Burgos,60,S,2 W,0.4,5,1,40.6
+Burgos,60,S,2 W,0.35,9,1,40.4
+Burgos,60,S,"1.5 W, timer reset",1.0,0,61,43.7
+Burgos,60,S,"1.5 W, timer reset",0.8,0,47,42.7
+Burgos,60,S,"1.5 W, timer reset",0.7,0,34,42.2
+Burgos,60,S,"1.5 W, timer reset",0.6,1,1,41.7
+Burgos,60,S,"1.5 W, timer reset",0.5,3,1,41.2
+Burgos,60,S,"1.5 W, timer reset",0.4,10,1,40.6
+Burgos,60,S,"1.5 W, timer reset",0.35,10,1,40.4
+Burgos,60,S,"1.5 W, grey pipe",1.0,0,62,53.4
+Burgos,60,S,"1.5 W, grey pipe",0.8,0,52,50.1
+Burgos,60,S,"1.5 W, grey pipe",0.7,0,37,48.6
+Burgos,60,S,"1.5 W, grey pipe",0.6,0,6,47.2
+Burgos,60,S,"1.5 W, grey pipe",0.5,6,1,45.8
+Burgos,60,S,"1.5 W, grey pipe",0.4,10,1,44.3
+Burgos,60,S,"1.5 W, grey pipe",0.35,10,1,43.6
+Burgos,75,SW,1.5 W,1.0,0,56,43.3
+Burgos,75,SW,1.5 W,0.8,0,23,42.3
+Burgos,75,SW,1.5 W,0.7,2,1,41.8
+Burgos,75,SW,1.5 W,0.6,7,1,41.2
+Burgos,75,SW,1.5 W,0.5,10,1,40.7
+Burgos,75,SW,1.5 W,0.4,10,1,40.2
+Burgos,75,SW,1.5 W,0.35,10,1,39.9
+Burgos,75,SW,2 W,1.0,0,63,43.3
+Burgos,75,SW,2 W,0.8,0,59,42.3
+Burgos,75,SW,2 W,0.7,0,47,41.8
+Burgos,75,SW,2 W,0.6,0,18,41.2
+Burgos,75,SW,2 W,0.5,2,1,40.7
+Burgos,75,SW,2 W,0.4,9,1,40.2
+Burgos,75,SW,2 W,0.35,10,1,40.0
+Burgos,75,SW,"1.5 W, timer reset",1.0,0,59,43.3
+Burgos,75,SW,"1.5 W, timer reset",0.8,0,40,42.3
+Burgos,75,SW,"1.5 W, timer reset",0.7,1,1,41.8
+Burgos,75,SW,"1.5 W, timer reset",0.6,3,1,41.2
+Burgos,75,SW,"1.5 W, timer reset",0.5,10,1,40.7
+Burgos,75,SW,"1.5 W, timer reset",0.4,10,1,40.2
+Burgos,75,SW,"1.5 W, timer reset",0.35,10,1,39.9
+Burgos,75,SW,"1.5 W, grey pipe",1.0,0,57,52.6
+Burgos,75,SW,"1.5 W, grey pipe",0.8,0,26,49.7
+Burgos,75,SW,"1.5 W, grey pipe",0.7,1,1,48.3
+Burgos,75,SW,"1.5 W, grey pipe",0.6,7,1,46.8
+Burgos,75,SW,"1.5 W, grey pipe",0.5,10,1,45.4
+Burgos,75,SW,"1.5 W, grey pipe",0.4,10,1,43.9
+Burgos,75,SW,"1.5 W, grey pipe",0.35,10,1,43.2
+Navacerrada,90,S,1.5 W,1.0,1,1,37.1
+Navacerrada,90,S,1.5 W,0.8,1,1,35.7
+Navacerrada,90,S,1.5 W,0.7,5,0,35.0
+Navacerrada,90,S,1.5 W,0.6,10,0,34.5
+Navacerrada,90,S,1.5 W,0.5,10,0,34.0
+Navacerrada,90,S,1.5 W,0.4,10,0,33.5
+Navacerrada,90,S,1.5 W,0.35,10,0,33.3
+Navacerrada,90,S,2 W,1.0,1,1,37.1
+Navacerrada,90,S,2 W,0.8,1,1,35.7
+Navacerrada,90,S,2 W,0.7,1,1,35.0
+Navacerrada,90,S,2 W,0.6,2,0,34.5
+Navacerrada,90,S,2 W,0.5,8,0,34.0
+Navacerrada,90,S,2 W,0.4,10,0,33.5
+Navacerrada,90,S,2 W,0.35,10,0,33.3
+Navacerrada,90,S,"1.5 W, timer reset",1.0,1,1,37.1
+Navacerrada,90,S,"1.5 W, timer reset",0.8,1,1,35.7
+Navacerrada,90,S,"1.5 W, timer reset",0.7,4,0,35.0
+Navacerrada,90,S,"1.5 W, timer reset",0.6,8,0,34.5
+Navacerrada,90,S,"1.5 W, timer reset",0.5,10,0,34.0
+Navacerrada,90,S,"1.5 W, timer reset",0.4,10,0,33.5
+Navacerrada,90,S,"1.5 W, timer reset",0.35,10,0,33.3
+Navacerrada,90,S,"1.5 W, grey pipe",1.0,0,42,50.0
+Navacerrada,90,S,"1.5 W, grey pipe",0.8,1,1,46.0
+Navacerrada,90,S,"1.5 W, grey pipe",0.7,1,1,44.0
+Navacerrada,90,S,"1.5 W, grey pipe",0.6,3,1,42.0
+Navacerrada,90,S,"1.5 W, grey pipe",0.5,10,1,40.0
+Navacerrada,90,S,"1.5 W, grey pipe",0.4,10,0,38.0
+Navacerrada,90,S,"1.5 W, grey pipe",0.35,10,0,37.0
+Navacerrada,75,S,1.5 W,1.0,1,1,37.1
+Navacerrada,75,S,1.5 W,0.8,1,1,35.7
+Navacerrada,75,S,1.5 W,0.7,2,0,35.0
+Navacerrada,75,S,1.5 W,0.6,8,0,34.5
+Navacerrada,75,S,1.5 W,0.5,10,0,34.0
+Navacerrada,75,S,1.5 W,0.4,10,0,33.5
+Navacerrada,75,S,1.5 W,0.35,10,0,33.3
+Navacerrada,75,S,2 W,1.0,1,1,37.1
+Navacerrada,75,S,2 W,0.8,1,1,35.7
+Navacerrada,75,S,2 W,0.7,1,1,35.0
+Navacerrada,75,S,2 W,0.6,1,1,34.5
+Navacerrada,75,S,2 W,0.5,6,0,34.0
+Navacerrada,75,S,2 W,0.4,10,0,33.5
+Navacerrada,75,S,2 W,0.35,10,0,33.3
+Navacerrada,75,S,"1.5 W, timer reset",1.0,1,1,37.1
+Navacerrada,75,S,"1.5 W, timer reset",0.8,1,1,35.7
+Navacerrada,75,S,"1.5 W, timer reset",0.7,1,1,35.0
+Navacerrada,75,S,"1.5 W, timer reset",0.6,6,0,34.5
+Navacerrada,75,S,"1.5 W, timer reset",0.5,10,0,34.0
+Navacerrada,75,S,"1.5 W, timer reset",0.4,10,0,33.5
+Navacerrada,75,S,"1.5 W, timer reset",0.35,10,0,33.3
+Navacerrada,75,S,"1.5 W, grey pipe",1.0,0,39,50.0
+Navacerrada,75,S,"1.5 W, grey pipe",0.8,0,4,46.0
+Navacerrada,75,S,"1.5 W, grey pipe",0.7,1,1,44.0
+Navacerrada,75,S,"1.5 W, grey pipe",0.6,1,1,42.0
+Navacerrada,75,S,"1.5 W, grey pipe",0.5,9,1,40.0
+Navacerrada,75,S,"1.5 W, grey pipe",0.4,10,0,38.0
+Navacerrada,75,S,"1.5 W, grey pipe",0.35,10,0,37.0
+Navacerrada,60,S,1.5 W,1.0,1,1,37.1
+Navacerrada,60,S,1.5 W,0.8,1,1,35.7
+Navacerrada,60,S,1.5 W,0.7,2,0,35.0
+Navacerrada,60,S,1.5 W,0.6,8,0,34.5
+Navacerrada,60,S,1.5 W,0.5,10,0,34.0
+Navacerrada,60,S,1.5 W,0.4,10,0,33.5
+Navacerrada,60,S,1.5 W,0.35,10,0,33.3
+Navacerrada,60,S,2 W,1.0,1,1,37.1
+Navacerrada,60,S,2 W,0.8,1,1,35.7
+Navacerrada,60,S,2 W,0.7,1,1,35.0
+Navacerrada,60,S,2 W,0.6,1,1,34.5
+Navacerrada,60,S,2 W,0.5,5,0,34.0
+Navacerrada,60,S,2 W,0.4,10,0,33.5
+Navacerrada,60,S,2 W,0.35,10,0,33.3
+Navacerrada,60,S,"1.5 W, timer reset",1.0,1,1,37.1
+Navacerrada,60,S,"1.5 W, timer reset",0.8,1,1,35.7
+Navacerrada,60,S,"1.5 W, timer reset",0.7,1,1,35.0
+Navacerrada,60,S,"1.5 W, timer reset",0.6,6,0,34.5
+Navacerrada,60,S,"1.5 W, timer reset",0.5,10,0,34.0
+Navacerrada,60,S,"1.5 W, timer reset",0.4,10,0,33.5
+Navacerrada,60,S,"1.5 W, timer reset",0.35,10,0,33.3
+Navacerrada,60,S,"1.5 W, grey pipe",1.0,0,41,50.0
+Navacerrada,60,S,"1.5 W, grey pipe",0.8,0,11,46.0
+Navacerrada,60,S,"1.5 W, grey pipe",0.7,1,1,44.0
+Navacerrada,60,S,"1.5 W, grey pipe",0.6,1,1,42.0
+Navacerrada,60,S,"1.5 W, grey pipe",0.5,6,1,40.0
+Navacerrada,60,S,"1.5 W, grey pipe",0.4,10,0,38.0
+Navacerrada,60,S,"1.5 W, grey pipe",0.35,10,0,37.0
+Navacerrada,75,SW,1.5 W,1.0,1,1,35.9
+Navacerrada,75,SW,1.5 W,0.8,1,1,34.7
+Navacerrada,75,SW,1.5 W,0.7,2,0,34.1
+Navacerrada,75,SW,1.5 W,0.6,9,0,33.7
+Navacerrada,75,SW,1.5 W,0.5,10,0,33.3
+Navacerrada,75,SW,1.5 W,0.4,10,0,33.0
+Navacerrada,75,SW,1.5 W,0.35,10,0,32.8
+Navacerrada,75,SW,2 W,1.0,0,13,35.9
+Navacerrada,75,SW,2 W,0.8,1,1,34.7
+Navacerrada,75,SW,2 W,0.7,1,1,34.1
+Navacerrada,75,SW,2 W,0.6,1,0,33.7
+Navacerrada,75,SW,2 W,0.5,8,0,33.3
+Navacerrada,75,SW,2 W,0.4,10,0,33.0
+Navacerrada,75,SW,2 W,0.35,10,0,32.8
+Navacerrada,75,SW,"1.5 W, timer reset",1.0,1,1,35.9
+Navacerrada,75,SW,"1.5 W, timer reset",0.8,1,1,34.7
+Navacerrada,75,SW,"1.5 W, timer reset",0.7,2,0,34.1
+Navacerrada,75,SW,"1.5 W, timer reset",0.6,7,0,33.7
+Navacerrada,75,SW,"1.5 W, timer reset",0.5,10,0,33.3
+Navacerrada,75,SW,"1.5 W, timer reset",0.4,10,0,33.0
+Navacerrada,75,SW,"1.5 W, timer reset",0.35,10,0,32.8
+Navacerrada,75,SW,"1.5 W, grey pipe",1.0,0,56,47.7
+Navacerrada,75,SW,"1.5 W, grey pipe",0.8,0,45,43.6
+Navacerrada,75,SW,"1.5 W, grey pipe",0.7,0,28,41.9
+Navacerrada,75,SW,"1.5 W, grey pipe",0.6,1,1,40.1
+Navacerrada,75,SW,"1.5 W, grey pipe",0.5,10,1,38.4
+Navacerrada,75,SW,"1.5 W, grey pipe",0.4,10,0,36.6
+Navacerrada,75,SW,"1.5 W, grey pipe",0.35,10,0,35.8
+Madrid,90,S,1.5 W,1.0,0,50,45.9
+Madrid,90,S,1.5 W,0.8,0,36,44.4
+Madrid,90,S,1.5 W,0.7,0,29,43.6
+Madrid,90,S,1.5 W,0.6,0,18,42.9
+Madrid,90,S,1.5 W,0.5,10,1,42.4
+Madrid,90,S,1.5 W,0.4,10,1,42.1
+Madrid,90,S,1.5 W,0.35,10,1,41.9
+Madrid,90,S,2 W,1.0,0,66,45.9
+Madrid,90,S,2 W,0.8,0,54,44.4
+Madrid,90,S,2 W,0.7,0,45,43.6
+Madrid,90,S,2 W,0.6,0,35,42.9
+Madrid,90,S,2 W,0.5,0,26,42.4
+Madrid,90,S,2 W,0.4,10,1,42.1
+Madrid,90,S,2 W,0.35,10,1,41.9
+Madrid,90,S,"1.5 W, timer reset",1.0,0,57,45.9
+Madrid,90,S,"1.5 W, timer reset",0.8,0,41,44.4
+Madrid,90,S,"1.5 W, timer reset",0.7,0,32,43.6
+Madrid,90,S,"1.5 W, timer reset",0.6,0,24,42.9
+Madrid,90,S,"1.5 W, timer reset",0.5,5,1,42.4
+Madrid,90,S,"1.5 W, timer reset",0.4,10,1,42.1
+Madrid,90,S,"1.5 W, timer reset",0.35,10,1,41.9
+Madrid,90,S,"1.5 W, grey pipe",1.0,0,50,59.5
+Madrid,90,S,"1.5 W, grey pipe",0.8,0,36,55.3
+Madrid,90,S,"1.5 W, grey pipe",0.7,0,29,53.2
+Madrid,90,S,"1.5 W, grey pipe",0.6,0,18,51.1
+Madrid,90,S,"1.5 W, grey pipe",0.5,10,1,48.9
+Madrid,90,S,"1.5 W, grey pipe",0.4,10,1,46.8
+Madrid,90,S,"1.5 W, grey pipe",0.35,10,1,45.7
+Madrid,75,S,1.5 W,1.0,0,56,45.9
+Madrid,75,S,1.5 W,0.8,0,41,44.4
+Madrid,75,S,1.5 W,0.7,0,34,43.6
+Madrid,75,S,1.5 W,0.6,0,26,42.9
+Madrid,75,S,1.5 W,0.5,0,16,42.4
+Madrid,75,S,1.5 W,0.4,10,1,42.1
+Madrid,75,S,1.5 W,0.35,10,1,41.9
+Madrid,75,S,2 W,1.0,0,70,45.9
+Madrid,75,S,2 W,0.8,0,61,44.4
+Madrid,75,S,2 W,0.7,0,51,43.6
+Madrid,75,S,2 W,0.6,0,41,42.9
+Madrid,75,S,2 W,0.5,0,31,42.4
+Madrid,75,S,2 W,0.4,0,21,42.1
+Madrid,75,S,2 W,0.35,0,5,41.9
+Madrid,75,S,"1.5 W, timer reset",1.0,0,61,45.9
+Madrid,75,S,"1.5 W, timer reset",0.8,0,47,44.4
+Madrid,75,S,"1.5 W, timer reset",0.7,0,38,43.6
+Madrid,75,S,"1.5 W, timer reset",0.6,0,29,42.9
+Madrid,75,S,"1.5 W, timer reset",0.5,0,20,42.4
+Madrid,75,S,"1.5 W, timer reset",0.4,2,1,42.1
+Madrid,75,S,"1.5 W, timer reset",0.35,10,1,41.9
+Madrid,75,S,"1.5 W, grey pipe",1.0,0,56,59.5
+Madrid,75,S,"1.5 W, grey pipe",0.8,0,41,55.3
+Madrid,75,S,"1.5 W, grey pipe",0.7,0,34,53.2
+Madrid,75,S,"1.5 W, grey pipe",0.6,0,26,51.0
+Madrid,75,S,"1.5 W, grey pipe",0.5,0,16,48.9
+Madrid,75,S,"1.5 W, grey pipe",0.4,10,1,46.8
+Madrid,75,S,"1.5 W, grey pipe",0.35,10,1,45.7
+Madrid,60,S,1.5 W,1.0,0,60,45.8
+Madrid,60,S,1.5 W,0.8,0,44,44.3
+Madrid,60,S,1.5 W,0.7,0,36,43.6
+Madrid,60,S,1.5 W,0.6,0,28,42.8
+Madrid,60,S,1.5 W,0.5,0,19,42.4
+Madrid,60,S,1.5 W,0.4,7,1,42.1
+Madrid,60,S,1.5 W,0.35,10,1,41.9
+Madrid,60,S,2 W,1.0,0,72,45.8
+Madrid,60,S,2 W,0.8,0,63,44.3
+Madrid,60,S,2 W,0.7,0,54,43.6
+Madrid,60,S,2 W,0.6,0,43,42.8
+Madrid,60,S,2 W,0.5,0,33,42.4
+Madrid,60,S,2 W,0.4,0,22,42.1
+Madrid,60,S,2 W,0.35,0,8,41.9
+Madrid,60,S,"1.5 W, timer reset",1.0,0,63,45.8
+Madrid,60,S,"1.5 W, timer reset",0.8,0,49,44.3
+Madrid,60,S,"1.5 W, timer reset",0.7,0,40,43.6
+Madrid,60,S,"1.5 W, timer reset",0.6,0,31,42.8
+Madrid,60,S,"1.5 W, timer reset",0.5,0,21,42.4
+Madrid,60,S,"1.5 W, timer reset",0.4,1,1,42.1
+Madrid,60,S,"1.5 W, timer reset",0.35,9,1,41.9
+Madrid,60,S,"1.5 W, grey pipe",1.0,0,60,59.4
+Madrid,60,S,"1.5 W, grey pipe",0.8,0,44,55.2
+Madrid,60,S,"1.5 W, grey pipe",0.7,0,36,53.1
+Madrid,60,S,"1.5 W, grey pipe",0.6,0,28,51.0
+Madrid,60,S,"1.5 W, grey pipe",0.5,0,19,48.9
+Madrid,60,S,"1.5 W, grey pipe",0.4,7,1,46.8
+Madrid,60,S,"1.5 W, grey pipe",0.35,10,1,45.7
+Madrid,75,SW,1.5 W,1.0,0,47,44.2
+Madrid,75,SW,1.5 W,0.8,0,34,43.4
+Madrid,75,SW,1.5 W,0.7,0,27,43.0
+Madrid,75,SW,1.5 W,0.6,0,16,42.6
+Madrid,75,SW,1.5 W,0.5,5,1,42.2
+Madrid,75,SW,1.5 W,0.4,10,1,41.8
+Madrid,75,SW,1.5 W,0.35,10,1,41.6
+Madrid,75,SW,2 W,1.0,0,63,44.2
+Madrid,75,SW,2 W,0.8,0,50,43.4
+Madrid,75,SW,2 W,0.7,0,43,43.0
+Madrid,75,SW,2 W,0.6,0,34,42.6
+Madrid,75,SW,2 W,0.5,0,24,42.2
+Madrid,75,SW,2 W,0.4,2,1,41.8
+Madrid,75,SW,2 W,0.35,9,1,41.6
+Madrid,75,SW,"1.5 W, timer reset",1.0,0,52,44.2
+Madrid,75,SW,"1.5 W, timer reset",0.8,0,37,43.4
+Madrid,75,SW,"1.5 W, timer reset",0.7,0,29,43.0
+Madrid,75,SW,"1.5 W, timer reset",0.6,0,21,42.6
+Madrid,75,SW,"1.5 W, timer reset",0.5,1,1,42.2
+Madrid,75,SW,"1.5 W, timer reset",0.4,10,1,41.8
+Madrid,75,SW,"1.5 W, timer reset",0.35,10,1,41.6
+Madrid,75,SW,"1.5 W, grey pipe",1.0,0,47,54.1
+Madrid,75,SW,"1.5 W, grey pipe",0.8,0,34,51.0
+Madrid,75,SW,"1.5 W, grey pipe",0.7,0,27,49.5
+Madrid,75,SW,"1.5 W, grey pipe",0.6,0,16,47.9
+Madrid,75,SW,"1.5 W, grey pipe",0.5,6,1,46.4
+Madrid,75,SW,"1.5 W, grey pipe",0.4,10,1,44.8
+Madrid,75,SW,"1.5 W, grey pipe",0.35,10,1,44.1
+Lleida,90,S,1.5 W,1.0,0,72,48.2
+Lleida,90,S,1.5 W,0.8,0,70,47.2
+Lleida,90,S,1.5 W,0.7,0,69,46.7
+Lleida,90,S,1.5 W,0.6,0,41,46.2
+Lleida,90,S,1.5 W,0.5,10,1,45.7
+Lleida,90,S,1.5 W,0.4,10,1,45.2
+Lleida,90,S,1.5 W,0.35,10,1,44.9
+Lleida,90,S,2 W,1.0,0,74,48.2
+Lleida,90,S,2 W,0.8,0,71,47.2
+Lleida,90,S,2 W,0.7,0,70,46.7
+Lleida,90,S,2 W,0.6,0,69,46.2
+Lleida,90,S,2 W,0.5,0,66,45.7
+Lleida,90,S,2 W,0.4,5,1,45.2
+Lleida,90,S,2 W,0.35,10,1,44.9
+Lleida,90,S,"1.5 W, timer reset",1.0,0,72,48.2
+Lleida,90,S,"1.5 W, timer reset",0.8,0,70,47.2
+Lleida,90,S,"1.5 W, timer reset",0.7,0,69,46.7
+Lleida,90,S,"1.5 W, timer reset",0.6,0,67,46.2
+Lleida,90,S,"1.5 W, timer reset",0.5,0,4,45.7
+Lleida,90,S,"1.5 W, timer reset",0.4,10,1,45.2
+Lleida,90,S,"1.5 W, timer reset",0.35,10,1,44.9
+Lleida,90,S,"1.5 W, grey pipe",1.0,0,74,57.8
+Lleida,90,S,"1.5 W, grey pipe",0.8,0,72,54.6
+Lleida,90,S,"1.5 W, grey pipe",0.7,0,69,53.1
+Lleida,90,S,"1.5 W, grey pipe",0.6,0,41,51.6
+Lleida,90,S,"1.5 W, grey pipe",0.5,10,1,50.2
+Lleida,90,S,"1.5 W, grey pipe",0.4,10,1,48.8
+Lleida,90,S,"1.5 W, grey pipe",0.35,10,1,48.1
+Lleida,75,S,1.5 W,1.0,0,72,48.2
+Lleida,75,S,1.5 W,0.8,0,70,47.2
+Lleida,75,S,1.5 W,0.7,0,69,46.7
+Lleida,75,S,1.5 W,0.6,0,67,46.2
+Lleida,75,S,1.5 W,0.5,0,60,45.7
+Lleida,75,S,1.5 W,0.4,8,1,45.2
+Lleida,75,S,1.5 W,0.35,10,1,44.9
+Lleida,75,S,2 W,1.0,0,75,48.2
+Lleida,75,S,2 W,0.8,0,72,47.2
+Lleida,75,S,2 W,0.7,0,71,46.7
+Lleida,75,S,2 W,0.6,0,70,46.2
+Lleida,75,S,2 W,0.5,0,69,45.7
+Lleida,75,S,2 W,0.4,0,62,45.2
+Lleida,75,S,2 W,0.35,0,55,44.9
+Lleida,75,S,"1.5 W, timer reset",1.0,0,72,48.2
+Lleida,75,S,"1.5 W, timer reset",0.8,0,70,47.2
+Lleida,75,S,"1.5 W, timer reset",0.7,0,69,46.7
+Lleida,75,S,"1.5 W, timer reset",0.6,0,68,46.2
+Lleida,75,S,"1.5 W, timer reset",0.5,0,64,45.7
+Lleida,75,S,"1.5 W, timer reset",0.4,0,53,45.2
+Lleida,75,S,"1.5 W, timer reset",0.35,3,1,44.9
+Lleida,75,S,"1.5 W, grey pipe",1.0,0,75,57.5
+Lleida,75,S,"1.5 W, grey pipe",0.8,0,73,54.4
+Lleida,75,S,"1.5 W, grey pipe",0.7,0,71,53.0
+Lleida,75,S,"1.5 W, grey pipe",0.6,0,67,51.6
+Lleida,75,S,"1.5 W, grey pipe",0.5,0,60,50.2
+Lleida,75,S,"1.5 W, grey pipe",0.4,8,1,48.8
+Lleida,75,S,"1.5 W, grey pipe",0.35,10,1,48.1
+Lleida,60,S,1.5 W,1.0,0,73,48.2
+Lleida,60,S,1.5 W,0.8,0,71,47.2
+Lleida,60,S,1.5 W,0.7,0,70,46.7
+Lleida,60,S,1.5 W,0.6,0,69,46.2
+Lleida,60,S,1.5 W,0.5,0,62,45.7
+Lleida,60,S,1.5 W,0.4,0,41,45.2
+Lleida,60,S,1.5 W,0.35,10,1,44.9
+Lleida,60,S,2 W,1.0,0,76,48.2
+Lleida,60,S,2 W,0.8,0,73,47.2
+Lleida,60,S,2 W,0.7,0,72,46.7
+Lleida,60,S,2 W,0.6,0,70,46.2
+Lleida,60,S,2 W,0.5,0,69,45.7
+Lleida,60,S,2 W,0.4,0,65,45.2
+Lleida,60,S,2 W,0.35,0,59,44.9
+Lleida,60,S,"1.5 W, timer reset",1.0,0,73,48.2
+Lleida,60,S,"1.5 W, timer reset",0.8,0,71,47.2
+Lleida,60,S,"1.5 W, timer reset",0.7,0,70,46.7
+Lleida,60,S,"1.5 W, timer reset",0.6,0,69,46.2
+Lleida,60,S,"1.5 W, timer reset",0.5,0,66,45.7
+Lleida,60,S,"1.5 W, timer reset",0.4,0,54,45.2
+Lleida,60,S,"1.5 W, timer reset",0.35,0,35,44.9
+Lleida,60,S,"1.5 W, grey pipe",1.0,0,75,57.2
+Lleida,60,S,"1.5 W, grey pipe",0.8,0,73,54.4
+Lleida,60,S,"1.5 W, grey pipe",0.7,0,72,53.0
+Lleida,60,S,"1.5 W, grey pipe",0.6,0,69,51.6
+Lleida,60,S,"1.5 W, grey pipe",0.5,0,62,50.2
+Lleida,60,S,"1.5 W, grey pipe",0.4,0,41,48.8
+Lleida,60,S,"1.5 W, grey pipe",0.35,10,1,48.1
+Lleida,75,SW,1.5 W,1.0,0,72,46.1
+Lleida,75,SW,1.5 W,0.8,0,70,45.4
+Lleida,75,SW,1.5 W,0.7,0,66,45.1
+Lleida,75,SW,1.5 W,0.6,0,59,44.8
+Lleida,75,SW,1.5 W,0.5,0,46,44.5
+Lleida,75,SW,1.5 W,0.4,10,1,44.2
+Lleida,75,SW,1.5 W,0.35,10,1,44.1
+Lleida,75,SW,2 W,1.0,0,75,46.1
+Lleida,75,SW,2 W,0.8,0,72,45.4
+Lleida,75,SW,2 W,0.7,0,71,45.1
+Lleida,75,SW,2 W,0.6,0,70,44.8
+Lleida,75,SW,2 W,0.5,0,64,44.5
+Lleida,75,SW,2 W,0.4,0,52,44.2
+Lleida,75,SW,2 W,0.35,0,6,44.1
+Lleida,75,SW,"1.5 W, timer reset",1.0,0,72,46.1
+Lleida,75,SW,"1.5 W, timer reset",0.8,0,70,45.4
+Lleida,75,SW,"1.5 W, timer reset",0.7,0,69,45.1
+Lleida,75,SW,"1.5 W, timer reset",0.6,0,62,44.8
+Lleida,75,SW,"1.5 W, timer reset",0.5,0,51,44.5
+Lleida,75,SW,"1.5 W, timer reset",0.4,4,1,44.2
+Lleida,75,SW,"1.5 W, timer reset",0.35,10,1,44.1
+Lleida,75,SW,"1.5 W, grey pipe",1.0,0,73,55.5
+Lleida,75,SW,"1.5 W, grey pipe",0.8,0,71,52.3
+Lleida,75,SW,"1.5 W, grey pipe",0.7,0,66,50.7
+Lleida,75,SW,"1.5 W, grey pipe",0.6,0,59,49.1
+Lleida,75,SW,"1.5 W, grey pipe",0.5,0,46,47.8
+Lleida,75,SW,"1.5 W, grey pipe",0.4,10,1,46.6
+Lleida,75,SW,"1.5 W, grey pipe",0.35,10,1,46.1
+Barcelona,90,S,1.5 W,1.0,0,71,39.3
+Barcelona,90,S,1.5 W,0.8,0,66,38.5
+Barcelona,90,S,1.5 W,0.7,0,63,38.1
+Barcelona,90,S,1.5 W,0.6,0,6,37.7
+Barcelona,90,S,1.5 W,0.5,10,1,37.3
+Barcelona,90,S,1.5 W,0.4,10,1,37.0
+Barcelona,90,S,1.5 W,0.35,10,1,36.8
+Barcelona,90,S,2 W,1.0,0,76,39.3
+Barcelona,90,S,2 W,0.8,0,72,38.5
+Barcelona,90,S,2 W,0.7,0,69,38.1
+Barcelona,90,S,2 W,0.6,0,66,37.7
+Barcelona,90,S,2 W,0.5,0,50,37.3
+Barcelona,90,S,2 W,0.4,10,1,37.0
+Barcelona,90,S,2 W,0.35,10,1,36.8
+Barcelona,90,S,"1.5 W, timer reset",1.0,0,72,39.3
+Barcelona,90,S,"1.5 W, timer reset",0.8,0,67,38.5
+Barcelona,90,S,"1.5 W, timer reset",0.7,0,63,38.1
+Barcelona,90,S,"1.5 W, timer reset",0.6,0,50,37.7
+Barcelona,90,S,"1.5 W, timer reset",0.5,10,1,37.3
+Barcelona,90,S,"1.5 W, timer reset",0.4,10,1,37.0
+Barcelona,90,S,"1.5 W, timer reset",0.35,10,1,36.8
+Barcelona,90,S,"1.5 W, grey pipe",1.0,0,71,48.6
+Barcelona,90,S,"1.5 W, grey pipe",0.8,0,66,45.2
+Barcelona,90,S,"1.5 W, grey pipe",0.7,0,63,43.9
+Barcelona,90,S,"1.5 W, grey pipe",0.6,0,6,42.5
+Barcelona,90,S,"1.5 W, grey pipe",0.5,10,1,41.1
+Barcelona,90,S,"1.5 W, grey pipe",0.4,10,1,39.8
+Barcelona,90,S,"1.5 W, grey pipe",0.35,10,1,39.2
+Barcelona,75,S,1.5 W,1.0,0,73,39.2
+Barcelona,75,S,1.5 W,0.8,0,68,38.2
+Barcelona,75,S,1.5 W,0.7,0,65,37.7
+Barcelona,75,S,1.5 W,0.6,0,62,37.3
+Barcelona,75,S,1.5 W,0.5,0,50,37.0
+Barcelona,75,S,1.5 W,0.4,10,1,36.7
+Barcelona,75,S,1.5 W,0.35,10,1,36.6
+Barcelona,75,S,2 W,1.0,0,77,39.2
+Barcelona,75,S,2 W,0.8,0,74,38.2
+Barcelona,75,S,2 W,0.7,0,71,37.7
+Barcelona,75,S,2 W,0.6,0,68,37.3
+Barcelona,75,S,2 W,0.5,0,64,37.0
+Barcelona,75,S,2 W,0.4,0,56,36.7
+Barcelona,75,S,2 W,0.35,0,22,36.6
+Barcelona,75,S,"1.5 W, timer reset",1.0,0,73,39.2
+Barcelona,75,S,"1.5 W, timer reset",0.8,0,69,38.2
+Barcelona,75,S,"1.5 W, timer reset",0.7,0,66,37.7
+Barcelona,75,S,"1.5 W, timer reset",0.6,0,62,37.3
+Barcelona,75,S,"1.5 W, timer reset",0.5,0,56,37.0
+Barcelona,75,S,"1.5 W, timer reset",0.4,0,29,36.7
+Barcelona,75,S,"1.5 W, timer reset",0.35,10,1,36.6
+Barcelona,75,S,"1.5 W, grey pipe",1.0,0,73,48.6
+Barcelona,75,S,"1.5 W, grey pipe",0.8,0,68,45.2
+Barcelona,75,S,"1.5 W, grey pipe",0.7,0,65,43.9
+Barcelona,75,S,"1.5 W, grey pipe",0.6,0,62,42.5
+Barcelona,75,S,"1.5 W, grey pipe",0.5,0,50,41.1
+Barcelona,75,S,"1.5 W, grey pipe",0.4,10,1,39.8
+Barcelona,75,S,"1.5 W, grey pipe",0.35,10,1,39.1
+Barcelona,60,S,1.5 W,1.0,0,73,39.2
+Barcelona,60,S,1.5 W,0.8,0,69,38.2
+Barcelona,60,S,1.5 W,0.7,0,66,37.7
+Barcelona,60,S,1.5 W,0.6,0,62,37.2
+Barcelona,60,S,1.5 W,0.5,0,53,36.7
+Barcelona,60,S,1.5 W,0.4,0,17,36.5
+Barcelona,60,S,1.5 W,0.35,10,1,36.4
+Barcelona,60,S,2 W,1.0,0,77,39.2
+Barcelona,60,S,2 W,0.8,0,75,38.2
+Barcelona,60,S,2 W,0.7,0,72,37.7
+Barcelona,60,S,2 W,0.6,0,69,37.2
+Barcelona,60,S,2 W,0.5,0,65,36.7
+Barcelona,60,S,2 W,0.4,0,57,36.5
+Barcelona,60,S,2 W,0.35,0,49,36.4
+Barcelona,60,S,"1.5 W, timer reset",1.0,0,74,39.2
+Barcelona,60,S,"1.5 W, timer reset",0.8,0,70,38.2
+Barcelona,60,S,"1.5 W, timer reset",0.7,0,66,37.7
+Barcelona,60,S,"1.5 W, timer reset",0.6,0,63,37.2
+Barcelona,60,S,"1.5 W, timer reset",0.5,0,57,36.7
+Barcelona,60,S,"1.5 W, timer reset",0.4,0,43,36.5
+Barcelona,60,S,"1.5 W, timer reset",0.35,0,17,36.4
+Barcelona,60,S,"1.5 W, grey pipe",1.0,0,73,48.6
+Barcelona,60,S,"1.5 W, grey pipe",0.8,0,69,45.2
+Barcelona,60,S,"1.5 W, grey pipe",0.7,0,66,43.9
+Barcelona,60,S,"1.5 W, grey pipe",0.6,0,62,42.5
+Barcelona,60,S,"1.5 W, grey pipe",0.5,0,53,41.1
+Barcelona,60,S,"1.5 W, grey pipe",0.4,0,17,39.8
+Barcelona,60,S,"1.5 W, grey pipe",0.35,10,1,39.1
+Barcelona,75,SW,1.5 W,1.0,0,72,39.5
+Barcelona,75,SW,1.5 W,0.8,0,65,38.7
+Barcelona,75,SW,1.5 W,0.7,0,60,38.3
+Barcelona,75,SW,1.5 W,0.6,0,50,37.9
+Barcelona,75,SW,1.5 W,0.5,0,29,37.5
+Barcelona,75,SW,1.5 W,0.4,10,1,37.2
+Barcelona,75,SW,1.5 W,0.35,10,1,37.0
+Barcelona,75,SW,2 W,1.0,0,76,39.5
+Barcelona,75,SW,2 W,0.8,0,73,38.7
+Barcelona,75,SW,2 W,0.7,0,69,38.3
+Barcelona,75,SW,2 W,0.6,0,65,37.9
+Barcelona,75,SW,2 W,0.5,0,56,37.5
+Barcelona,75,SW,2 W,0.4,0,43,37.2
+Barcelona,75,SW,2 W,0.35,3,1,37.0
+Barcelona,75,SW,"1.5 W, timer reset",1.0,0,72,39.5
+Barcelona,75,SW,"1.5 W, timer reset",0.8,0,66,38.7
+Barcelona,75,SW,"1.5 W, timer reset",0.7,0,61,38.3
+Barcelona,75,SW,"1.5 W, timer reset",0.6,0,53,37.9
+Barcelona,75,SW,"1.5 W, timer reset",0.5,0,41,37.5
+Barcelona,75,SW,"1.5 W, timer reset",0.4,10,1,37.2
+Barcelona,75,SW,"1.5 W, timer reset",0.35,10,1,37.0
+Barcelona,75,SW,"1.5 W, grey pipe",1.0,0,72,48.6
+Barcelona,75,SW,"1.5 W, grey pipe",0.8,0,65,45.2
+Barcelona,75,SW,"1.5 W, grey pipe",0.7,0,60,43.9
+Barcelona,75,SW,"1.5 W, grey pipe",0.6,0,50,42.5
+Barcelona,75,SW,"1.5 W, grey pipe",0.5,0,29,41.2
+Barcelona,75,SW,"1.5 W, grey pipe",0.4,10,1,40.0
+Barcelona,75,SW,"1.5 W, grey pipe",0.35,10,1,39.4
+Valencia,90,S,1.5 W,1.0,0,69,47.6
+Valencia,90,S,1.5 W,0.8,0,63,46.7
+Valencia,90,S,1.5 W,0.7,0,57,46.2
+Valencia,90,S,1.5 W,0.6,0,4,45.8
+Valencia,90,S,1.5 W,0.5,10,1,45.3
+Valencia,90,S,1.5 W,0.4,10,1,44.8
+Valencia,90,S,1.5 W,0.35,10,1,44.6
+Valencia,90,S,2 W,1.0,0,72,47.6
+Valencia,90,S,2 W,0.8,0,70,46.7
+Valencia,90,S,2 W,0.7,0,68,46.2
+Valencia,90,S,2 W,0.6,0,62,45.8
+Valencia,90,S,2 W,0.5,0,53,45.3
+Valencia,90,S,2 W,0.4,10,1,44.8
+Valencia,90,S,2 W,0.35,10,1,44.6
+Valencia,90,S,"1.5 W, timer reset",1.0,0,69,47.6
+Valencia,90,S,"1.5 W, timer reset",0.8,0,68,46.7
+Valencia,90,S,"1.5 W, timer reset",0.7,0,63,46.2
+Valencia,90,S,"1.5 W, timer reset",0.6,0,49,45.8
+Valencia,90,S,"1.5 W, timer reset",0.5,10,1,45.3
+Valencia,90,S,"1.5 W, timer reset",0.4,10,1,44.8
+Valencia,90,S,"1.5 W, timer reset",0.35,10,1,44.6
+Valencia,90,S,"1.5 W, grey pipe",1.0,0,69,56.0
+Valencia,90,S,"1.5 W, grey pipe",0.8,0,63,53.4
+Valencia,90,S,"1.5 W, grey pipe",0.7,0,57,52.1
+Valencia,90,S,"1.5 W, grey pipe",0.6,0,4,50.8
+Valencia,90,S,"1.5 W, grey pipe",0.5,10,1,49.5
+Valencia,90,S,"1.5 W, grey pipe",0.4,10,1,48.2
+Valencia,90,S,"1.5 W, grey pipe",0.35,10,1,47.5
+Valencia,75,S,1.5 W,1.0,0,70,47.6
+Valencia,75,S,1.5 W,0.8,0,66,46.7
+Valencia,75,S,1.5 W,0.7,0,61,46.2
+Valencia,75,S,1.5 W,0.6,0,56,45.7
+Valencia,75,S,1.5 W,0.5,0,44,45.3
+Valencia,75,S,1.5 W,0.4,10,1,44.8
+Valencia,75,S,1.5 W,0.35,10,1,44.6
+Valencia,75,S,2 W,1.0,0,73,47.6
+Valencia,75,S,2 W,0.8,0,71,46.7
+Valencia,75,S,2 W,0.7,0,70,46.2
+Valencia,75,S,2 W,0.6,0,66,45.7
+Valencia,75,S,2 W,0.5,0,60,45.3
+Valencia,75,S,2 W,0.4,0,50,44.8
+Valencia,75,S,2 W,0.35,0,36,44.6
+Valencia,75,S,"1.5 W, timer reset",1.0,0,70,47.6
+Valencia,75,S,"1.5 W, timer reset",0.8,0,69,46.7
+Valencia,75,S,"1.5 W, timer reset",0.7,0,66,46.2
+Valencia,75,S,"1.5 W, timer reset",0.6,0,61,45.7
+Valencia,75,S,"1.5 W, timer reset",0.5,0,53,45.3
+Valencia,75,S,"1.5 W, timer reset",0.4,0,29,44.8
+Valencia,75,S,"1.5 W, timer reset",0.35,9,1,44.6
+Valencia,75,S,"1.5 W, grey pipe",1.0,0,70,55.9
+Valencia,75,S,"1.5 W, grey pipe",0.8,0,66,53.3
+Valencia,75,S,"1.5 W, grey pipe",0.7,0,61,52.0
+Valencia,75,S,"1.5 W, grey pipe",0.6,0,56,50.7
+Valencia,75,S,"1.5 W, grey pipe",0.5,0,44,49.4
+Valencia,75,S,"1.5 W, grey pipe",0.4,10,1,48.1
+Valencia,75,S,"1.5 W, grey pipe",0.35,10,1,47.5
+Valencia,60,S,1.5 W,1.0,0,71,47.5
+Valencia,60,S,1.5 W,0.8,0,67,46.6
+Valencia,60,S,1.5 W,0.7,0,65,46.1
+Valencia,60,S,1.5 W,0.6,0,58,45.7
+Valencia,60,S,1.5 W,0.5,0,47,45.2
+Valencia,60,S,1.5 W,0.4,0,25,44.8
+Valencia,60,S,1.5 W,0.35,10,1,44.5
+Valencia,60,S,2 W,1.0,0,74,47.5
+Valencia,60,S,2 W,0.8,0,71,46.6
+Valencia,60,S,2 W,0.7,0,70,46.1
+Valencia,60,S,2 W,0.6,0,67,45.7
+Valencia,60,S,2 W,0.5,0,63,45.2
+Valencia,60,S,2 W,0.4,0,52,44.8
+Valencia,60,S,2 W,0.35,0,39,44.5
+Valencia,60,S,"1.5 W, timer reset",1.0,0,71,47.5
+Valencia,60,S,"1.5 W, timer reset",0.8,0,69,46.6
+Valencia,60,S,"1.5 W, timer reset",0.7,0,68,46.1
+Valencia,60,S,"1.5 W, timer reset",0.6,0,62,45.7
+Valencia,60,S,"1.5 W, timer reset",0.5,0,55,45.2
+Valencia,60,S,"1.5 W, timer reset",0.4,0,32,44.8
+Valencia,60,S,"1.5 W, timer reset",0.35,0,18,44.5
+Valencia,60,S,"1.5 W, grey pipe",1.0,0,71,55.6
+Valencia,60,S,"1.5 W, grey pipe",0.8,0,68,53.0
+Valencia,60,S,"1.5 W, grey pipe",0.7,0,65,51.8
+Valencia,60,S,"1.5 W, grey pipe",0.6,0,58,50.5
+Valencia,60,S,"1.5 W, grey pipe",0.5,0,47,49.3
+Valencia,60,S,"1.5 W, grey pipe",0.4,0,25,48.0
+Valencia,60,S,"1.5 W, grey pipe",0.35,10,1,47.4
+Valencia,75,SW,1.5 W,1.0,0,69,45.6
+Valencia,75,SW,1.5 W,0.8,0,62,45.0
+Valencia,75,SW,1.5 W,0.7,0,56,44.7
+Valencia,75,SW,1.5 W,0.6,0,41,44.4
+Valencia,75,SW,1.5 W,0.5,0,23,44.2
+Valencia,75,SW,1.5 W,0.4,10,1,43.9
+Valencia,75,SW,1.5 W,0.35,10,1,43.8
+Valencia,75,SW,2 W,1.0,0,71,45.6
+Valencia,75,SW,2 W,0.8,0,69,45.0
+Valencia,75,SW,2 W,0.7,0,68,44.7
+Valencia,75,SW,2 W,0.6,0,62,44.4
+Valencia,75,SW,2 W,0.5,0,53,44.2
+Valencia,75,SW,2 W,0.4,0,29,43.9
+Valencia,75,SW,2 W,0.35,0,2,43.8
+Valencia,75,SW,"1.5 W, timer reset",1.0,0,69,45.6
+Valencia,75,SW,"1.5 W, timer reset",0.8,0,64,45.0
+Valencia,75,SW,"1.5 W, timer reset",0.7,0,59,44.7
+Valencia,75,SW,"1.5 W, timer reset",0.6,0,49,44.4
+Valencia,75,SW,"1.5 W, timer reset",0.5,0,28,44.2
+Valencia,75,SW,"1.5 W, timer reset",0.4,2,1,43.9
+Valencia,75,SW,"1.5 W, timer reset",0.35,10,1,43.8
+Valencia,75,SW,"1.5 W, grey pipe",1.0,0,69,54.2
+Valencia,75,SW,"1.5 W, grey pipe",0.8,0,62,50.0
+Valencia,75,SW,"1.5 W, grey pipe",0.7,0,56,48.6
+Valencia,75,SW,"1.5 W, grey pipe",0.6,0,41,47.7
+Valencia,75,SW,"1.5 W, grey pipe",0.5,0,23,46.9
+Valencia,75,SW,"1.5 W, grey pipe",0.4,10,1,46.0
+Valencia,75,SW,"1.5 W, grey pipe",0.35,10,1,45.6
+Sevilla,90,S,1.5 W,1.0,0,66,48.3
+Sevilla,90,S,1.5 W,0.8,0,64,47.3
+Sevilla,90,S,1.5 W,0.7,0,59,46.8
+Sevilla,90,S,1.5 W,0.6,1,1,46.3
+Sevilla,90,S,1.5 W,0.5,10,1,45.8
+Sevilla,90,S,1.5 W,0.4,10,1,45.3
+Sevilla,90,S,1.5 W,0.35,10,1,45.0
+Sevilla,90,S,2 W,1.0,0,69,48.3
+Sevilla,90,S,2 W,0.8,0,67,47.3
+Sevilla,90,S,2 W,0.7,0,66,46.8
+Sevilla,90,S,2 W,0.6,0,64,46.3
+Sevilla,90,S,2 W,0.5,0,44,45.8
+Sevilla,90,S,2 W,0.4,10,1,45.3
+Sevilla,90,S,2 W,0.35,10,1,45.0
+Sevilla,90,S,"1.5 W, timer reset",1.0,0,66,48.3
+Sevilla,90,S,"1.5 W, timer reset",0.8,0,64,47.3
+Sevilla,90,S,"1.5 W, timer reset",0.7,0,64,46.8
+Sevilla,90,S,"1.5 W, timer reset",0.6,0,27,46.3
+Sevilla,90,S,"1.5 W, timer reset",0.5,10,1,45.8
+Sevilla,90,S,"1.5 W, timer reset",0.4,10,1,45.3
+Sevilla,90,S,"1.5 W, timer reset",0.35,10,1,45.0
+Sevilla,90,S,"1.5 W, grey pipe",1.0,0,66,58.7
+Sevilla,90,S,"1.5 W, grey pipe",0.8,0,64,55.0
+Sevilla,90,S,"1.5 W, grey pipe",0.7,0,59,53.2
+Sevilla,90,S,"1.5 W, grey pipe",0.6,1,1,51.7
+Sevilla,90,S,"1.5 W, grey pipe",0.5,10,1,50.3
+Sevilla,90,S,"1.5 W, grey pipe",0.4,10,1,48.9
+Sevilla,90,S,"1.5 W, grey pipe",0.35,10,1,48.2
+Sevilla,75,S,1.5 W,1.0,0,67,48.3
+Sevilla,75,S,1.5 W,0.8,0,65,47.3
+Sevilla,75,S,1.5 W,0.7,0,64,46.8
+Sevilla,75,S,1.5 W,0.6,0,62,46.3
+Sevilla,75,S,1.5 W,0.5,0,58,45.8
+Sevilla,75,S,1.5 W,0.4,10,1,45.3
+Sevilla,75,S,1.5 W,0.35,10,1,45.0
+Sevilla,75,S,2 W,1.0,0,70,48.3
+Sevilla,75,S,2 W,0.8,0,68,47.3
+Sevilla,75,S,2 W,0.7,0,67,46.8
+Sevilla,75,S,2 W,0.6,0,65,46.3
+Sevilla,75,S,2 W,0.5,0,63,45.8
+Sevilla,75,S,2 W,0.4,0,59,45.3
+Sevilla,75,S,2 W,0.35,0,44,45.0
+Sevilla,75,S,"1.5 W, timer reset",1.0,0,67,48.3
+Sevilla,75,S,"1.5 W, timer reset",0.8,0,65,47.3
+Sevilla,75,S,"1.5 W, timer reset",0.7,0,64,46.8
+Sevilla,75,S,"1.5 W, timer reset",0.6,0,63,46.3
+Sevilla,75,S,"1.5 W, timer reset",0.5,0,60,45.8
+Sevilla,75,S,"1.5 W, timer reset",0.4,0,41,45.3
+Sevilla,75,S,"1.5 W, timer reset",0.35,9,1,45.0
+Sevilla,75,S,"1.5 W, grey pipe",1.0,0,67,58.7
+Sevilla,75,S,"1.5 W, grey pipe",0.8,0,65,55.0
+Sevilla,75,S,"1.5 W, grey pipe",0.7,0,64,53.2
+Sevilla,75,S,"1.5 W, grey pipe",0.6,0,62,51.7
+Sevilla,75,S,"1.5 W, grey pipe",0.5,0,58,50.3
+Sevilla,75,S,"1.5 W, grey pipe",0.4,10,1,48.9
+Sevilla,75,S,"1.5 W, grey pipe",0.35,10,1,48.2
+Sevilla,60,S,1.5 W,1.0,0,68,48.2
+Sevilla,60,S,1.5 W,0.8,0,66,47.2
+Sevilla,60,S,1.5 W,0.7,0,65,46.7
+Sevilla,60,S,1.5 W,0.6,0,63,46.2
+Sevilla,60,S,1.5 W,0.5,0,59,45.7
+Sevilla,60,S,1.5 W,0.4,0,23,45.2
+Sevilla,60,S,1.5 W,0.35,9,1,45.0
+Sevilla,60,S,2 W,1.0,0,71,48.2
+Sevilla,60,S,2 W,0.8,0,69,47.2
+Sevilla,60,S,2 W,0.7,0,67,46.7
+Sevilla,60,S,2 W,0.6,0,66,46.2
+Sevilla,60,S,2 W,0.5,0,64,45.7
+Sevilla,60,S,2 W,0.4,0,60,45.2
+Sevilla,60,S,2 W,0.35,0,57,45.0
+Sevilla,60,S,"1.5 W, timer reset",1.0,0,68,48.2
+Sevilla,60,S,"1.5 W, timer reset",0.8,0,66,47.2
+Sevilla,60,S,"1.5 W, timer reset",0.7,0,65,46.7
+Sevilla,60,S,"1.5 W, timer reset",0.6,0,64,46.2
+Sevilla,60,S,"1.5 W, timer reset",0.5,0,61,45.7
+Sevilla,60,S,"1.5 W, timer reset",0.4,0,52,45.2
+Sevilla,60,S,"1.5 W, timer reset",0.35,0,21,45.0
+Sevilla,60,S,"1.5 W, grey pipe",1.0,0,68,58.7
+Sevilla,60,S,"1.5 W, grey pipe",0.8,0,66,55.0
+Sevilla,60,S,"1.5 W, grey pipe",0.7,0,65,53.2
+Sevilla,60,S,"1.5 W, grey pipe",0.6,0,63,51.5
+Sevilla,60,S,"1.5 W, grey pipe",0.5,0,59,50.2
+Sevilla,60,S,"1.5 W, grey pipe",0.4,0,23,48.8
+Sevilla,60,S,"1.5 W, grey pipe",0.35,9,1,48.1
+Sevilla,75,SW,1.5 W,1.0,0,66,46.9
+Sevilla,75,SW,1.5 W,0.8,0,64,45.9
+Sevilla,75,SW,1.5 W,0.7,0,61,45.5
+Sevilla,75,SW,1.5 W,0.6,0,57,45.2
+Sevilla,75,SW,1.5 W,0.5,0,19,44.9
+Sevilla,75,SW,1.5 W,0.4,10,1,44.6
+Sevilla,75,SW,1.5 W,0.35,10,1,44.4
+Sevilla,75,SW,2 W,1.0,0,69,46.9
+Sevilla,75,SW,2 W,0.8,0,67,45.9
+Sevilla,75,SW,2 W,0.7,0,66,45.5
+Sevilla,75,SW,2 W,0.6,0,64,45.2
+Sevilla,75,SW,2 W,0.5,0,60,44.9
+Sevilla,75,SW,2 W,0.4,0,38,44.6
+Sevilla,75,SW,2 W,0.35,1,1,44.4
+Sevilla,75,SW,"1.5 W, timer reset",1.0,0,66,46.9
+Sevilla,75,SW,"1.5 W, timer reset",0.8,0,64,45.9
+Sevilla,75,SW,"1.5 W, timer reset",0.7,0,63,45.5
+Sevilla,75,SW,"1.5 W, timer reset",0.6,0,59,45.2
+Sevilla,75,SW,"1.5 W, timer reset",0.5,0,48,44.9
+Sevilla,75,SW,"1.5 W, timer reset",0.4,4,1,44.6
+Sevilla,75,SW,"1.5 W, timer reset",0.35,10,1,44.4
+Sevilla,75,SW,"1.5 W, grey pipe",1.0,0,66,57.1
+Sevilla,75,SW,"1.5 W, grey pipe",0.8,0,64,53.8
+Sevilla,75,SW,"1.5 W, grey pipe",0.7,0,61,52.2
+Sevilla,75,SW,"1.5 W, grey pipe",0.6,0,57,50.5
+Sevilla,75,SW,"1.5 W, grey pipe",0.5,0,19,48.9
+Sevilla,75,SW,"1.5 W, grey pipe",0.4,10,1,47.5
+Sevilla,75,SW,"1.5 W, grey pipe",0.35,10,1,46.8
