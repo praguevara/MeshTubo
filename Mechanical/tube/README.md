@@ -2,7 +2,7 @@
 
 ![The node on a post, and the inside with the pipe cut open](tube.png)
 
-Printed bracket, pull-out frame and caps for a 32 mm PVC **pressure** pipe (PN16, 2.4 mm wall, 27.2 mm inside). **Do not buy 32 mm drainage pipe:** its 3 mm wall leaves 26 mm. The battery holder does not fit, and the pull-out frame has no real room.
+Pull-out frame, caps and mounts for a 32 mm PVC **pressure** pipe (PN16, 2.4 mm wall, 27.2 mm inside). **Do not buy 32 mm drainage pipe:** its 3 mm wall leaves 26 mm. The battery holder does not fit, and the pull-out frame has no real room.
 
 **Prototype: nothing here has been printed, load tested or left outdoors yet.**
 
@@ -16,7 +16,6 @@ The layout follows [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/gu
 
 | Part | Solid PETG | Notes |
 |---|---:|---|
-| `bracket` | 104 g | 165 × 65 × 3 mm panel at 60°. Posts 25-65 mm round or 40 mm square |
 | `frame-battery` | 10 g | Clip for a 21700 cell up to 21.7 × 73.5 mm, bare, tabbed or wired |
 | `frame-tray` | 15 g | Holds the board on all sides |
 | `frame-mast` | 10 g | Carries the coax and the antenna tube |
@@ -25,11 +24,37 @@ The layout follows [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/gu
 | `holder-18650` | 10 g | Bare, tabbed or wired cells up to 18.9 × 70 mm |
 | `holder-21700` | 9 g | Simpler holder without the frame, up to 21.7 × 73.5 mm |
 | `holder-pouch` | 19 g | Up to 25 × 5 × 102 mm |
-| `cap-bottom` | 20 g | Vented floor. Clicks onto the pipe |
+| `cap-bottom` | 17 g | Vented floor, open back so the pipe lies flat on a post. Clicks onto the pipe |
 | `cap-top-*` | 13-14 g | Plain, SMA or N. Glued on. A bought PVC cap replaces the plain one |
 | `test-ring` | 8 g | Fit test and drill guide |
+| `standoff` (print 2) | 30 g each | Only for tall metal masts. 25-65 mm round |
+| `bracket` | 104 g | Only for shade or the north. Tilts the panel to 60°. Posts 25-65 mm round or 40 mm square |
 
-Print one bracket, the frame and two caps: about 174 g, or €2.96 at €16.99/kg. For an 18650 or a pouch, print its holder instead of the frame.
+Print the frame and two caps: about 68 g, or €1.16 at €16.99/kg. Two standoffs add 60 g. For an 18650 or a pouch, print its holder instead of the frame.
+
+## Which mount
+
+![Zip-tie mount on a short post, and with standoffs on a tall mast](mounts.png)
+
+| Place | Mount | Extra parts to print |
+|---|---|---|
+| Wooden post, branch, or a metal post that **ends 230-270 mm above the bottom of the pipe** | Ties round the pipe and the post | None |
+| Metal mast taller than that | Two standoffs, each tied to the pipe and to the mast | 60 g |
+| Shade that takes up to half the light | Tilted `bracket`, on a post that ends below 300 mm | 104 g |
+
+With ties only, the PVC pipe itself is tied to the post and no printed part carries weight. With standoffs, the pipe and the mast each have their own tie.
+
+**Never tie the pipe straight to a metal mast that runs past the antenna.** Simulated, with the panel flat on the pipe:
+
+| Metal post | SWR | Average signal | Weakest direction |
+|---|---|---|---|
+| None | 1.5 | 3.1 dBi | 2.6 dBi |
+| Touching, ends at 250 mm | 1.5 | 3.4 dBi | 2.6 dBi |
+| Touching, ends at 300 mm | 1.6 | 2.3 dBi | 1.2 dBi |
+| Touching, runs past the antenna | 3 to 5 | 1.4 dBi | −13 dBi |
+| Past the antenna, on 40 mm standoffs | 1.7 | 3.3 dBi | −3.5 dBi, behind the mast |
+
+The panel lies flat against the pipe. In ten simulated winters, facing south in open sky, that gave no outage at eight of nine sites. With half the light it does worse than a tilted panel. See [`Solar/v1`](../../Solar/v1/README.md).
 
 ## Print
 
@@ -39,29 +64,34 @@ Black PETG works for every part. Dry it first. Do not use carbon-fibre PETG near
 
 | Part | Walls and infill | Brim |
 |---|---|---|
+| `standoff` | 5 walls, 40 % | None |
 | `bracket` | 4 walls, 25 % | 5 mm |
 | `frame-battery`, `frame-tray` | 4 walls, 100 % | 5 mm, outside only |
 | `frame-mast` | 3 walls, 25 % | Only at the four corners |
 | Rings | 3 walls, 100 % | None |
 | Caps, `test-ring` | 4 walls, 25 % | None |
 
-Use a 0.4 mm nozzle, 0.2 mm layers, 235-245 °C, bed at 80 °C, little fan, and slow outer walls (25-30 mm/s) for strong layers. Set elephant-foot compensation to 0.2 mm. Print every part as supplied, with no supports. The bracket needs a 70 × 146 mm bed area and 150 mm of height, and the mast is 181 mm long.
+Use a 0.4 mm nozzle, 0.2 mm layers, 235-245 °C, bed at 80 °C, little fan, and slow outer walls (25-30 mm/s) for strong layers. Set elephant-foot compensation to 0.2 mm. Print every part as supplied, with no supports. The mast is 181 mm long. The bracket needs a 70 × 146 mm bed area and 150 mm of height.
 
 ## Assemble
 
 1. **Pipe:** cut it to 500 mm. Pressure pipe is often grey. Paint it white with a paint that has no metal in it, or the cell runs about 10 °C hotter in summer. Leave it grey only on cold mountains. Push the empty tray through the pipe to check the bore.
-2. **Holes:** push the test ring onto the bottom of the pipe, and slide the bracket down until it touches the ring. That sets the 20 mm. Tighten a hose clamp up to 12 mm wide around the slit collar. Drill the 7 mm cable hole through the bracket. Drill the two 6 mm cap holes through the ring, **at the two sides, 90° from the cable hole**. Clean all the edges, inside too. Draw a line down the pipe from the cable hole to the bottom.
-3. **Panel cable:** the plug is 9.3 mm across and cannot pass the 7 mm hole. Take two thin wires, up to 1.7 mm thick, with the plug already on them. Pull the bare ends out through the hole from inside with a stiff wire. **Leave 150 mm inside**, or you cannot unplug it later. Join them to the panel cable outside with glue-lined heat shrink, before the panel is glued on. Seal the hole with neutral silicone and leave a drip loop.
-4. **Panel:** bond it to the tray of the bracket with neutral silicone. Check first that its solder joints fall in the openings. If not, raise it on a thicker layer.
+2. **Holes:** draw a line down the front of the pipe, where the panel will go. Push the test ring onto the bottom of the pipe and drill the two 6 mm cap holes through it, **at the two sides, 90° from the line**. Drill the 7 mm cable hole 89 mm above the bottom, **12.5 mm to the right of the line** as you look at it, pointing at the middle of the pipe. The panel will cover it. Clean all the edges, inside too.
+3. **Panel cable:** the plug is 9.3 mm across and cannot pass the 7 mm hole. Take two thin wires, up to 1.7 mm thick, with the plug already on them. Pull the bare ends out through the hole from inside with a stiff wire. **Leave 150 mm inside**, or you cannot unplug it later. Join them to the panel cable outside with glue-lined heat shrink, beside the pipe, where the panel will hide the joint. Seal the hole with neutral silicone and leave a drip loop.
+4. **Panel:** stand it upright on the line, from 50 to 215 mm above the bottom of the pipe. Two pads of foam tape about 2 mm thick keep its solder joints off the pipe. Fill the gap along both sides with neutral silicone. Put a 2.5 mm tie round each end, on the very edge: a tie across the cells costs power.
 5. **Antenna:** make it and put it on the mast with its rings and a small cable tie, as in the [video](../../Manual/antenna/sleeve-dipole.mp4). Wrap a turn of tape above and below each ring so they cannot slide.
 6. **Board:** push the tray into the battery clip until its buckle clicks. Lay the board in the tray from the front and push it down into its slot. Push the mast in from above until it clicks. Its lip holds the top edge of the board. Plug the antenna into the socket marked 868. You only open a buckle to replace a board: push both arms in through the side windows with thin pliers, tips under 2.8 mm.
 7. **Cell:** put the + end towards the board and snap it into the clip, with a ribbon behind it to pull it out later. Fill spare length with foam. Tape the thermistor to its open face, halfway up, with no wire crossing over it. Tie a cord through the hole in the foot.
 8. **Slide in:** plug in the cell. Turn the frame so its **open side faces the panel**, on the line you drew. The other way round it crushes the wires. Slide it in from the bottom, antenna first, until only the cell clip and the board's plugs stick out. Plug in the panel. Push the frame home and guide the spare lead in front of the cell.
 9. **Try it before you glue anything.** Rest the top cap in place and tune the antenna. Check that it charges and reaches another node.
 10. **Caps:** glue the top cap on. It never has to come off. PVC cement does not hold PETG, so use it only for a bought PVC cap, and neutral silicone for a printed one. For the bottom cap, cut a 26 mm disc of insect mesh and glue it to the four pads. It must sit inside the pipe, not under its edge, or the cap will not click. Push the cap on until both studs click into their holes. Do not seal it.
-11. **Mount:** use two clamps or UV-resistant straps through the slots, and leave 0.5 m free below the pipe so the frame can come out. On a tree, strap it to a limb or tie it in two places. If it hangs from one rope it turns, and the panel must face south. Tighten the collar again after the first hot week.
+11. **Mount:** leave 0.5 m free below the pipe so the frame can come out. The panel faces south.
+    - **Ties only:** lay the back of the pipe on the post, with the open back of the cap against it and a strip of rubber between them so it cannot turn. Put one tie below the panel, at 31-39 mm, and two above it, at 220-245 mm. Use black UV-resistant ties, 7.6 mm wide and 370 mm long. That is enough for posts up to 65 mm.
+    - **Standoffs:** put one below the panel, at 22-46 mm, and one above it, at 218-242 mm. Tie each to the pipe through one slot and to the mast through the other. Tune the antenna on the mast, because the mast shifts it.
+    - **Hard to reach:** use stainless hose clamps instead, up to 12 mm wide. They pass through the standoff too. For ties only, a 50-70 mm clamp suits a 40 mm post.
+    - **Trees:** use two places on a branch or trunk. If it hangs from one rope it turns. Loosen the ties once a year, because the tree grows.
 
-Outside the pipe, hold the frame by the board tray, not by the battery end.
+**With the tilted bracket instead:** slide it onto the pipe until it touches the test ring, which sets 20 mm, and tighten a hose clamp up to 12 mm wide round its slit collar. Drill the 7 mm cable hole through it, in the middle. Bond the panel to its tray with neutral silicone. Fix it to the post with two clamps through its slots, and tighten the collar again after the first hot week.
 
 To take the frame out, lift the two lips of the bottom cap, pull the cord until the board's plugs show, and unplug the panel.
 
@@ -76,7 +106,7 @@ Make a sleeve dipole from thin 50 ohm coax and plug it into the socket marked 86
 
 Do not use stripped coax without a sleeve: it can lose 13 dB. Do not fold the braid tightly back over the jacket: that loses about 4 dB. These sizes come from simulation and have not been built.
 
-End a metal post below 300 mm from the bottom of the pipe. In simulation, a mast that passes the antenna 16 mm from the pipe raises the SWR from 1.4 to 1.7 and takes 5-7 dB from the side behind it.
+For metal posts and masts, see [Which mount](#which-mount).
 
 ## Limits
 

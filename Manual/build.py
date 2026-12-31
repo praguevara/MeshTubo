@@ -2,7 +2,7 @@
 import csv, subprocess, tempfile, pathlib, shutil
 from pypdf import PdfReader, PdfWriter, Transformation, PageObject
 here = pathlib.Path(__file__).resolve().parent
-rows = [r for r in csv.DictReader(open(here/'../Solar/v1/results.csv')) if r['case'] == '1.5 W panel, 11 mA' and r['light'] == '1.0']
+rows = [r for r in csv.DictReader(open(here/'../Solar/v1/results.csv')) if r['case'] == 'flat' and r['light'] == '1.0']
 rows.sort(key=lambda r: -int(r['lowest_charge_pct']))
 name = {'A Coruna': 'A Coruña'}; svg = ''
 for i, r in enumerate(rows):

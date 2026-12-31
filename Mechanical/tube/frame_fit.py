@@ -99,6 +99,23 @@ for bore in (26.2, 27.2):
     for s, x in (('+', -4.35), ('-', -6.85)): cable(f'panel wire {s} to the cable hole', [(x, 1.4, 93.4), (x+.8, 2.2, 91.2), (1 if s == '+' else -1, 8, 89.3), (1 if s == '+' else -1, 11.4, 89)], 1.7, bore, dict(clip=B, tray=T))
     y = bore/2-1.05; cable('1.7 mm wire along the cell', [(1, y, z) for z in (88, 70, 50, 30, 12)], 1.7, bore, dict(clip=B, cell=cell))
 
+# ---- zip-tie mount: panel flat on the pipe from z = 50 to 215, cable hole 45 degrees to the side, post behind
+w = 11.6/math.sqrt(2)
+for bore in (26.2, 27.2):
+    for q, x, y, z in (('+', -4.35, 1.2, 90.4), ('-', -6.85, -1.2, 87.6)): cable(f'panel wire {q} to the side hole', [(x, 1.4, 93.4), (x-.3, 2.6, 91.4), (-w+y, w+y, z)], 1.7, bore, dict(clip=B, tray=T))
+def band(a, b, z, h, t):            # tie pulled tight round two outlines
+    from shapely.geometry import MultiPoint
+    o = MultiPoint(np.vstack([a, b])).convex_hull; m = trimesh.creation.extrude_polygon(o.buffer(t).difference(o.buffer(.05)), h); m.apply_translation([0, 0, z]); return m
+ring = lambda r, y=0: np.c_[r*np.cos(np.linspace(0, 6.28, 90)), y+r*np.sin(np.linspace(0, 6.28, 90))]
+solar = block(-32.5, 32.5, 18, 21, 50, 215); outer = cyl(32, 500)
+for d in (25, 40, 65, 100):
+    post = cyl(d, 750, y=-16.1-d/2, z=-500); ties = [band(ring(16), ring(d/2, -16.1-d/2), z, 7.6, 1.6) for z in (31, 221, 236)]
+    ok(f'zip-tie mount on a {d} mm post: ties, post, panel and bottom cap clear each other', max(hit(t, q) for t in ties+[post] for q in (solar, cap, outer)) < 3)
+    print(f'     each tie goes {ties[0].section(plane_origin=[0, 0, 35], plane_normal=[0, 0, 1]).length/2:.0f} mm round')
+ends = [band(ring(16), np.array([(x, y) for x in (-32.5, 32.5) for y in (18, 21)]), z, 2.5, 1.1) for z in (50, 212.5)]
+ok('two 2.5 mm ties hold the ends of the panel to the pipe', max(hit(t, q) for t in ends for q in (solar, outer, cap)) < 3)
+print(f'     behind the panel there is {18-16*math.cos(math.pi/4):.1f} mm of room at the cable hole')
+
 coax = cyl(1.8, 200, z=FEED-200); sleeve = cut(cyl(8, 82, z=342), cyl(7, 90, z=340))
 ok('antenna tube and coax sit in the mast', hit(sleeve, A) < .02 and hit(coax, A) < .02)
 R, W = M['ring'], M['tipring']

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np,trimesh
 from trimesh.creation import cylinder,box
 HERE=Path(__file__).parent; OUT=HERE/'print'; OUT.mkdir(exist_ok=True)
-JOBS={'bracket':{'part':'bracket'},'holder-18650':{'part':'holder','cell':'18650'},'holder-21700':{'part':'holder','cell':'21700'},
+JOBS={'bracket':{'part':'bracket'},'standoff':{'part':'standoff'},'holder-18650':{'part':'holder','cell':'18650'},'holder-21700':{'part':'holder','cell':'21700'},
  'holder-pouch':{'part':'holder','cell':'pouch'},'cap-bottom':{'part':'bottom'},'cap-top-plain':{'part':'top','connector':'none'},
  'cap-top-sma':{'part':'top','connector':'sma'},'cap-top-n':{'part':'top','connector':'n'},'test-ring':{'part':'ring'}}
 def export(item):
@@ -63,6 +63,12 @@ root=32.7/2+2.8+2+4+3.5
 for d in (25,32,35,40,45,50,65):
     y=-(root+d/2/math.sin(ang))-.02; q=cyl(d,300,-40,0,y); near=hit(at(q,y=.25),B)
     ok(f'round post {d} mm: seats in both V blocks, {-y-d/2-16:.0f} mm between post and pipe',hit(q,B)<.01 and near>.05)
+S=M['standoff']
+ok('standoff holds the pipe without overlap',hit(S,cyl(32.2,60,-10))<.01 and hit(at(S,y=.8),cyl(32,60,-10))>1)
+for d in (25,32,40,50,65):
+    y=-53-d/2/math.sin(math.radians(60)); gap=-y-d/2-16
+    ok(f'standoff: {d} mm mast rests in the V, {gap:.0f} mm from the pipe',hit(S,cyl(d,60,-10,0,y-.02))<.01 and hit(S,cyl(d,60,-10,0,y+.5))>.5 and 36<gap<48)
+for y in (-22.8,-46): ok(f'standoff: a 12 x 1 mm band passes through the slot at y = {y}',hit(S,at(box([90,1,12]),0,y,12))<.01)
 sq=at(box([40,40,300]),0,-(root+17/math.tan(ang)+20.02),90)
 ok('square post 40 mm rests flat across the V blocks',hit(sq,B)<.01)
 for z in (9,56):
@@ -72,7 +78,7 @@ ok('12 mm hose clamp passes round the pipe collar',hit(band,B)<.01)
 for od,bore in ((32,27.2),(32,28.8),(32.3,27.5)):
     P=holes(pipe(od,bore)); pull=hit(P,at(C,z=-1)); ok(f'cap studs sit in 6 mm holes, {od} pipe, and hold when pulled. The pads stop the pipe',hit(P,C)<.01 and pull>1 and hit(P,at(C,z=.3))>10)
 G=at(M['test-ring'],z=-2); ok('drill guide clears the pipe and its holes line up with the studs',hit(pipe(32,27.2),G)<.01 and hit(cylinder(radius=2.9,height=60,sections=64,transform=trimesh.transformations.translation_matrix([0,0,13])@trimesh.transformations.rotation_matrix(math.pi/2,[0,1,0])),G)<.01)
-vent=math.pi/4*(5**2+4*5.5**2+2*3.4**2)
+vent=math.pi/4*(5**2+4*5.5**2+3.4**2)
 ok(f'bottom cap floor openings {vent:.0f} mm2 before mesh',vent>100)
 for k,h in H.items():
     top=h+10+100+140+82+73; need=math.ceil((top+3)/10)*10

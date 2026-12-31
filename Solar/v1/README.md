@@ -2,7 +2,7 @@
 
 Ten winters (November to February, 2015 to 2024) of hourly ERA5 weather, in one-minute steps. Run `python3 winter.py`. It needs numpy, pandas, pvlib and a C compiler, and downloads missing weather from Open-Meteo ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). All cases are in [`results.csv`](results.csv).
 
-**The 165 × 65 mm panel our bracket holds is 1.5 W.** Facing south in open sky it had no outage at eight of nine sites, tilted or flat against the pipe. Each cell shows winters with an outage out of ten.
+**The 165 × 65 mm panel is 1.5 W.** Facing south in open sky it had no outage at eight of nine sites, tilted or flat against the pipe. The standard mount is flat. This table is for a panel tilted at 60°. Each cell shows winters with an outage out of ten.
 
 | Site | 1.5 W open sky | 1.5 W half the light | 2 W open sky | 2 W half the light |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Ten winters (November to February, 2015 to 2024) of hourly ERA5 weather, in one-
 | Burgos | 0 | 5 | 0 | 1 |
 | Navacerrada (mountain) | 1 | 10 | 1 | 5 |
 
-- **Flat against the pipe:** fine in open sky. Worse with half the light: Madrid goes from 0 to 7 and Valencia from 0 to 3.
+- **Flat against the pipe, the standard mount:** the same as tilted in open sky. With half the light, winters with an outage are 1 in Lleida, 2 in Sevilla, 3 in Valencia and Barcelona, 7 in Madrid and 10 in the north and the mountains. Use the tilted bracket there.
 - **1 W panel:** no outage in open sky in the south, the east and Madrid. It fails everywhere with half the light.
 - **Charger timer:** the BQ25185 stops after 6 hours of charging, or 1.5 hours from a flat cell, until night. Weak light uses that time up. If firmware could restart it, 1.5 W at a third of the light in Valencia would go from 7 bad winters to 0. Facing west in open sky would go from 9 to 0. The board now has CE on P2.08 for this. The firmware is not written yet.
 - **Cold hills:** R3 is 100k, so charging stops near −1.3 °C and restarts near 3.8 °C. The worst parts would stop near −3.6 °C, below the 0 °C limit in most cell datasheets.

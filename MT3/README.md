@@ -68,9 +68,9 @@ Checked on 31 December 2026.
 | Test adapter | SMA male to U.FL (IPEX-1) **with a pin**, to join the antenna to a NanoVNA | 1 |
 | Solder paste | **Sn42Bi58** or Sn42Bi57.6Ag0.4, melts at 138 °C. Not Sn63Pb37. Never mix in leaded solder | 1 syringe |
 | Probe | Raspberry Pi Debug Probe, which is also the serial adapter | 1 |
-| For the first node | One 2.5 m bar of 32 mm PN16 pipe, one 8 mm brass or copper tube, 1 kg of PETG, clamps | 1 set |
+| For the first node | One 2.5 m bar of 32 mm PN16 pipe, one 8 mm brass or copper tube, 1 kg of PETG, black UV-resistant ties (7.6 × 370 mm and 2.5 mm wide) | 1 set |
 
-Buy the rest of the pipe, tube, filament, clamps, coating and outdoor cable after the first node works. Two bars of pipe give exactly ten pieces with nothing left for the saw, so buy three.
+Buy the rest of the pipe, tube, filament, coating and outdoor cable after the first node works. Two bars of pipe give exactly ten pieces with nothing left for the saw, so buy three.
 
 ## Ordering from JLCPCB
 
@@ -157,7 +157,7 @@ Not simulated: noise inside the modules, transmitter harmonics, static discharge
 ## Still open
 
 - **Charger timer.** The charger stops after 6 hours, or 1.5 hours from a flat cell. Firmware must raise P2.08 for a moment to restart it, only when the cell is not hot, cold or full, and keep a limit on repeats so a bad cell is not charged forever. A watchdog must reset the processor if it hangs with P2.08 high. Not written yet. See [`Solar/v1`](../Solar/v1/README.md).
-- **Panel size.** The bracket holds 165 × 65 mm, which is a 1.5 W panel. Common 2 W panels are about 136 × 110 mm and do not fit.
+- **Panel size.** The design uses a 165 × 65 mm panel, which is 1.5 W. A common 2 W panel, about 136 × 110 mm, could be tied to the pipe too, but its wind load and effect on the antenna have not been checked. It does not fit the bracket.
 
 - Firmware for the new charger. The old firmware expects the BQ25186.
 - Turn on the firmware's low-battery mode with `set lowbatt on`. It stops repeating below 3.3 V and switches the radio off below 3.2 V. In simulation, transmitting below about 3.1 V trips the charger's cutoff and resets the processor.

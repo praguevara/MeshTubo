@@ -2,7 +2,7 @@
 // The one-piece bracket with a flat panel tray and side cable entry follows
 // the idea of Karman's Tube Solar (Carlos Sancho, karman.cc). New geometry.
 // Axes: z up along the tube, +y toward the panel, -y toward the post.
-part = "assembly"; // [assembly,inside,bracket,holder,bottom,top,ring]
+part = "assembly"; // [assembly,inside,bracket,holder,bottom,top,ring,standoff]
 
 /* [Tube] */
 tube_od   = 32;    // nominal pressure pipe
@@ -241,6 +241,7 @@ module bottom() difference() {
             translate([0,0,2.4]) cylinder(d=cap_id,h=40);
             translate([0,0,2.4+pad+15]) cylinder(d1=cap_id,d2=cap_id+1.6,h=1+e);
             tongue_cut(3.4);
+            translate([-11,-30,2.4]) cube([22,17,60]);       // open back, so the pipe can lie flat on a post
         }
         tongues(2.4-e,2.4+pad+17);
         intersection() {
@@ -248,9 +249,10 @@ module bottom() difference() {
             cylinder(d=cap_id+1,h=2.4+pad);
         }
     }
+    translate([-11,-50,-1]) cube([22,34.1,80]);
     translate([0,0,-1]) { cylinder(d=5,h=5,$fn=32);
         for (a=[0:90:359]) rotate(a) translate([6.5,0,0]) cylinder(d=5.5,h=5,$fn=32);
-        for (a=[90,270]) rotate(a) translate([14,0,0]) cylinder(d=3.4,h=5,$fn=32); }
+        translate([0,14,0]) cylinder(d=3.4,h=5,$fn=32); }
 }
 // Stays on for good: glue it, or use a bought PVC cap. Print with the roof on the bed.
 module top() difference() {
@@ -265,6 +267,21 @@ module ring() difference() {      // print first: fit test, and drill guide for 
     translate([0,0,2]) cylinder(d=cap_id,h=40);
     translate([0,0,-1]) cylinder(d=26,h=10);
     translate([-30,0,2+snap_z]) rotate([0,90,0]) cylinder(d=6.1,h=60,$fn=48);
+}
+
+// ---------------------------------------------------------------- standoff
+// Keeps the pipe 40 mm away from a metal mast that is taller than the antenna. Print two. The pipe and the mast
+// each get their own tie or steel band, through their own slot. Origin on the pipe axis, mast toward -y.
+so_gap = 40; so_h = 24;
+module standoff() difference() {
+    linear_extrude(so_h) difference() {
+        union() { translate([-13,-24]) square([26,14]); translate([-9,-16-so_gap-2]) square([18,so_gap]);
+            polygon([[-9,-38],[-20,-50],[-20,-65],[20,-65],[20,-50],[9,-38]]); }
+        circle(d=32.6);
+        polygon([[0,-16-so_gap+3],[-40,-16-so_gap+3-40*tan(30)],[-40,-120],[40,-120],[40,-16-so_gap+3-40*tan(30)]]);   // 120 degree V, posts of 25 to 65 mm
+        hull() for (y=[-32,-37]) translate([0,y]) circle(d=9,$fn=32);                 // saves plastic
+    }
+    for (y=[-24.4,-47.6]) translate([-30,y,(so_h-13)/2]) cube([60,3.2,13]);           // up to 12 mm wide bands
 }
 
 // ---------------------------------------------------------------- views
@@ -297,6 +314,7 @@ module assembly() {
     color("DimGray") translate([0,0,tube_len+3]) rotate([180,0,0]) top();
     extras();
 }
+if (part=="standoff") standoff();
 if (part=="assembly") assembly();
 if (part=="inside") {
     color("White") difference() { cylinder(d=tube_od,h=tube_len);
