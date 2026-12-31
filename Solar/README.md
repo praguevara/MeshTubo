@@ -1,5 +1,7 @@
 # Site comparison and a reproducible winter test
 
+**This page covers the older MT1-E board. For v1.0 see [`v1/`](v1/README.md).**
+
 Run Python with NumPy, pandas, pvlib and a C11 compiler available. From this directory use one thread per BLAS instance.
 
     export OPENBLAS_NUM_THREADS=1

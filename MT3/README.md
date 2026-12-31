@@ -37,6 +37,7 @@ The panel plug is a larger JST XH, so the two cannot be swapped.
 - KiCad electrical rules: no errors or warnings.
 - Every radio and processor pin matches the MT1-E netlist, except P1.14 and P2.01 (now charger status) and P1.02 and P1.03 (now the sensor bus).
 - Charger and protector pins match their datasheets.
+- The processor's 36 edge pads and all 40 pin names match Ebyte's drawing, which covers the LP(15), LP(10) and LP(05). The four centre ground pads are oversized and about 0.2 mm off centre, which is harmless.
 - LCSC part codes and prices were looked up on 2026-12-31.
 
 ## Buying ten
@@ -71,6 +72,8 @@ None of this has been measured yet.
 - **Signals:** no ringing or crosstalk problem at 8 MHz. The clock radiates at least 27 dB under the EN 55032 class B limit. Bus traffic during reception can add noise, so firmware should not poll the radio constantly.
 - **Bluetooth:** the area without copper is enough. About 25 dB to spare at 10 m.
 - **868 MHz:** leave pads 12 and 15 of the radio open, and never transmit without the antenna. See [the antenna](../Mechanical/tube/README.md#antenna).
+
+- **Winter:** with a 2 W panel facing south in open sky, no outage in ten winters at eight of nine Spanish sites. Mountains need a grey pipe, and deep shade needs a 3 W panel. See [`Solar/v1`](../Solar/v1/README.md).
 
 Not simulated: noise inside the modules, transmitter harmonics, static discharge.
 
