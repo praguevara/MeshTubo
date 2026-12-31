@@ -1,0 +1,10 @@
+Same nets, SMT parts and SMT positions as MT1-E. Only the BT1 and J1 footprints differ.
+46 schematic references, 35 fitted SMT centroids and rotations agree in board, BOM and placement list. DNP C30 omitted.
+One 20 x 129.5 mm contour, 141 drills including 132 vias. Every tool diameter and center checked.
+Paste 168 168 mask web 0.13 mm. Minimum ink to mask 0.1726 mm.
+Via drill clearance to paste 0.3 mm, to exposed mask openings 0.3 mm. Ink to drill 0.2 mm.
+Minimum 100um stencil area ratio 0.745
+BLE keepout clear in both plots. Copper to board edge 0.3005 mm.
+After drill subtraction and plated barrel joins, 187 physical lands, 179 logical pins and 63 nets including NC. 38 functional nets. No opens, shorts or detached vias found.
+All 168 paste openings match. No paste on C30 or test points.
+PASS plot and topology checks. Lot dimensions, CAM edits, yields, RF, thermal behavior and actual assembly remain unmeasured.

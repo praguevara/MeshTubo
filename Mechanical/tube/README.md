@@ -28,17 +28,18 @@ Use PETG or ASA in the orientation supplied. The model is drawn to print without
 1. Slide the bracket on, 20 mm above the bottom of the pipe. Tighten a hose clamp up to 12 mm wide around the slit collar.
 2. With the pipe empty, drill the cable hole through the bracket. Seal the panel cable there and leave a drip loop outside.
 3. Bond the panel to the tray with neutral silicone.
-4. Fix the cell in its holder with tape or small ties, and fill spare length with foam. Tape the thermistor to the middle of the cell. Wires run in the gap above it.
-5. Put insect mesh on the four pads inside the bottom cap. Do not seal this cap.
-6. Fix each cap with two 2.9 × 6.5 mm stainless screws. Drill the pipe before the cell goes in. Longer screws could reach the battery.
-7. Fix to a post with two clamps or UV-resistant straps through the slots. For a tree, pass the rope through both triangular ribs and tie the pipe near its top so it hangs upright.
+4. Tie the board to the holder with cord through the holes, about 10 mm apart, connectors toward the battery. That gap lets the panel cable turn into its plug.
+5. Fix the cell in its holder with tape or small ties, and fill spare length with foam. Tape the thermistor to the middle of the cell. Wires run in the gap above it.
+6. Put insect mesh on the four pads inside the bottom cap. Do not seal this cap.
+7. Fix each cap with two 2.9 × 6.5 mm stainless screws. Drill the pipe before the cell goes in. Longer screws could reach the battery.
+8. Fix to a post with two clamps or UV-resistant straps through the slots. For a tree, pass the rope through both triangular ribs and tie the pipe near its top so it hangs upright.
 
 Keep a metal post below the J-pole.
 
 ## Limits
 
-- The holder needs a board of about 117 mm with wired battery and panel connections. The current 194 mm MT1-E board carries its own cell contacts and does not fit with this holder in a 488 mm pipe.
-- The pipe must be at least 470 mm for 18650, 480 mm for 21700 and 510 mm for the pouch.
+- Use the 129.5 mm [MT2-A board](../../MT2/README.md). The 194 mm MT1-E board carries its own cell contacts and does not fit with this holder.
+- Cut the pipe to 500 mm for an 18650 or 21700, or 530 mm for the pouch.
 - Solder nothing directly to a cell. Buy it with tabs or wires. Between a bare cell and the board protector the wires have no protection, so insulate them well.
 - The open floor drains water and gives gas a way out. It has not been tested with a failing cell.
 - Coat the board, because outside air enters the pipe.

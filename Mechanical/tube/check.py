@@ -21,12 +21,12 @@ def ok(text,good):
 def hit(a,b): return trimesh.boolean.intersection([a,b],engine='manifold').volume
 def at(m,x=0,y=0,z=0): m=m.copy(); m.apply_translation([x,y,z]); return m
 def cyl(d,h,z=0,x=0,y=0): return at(cylinder(radius=d/2,height=h,sections=180),x,y,z+h/2)
-def pipe(od,bore): return trimesh.boolean.difference([cyl(od,488),cyl(bore,500,-6)],engine='manifold')
+def pipe(od,bore): return trimesh.boolean.difference([cyl(od,500),cyl(bore,512,-6)],engine='manifold')
 for n,m in M.items(): ok(f'{n}: closed single body, {m.volume*1.27e-3:.0f} g if solid PETG, box {"x".join(f"{v:.0f}" for v in m.extents)} mm',m.is_watertight and len(m.split())==1)
 
-ok('control: a 33 mm pipe and a 22.5 mm cell are caught',hit(cyl(33,488),at(M['bracket'],z=20))>10 and hit(cyl(22.5,70,10.6,0,-.75),M['holder-21700'])>10)
+ok('control: a 33 mm pipe and a 22.5 mm cell are caught',hit(cyl(33,500),at(M['bracket'],z=20))>10 and hit(cyl(22.5,70,10.6,0,-.75),M['holder-21700'])>10)
 B=at(M['bracket'],z=20); C=at(M['cap-bottom'],z=-5.4)
-flip=M['cap-top-sma'].copy(); flip.apply_transform(trimesh.transformations.rotation_matrix(math.pi,[1,0,0])); T=at(flip,z=491)
+flip=M['cap-top-sma'].copy(); flip.apply_transform(trimesh.transformations.rotation_matrix(math.pi,[1,0,0])); T=at(flip,z=503)
 for od,bore in ((32,27.2),(32,28.8),(32.3,27.5)):
     P=pipe(od,bore); v={'bracket':hit(P,B),'bottom cap':hit(P,C),'top cap':hit(P,T),**{k:hit(P,M[k]) for k in M if k.startswith('holder')}}
     ok(f'pipe {od} OD, {bore} bore clears everything',max(v.values())<.01)
@@ -41,6 +41,10 @@ for size,cr,dias,lens in (('18650',9.55,(18.2,18.6,18.9),(65,70)),('21700',10.95
         ok(f'{size} cell {d} mm fits, {13.6-(y+d/2):.1f} mm above it for wires in a 27.2 bore',good and 13.6-(y+d/2)>2)
 pc=at(box([25,5,102]),0,.05,z0+.5+51)
 ok('25 x 5 x 102 pouch fits holder and narrowest bore',hit(pc,M['holder-pouch'])<.01 and hit(pc,pipe(32,27.2))<.01)
+
+brd=trimesh.util.concatenate([box([20,1.6,129.5]),at(box([7.4,6.1,11.5]),-5.6,3.85,-59),at(box([5.9,4.8,7.6]),6.35,3.2,-60.95)])
+parts=[at(q,0,-2.2,100+64.75) for q in brd.split()]
+ok('MT2-A board and its connectors clear the narrowest bore',max(hit(q,pipe(32,27.2)) for q in parts)<.01)
 
 ang=math.radians(60)
 pan=box([65,165,3]); pan.apply_translation([0,2.5+82.5,2+1.5+.02])
@@ -61,8 +65,8 @@ for wall in (1.6,2.4): ok(f'2.9 x 6.5 cap screw, {wall} wall: tip stays {16-wall
 vent=math.pi/4*(5**2+4*5.5**2+4*3.4**2)
 ok(f'bottom cap floor openings {vent:.0f} mm2 before mesh',vent>100)
 for k,h in (('holder-18650',0),('holder-21700',0),('holder-pouch',0)):
-    top=M[k].bounds[1][2]+10+117+250; need=math.ceil((top+8)/10)*10
-    ok(f'{k}: holder, 117 mm board and 250 mm J-pole reach {top:.0f} mm, use a pipe of at least {need} mm',need<=(520 if 'pouch' in k else 488))
+    top=M[k].bounds[1][2]+10+129.5+6+250; need=math.ceil((top+8)/10)*10
+    ok(f'{k}: holder, 129.5 mm board and 250 mm J-pole reach {top:.0f} mm, use a pipe of at least {need} mm',need<=(530 if 'pouch' in k else 500))
 print('\nDownward faces flatter than 45 degrees, away from the bed (area mm2 / smaller side of the box around it, mm):')
 for n,m in M.items():
     mask=(m.face_normals[:,2]<-.72)&(m.triangles_center[:,2]>.4)

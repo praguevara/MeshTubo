@@ -7,7 +7,7 @@ part = "assembly"; // [assembly,inside,bracket,holder,bottom,top,ring]
 /* [Tube] */
 tube_od   = 32;    // nominal pressure pipe
 bore_min  = 27.2;  // 2.4 wall. The 1.6 and 1.9 walls have more room
-tube_len  = 488;
+tube_len  = 500;
 
 /* [Panel] */
 panel_l = 165;     // along the slope
@@ -243,6 +243,7 @@ module ring() difference() {      // print first
 // ---------------------------------------------------------------- views
 base = 20;                        // bracket base above the pipe end
 post  = 40;
+board_l = 129.5;
 module extras(outside=true) {     // not printed
     if (outside) {
     color("MidnightBlue") translate([0,0,base]) tray_frame()
@@ -251,10 +252,14 @@ module extras(outside=true) {     // not printed
     }
     if (cell=="pouch") color("Gainsboro") translate([-pouch[0]/2,-pouch[1]/2,foot+end+1]) cube([pouch[0],pouch[1],pouch[2]]);
     else color("LimeGreen") translate([0,co,foot+end+1]) cylinder(d=cell=="21700"?21.2:18.4,h=cell=="21700"?70.2:65);
-    color("Green") translate([-10,-3,hl+4]) cube([20,1.6,117]);          // planned board
-    color("Chocolate") { translate([-3,0,hl+127]) cylinder(d=1.8,h=250);
-        translate([3,0,hl+127]) cylinder(d=1.8,h=85);
-        translate([-3,-.9,hl+127]) cube([6,1.8,1.8]); }
+    translate([0,-3,hl+10]) {         // MT2-A board, plugs toward the battery
+        color("Green") translate([-10,0,0]) cube([20,1.6,board_l]);
+        color("White") { translate([-9.3,1.6,0]) cube([7.4,6.1,11.5]); translate([3.4,1.6,0]) cube([5.9,4.8,7.6]); }
+        color("Silver") { translate([-5.4,1.6,75.4]) cube([13,2.5,13]); translate([-6.5,1.6,100]) cube([13,2.8,22]); }
+    }
+    color("Chocolate") { translate([-3,0,hl+16+board_l]) cylinder(d=1.8,h=250);
+        translate([3,0,hl+16+board_l]) cylinder(d=1.8,h=85);
+        translate([-3,-.9,hl+16+board_l]) cube([6,1.8,1.8]); }
 }
 module assembly() {
     color([.95,.95,.92,.3]) difference() { cylinder(d=tube_od,h=tube_len);
