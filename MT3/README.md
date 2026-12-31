@@ -1,6 +1,6 @@
 # MeshTubo v1.0 board
 
-A fresh start for the board: LR2021 radio, nRF54L15 processor, and a charger set by resistors. 20 × 100 mm, two layers, parts on one side. **All checks pass, but no board has been built yet.** Test one complete node before soldering the rest.
+A fresh start for the board: LR2021 radio, nRF54L10 processor, and a charger set by resistors. 20 × 100 mm, two layers, parts on one side. **All checks pass, but no board has been built yet.** Test one complete node before soldering the rest.
 
 ![Schematic](schematic.png)
 
@@ -62,7 +62,19 @@ The upload files are in [`jlcpcb/`](jlcpcb/). Rebuild them with `python3 jlcpcb.
 
 KiCad's own placement file has U1, U2, U3, J1 and J2 turned the wrong way for JLCPCB. `jlcpcb.py` corrects them.
 
-The module pads have no paste, so they arrive flat. Put low-temperature paste (138 °C) on them by hand, place both modules, and heat the board only enough to melt that paste.
+The module pads have no paste, so they arrive flat.
+
+## Finishing and testing
+
+Do all of this on one board before touching the others.
+
+1. **Before the modules:** measure SYS, BAT and 3V3 to GND. None may be shorted. Solder TH1, connect the cell, then the panel once to wake the protector. Expect 3.3 V on 3V3, about 200 mA into the cell in full sun and 4.05 V at the end.
+2. **Modules:** put low-temperature paste (138 °C) on their pads, including the hidden ground pads, and place both. J1 and J2 have pins under the board, so **let that end hang about 15 mm off the hot plate** or the board will not lie flat. Heat only enough to melt that paste.
+3. **Inspect:** check the edge pads with a magnifier, and measure 3V3 to GND again.
+4. **J3** last, with an iron, or press a probe on its holes.
+5. **Program** over SWDIO and SWCLK. Fit the 868 MHz antenna before the first transmission.
+6. **Measure:** average current (the winter study assumes 11 mA), the dip on 3V3 when transmitting, and whether it reaches another node.
+7. **Prove:** empty the cell until it cuts off, then recover it from the panel. Chill TH1 to see charging stop. Leave the node outside for a week.
 
 ## Simulated
 
@@ -73,11 +85,14 @@ None of this has been measured yet.
 - **Bluetooth:** the area without copper is enough. About 25 dB to spare at 10 m.
 - **868 MHz:** leave pads 12 and 15 of the radio open, and never transmit without the antenna. See [the antenna](../Mechanical/tube/README.md#antenna).
 
-- **Winter:** with a 2 W panel facing south in open sky, no outage in ten winters at eight of nine Spanish sites. Mountains need a grey pipe, and deep shade needs a 3 W panel. See [`Solar/v1`](../Solar/v1/README.md).
+- **Winter:** with the 1.5 W panel facing south in open sky, no outage in ten winters at eight of nine Spanish sites. Mountains need a grey pipe, and shade in the north needs a bigger panel. See [`Solar/v1`](../Solar/v1/README.md).
 
 Not simulated: noise inside the modules, transmitter harmonics, static discharge.
 
 ## Still open
+
+- **Charger timer.** CE is tied to ground, so firmware cannot restart the charger after its 6 hour timer stops it. See [`Solar/v1`](../Solar/v1/README.md).
+- **Panel size.** The bracket holds 165 × 65 mm, which is a 1.5 W panel. Common 2 W panels are about 136 × 110 mm and do not fit.
 
 - Firmware for the new charger. The old firmware expects the BQ25186.
 - Firmware must stop transmitting below 3.2 V at the cell. In simulation, transmitting below about 3.1 V trips the charger's cutoff and resets the processor.
