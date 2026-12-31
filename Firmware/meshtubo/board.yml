@@ -1,0 +1,7 @@
+board:
+  name: meshtubo
+  full_name: MeshTubo v1.0
+  vendor: others
+  socs:
+    - name: nrf54l10
+    - name: nrf54l15

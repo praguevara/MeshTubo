@@ -1,0 +1,18 @@
+/* SPDX-License-Identifier: MIT */
+/dts-v1/;
+#include <nordic/nrf54l15_cpuapp.dtsi>
+#include "meshtubo-common.dtsi"
+/* 1524 KB: application from 0, then 92 KB of files at the top. */
+&cpuapp_rram {
+	partitions {
+		ranges;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		lfs_partition: partition@166000 {
+			compatible = "zephyr,mapped-partition";
+			label = "lfs";
+			reg = <0x166000 0x17000>;
+		};
+	};
+};
+#include "../../common/filesystem.dtsi"

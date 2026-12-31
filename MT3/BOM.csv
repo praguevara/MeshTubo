@@ -1,5 +1,5 @@
 Refs,Qty,Value,Footprint,Part,LCSC,USD each at 10,Notes
-A1,1,E73-2G4M54LP(15),E73_LP15,E73-2G4M54LP(15),,,nRF54L15 module
+A1,1,E73-2G4M54LP(15),E73_LP15,E73-2G4M54LP(15),,,nRF54L15 module. E73-2G4M54LP(10) also fits and is enough for a repeater
 A2,1,E80-900M2212S,E80_900M2212S,E80-900M2212S,,,LR2021 module. Sub-GHz IPEX only
 C1 C2 C3 C4 C5 C9 C11 C12,8,10u,C_0805,CL21A106KAYNNNE,C15850,0.0192,Charger input. Charger output. Regulator input. Regulator output. Charger battery pin
 C6 C7 C8 C10,4,100n,C_0805,CC0805KRX7R9BB104,C49678,0.0122,Protector supply filter
