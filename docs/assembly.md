@@ -32,13 +32,14 @@ The protector may stay off when a cell is first connected. Connect the panel onc
 
 ## Fill the frame
 
-1. Put the antenna on the mast with its rings and a small tie. Wrap a turn of tape above and below each ring so they cannot slide.
-2. Push the board tray into the battery clip until its buckle clicks.
-3. Lay the board in the tray from the front and push it down into its slot. Push the mast in from above until it clicks.
-4. Plug the antenna into the socket marked **868**.
-5. Snap the cell into the clip with a ribbon behind it, to pull it out later. Fill spare length with foam.
-6. Tape the thermistor to the open face of the cell, halfway up, with no wire crossing over it. Insulate its leads well: if they touch, the node can switch off until the sun returns.
-7. Tie a pull cord through the hole in the foot.
+1. Slide the two large rings onto the antenna sleeve, about 20 mm from its bottom and 15 mm from its top. Slide the small ring onto the upper wire, about 30 mm above the sleeve. They centre the antenna in the pipe and protect its solder joint. Wrap a turn of tape above and below each one so it cannot slide.
+2. Lay the bottom of the sleeve in the cradle on the mast, hold it with a small cable tie in the groove, and press the coax into its channel.
+3. Push the board tray into the battery clip until its buckle clicks.
+4. Lay the board in the tray from the front and push it down into its slot. Push the mast in from above until it clicks.
+5. Plug the antenna into the socket marked **868**.
+6. Snap the cell into the clip with a ribbon behind it, to pull it out later. Fill spare length with foam.
+7. Tape the thermistor to the open face of the cell, halfway up, with no wire crossing over it. Insulate its leads well: if they touch, the node can switch off until the sun returns.
+8. Tie a pull cord through the hole in the foot.
 
 To open a buckle, push both arms in through the side windows with thin pliers. You only need this to replace a board.
 
