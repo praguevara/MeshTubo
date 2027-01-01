@@ -25,6 +25,8 @@ Set a second supply to 3.7 V, put the 12 Ω resistor across it to take the charg
 
 Running a real cell flat does not test the protector: the charger cuts the load at 3.0 V, long before the protector's 2.4 V.
 
+These are for the 4.05 V limit. If you [changed R1](../board/#change-the-charge-limit), test 0.05 V below and above your own limit.
+
 ## 3. Processor, on the hot plate
 
 Its 40 pads are all under the module, so an iron cannot reach them and you cannot see them.
@@ -57,7 +59,7 @@ Solder the edge pads with lead-free wire and look at them with a magnifier. The 
 
 ## 6. Real cell
 
-[Wire the cell](assembly.md#wire-the-cell) and check its voltage and polarity. New cells arrive at about 3.4-3.6 V. Stay with the first full charge, on something that does not burn. It takes about 13 hours, and the charger stops every 6, so unplug the panel side for a moment to go on. Stop if the cell passes 4.10 V or 45 °C.
+[Wire the cell](assembly.md#wire-the-cell) and check its voltage and polarity. New cells arrive at about 3.4-3.6 V. Stay with the first full charge, on something that does not burn. It takes about 13 hours, and the charger stops every 6, so unplug the panel side for a moment to go on. Stop if the cell passes 4.10 V (or 0.05 V over your limit, if you changed R1) or 45 °C.
 
 ## 7. Coat the board
 

@@ -8,7 +8,7 @@ F1,1,2 A,JB12F1206,JFC1206-1200FS,C136345,0.0607,The 1 A version has 3.5 times t
 J1,1,Panel 6 V,JST_XH_S2B,S2B-XH-A(LF)(SN),C157931,0.0785,"Side entry, 2.5 mm. Mates with XHP-2"
 J2,1,Cell,JST_PH_S2B,S2B-PH-K-S(LF)(SN),C173752,0.0399,"Side entry, 2.0 mm. Mates with PHR-2. Check polarity"
 J4,1,I2C sensors,JST_SH_4,JST SH type 4 pins 1.0 mm,C2763614,0.0576,Optional. Qwiic / STEMMA QT order
-R1,1,9k1,R_0805,0805W8F9101T5E,C17855,0.003,"4.05 V charge limit, 500 mA input limit"
+R1,1,9k1,R_0805,0805W8F9101T5E,C17855,0.003,"4.05 V charge limit, 500 mA input limit. Use 130k for 4.10 V or 18k for 4.20 V"
 RN1,1,4x100R,Array1206,YC164-FR-07100RL,C136838,0.0146,Softens SPI edges beside the receiver
 R2,1,1k5,R_0805,0805W8F1501T5E,C4310,0.0027,300 / 1.5k = 200 mA charge current
 R3 R8,2,100k,R_0805,0805W8F1003T5E,C149504,0.0035,R3 moves the cold stop from about 4.6 to -1.3 C. R8 holds the charger on until firmware lifts CE

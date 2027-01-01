@@ -10,7 +10,7 @@ A solar mesh radio node in a 32 mm PVC pipe. It hears messages from other [MeshC
 |---|---|
 | Radio | Semtech LR2021, up to 22 dBm at 868 MHz |
 | Processor | Nordic nRF54L10 |
-| Cell | One 21700, 5000 mAh, charged to 4.05 V |
+| Cell | One 21700, 5000 mAh, charged to 4.05 V. [Changing one resistor](board/#change-the-charge-limit) makes it 4.10 or 4.20 V |
 | Panel | 6 V, 1.5 W, 165 × 65 mm, leaning 15° |
 | Antenna | Homemade sleeve dipole inside the pipe, about 3 dBi |
 | Size | 32 × 500 mm pipe |
