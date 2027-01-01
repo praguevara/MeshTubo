@@ -30,7 +30,7 @@ In the band from 869.4 to 869.65 MHz, European rules allow 500 mW radiated with 
 | `stats-core`, `stats-radio` | Counters and radio state, over the serial port only |
 | `get lowbatt` | Low-battery limits and the cell voltage now |
 | `set adc.multiplier target 3900` | Corrects the voltage reading. Put in the millivolts your meter shows |
-| `set extra.sf 9` | Also listens on spreading factor 9. Each extra one must be higher than the main one |
+| `set extra.sf 9` | Also listens on spreading factor 9. Each extra one must be higher than the main one. It still repeats only on the main one: [joining two regions](../firmware/#joining-two-regions-with-different-spreading-factors) both ways needs custom firmware |
 | `set flood.max 10` | Longest path, in hops, that it repeats |
 | `set guest.password ...` | Closes guest access, which is open to anyone until you set this |
 | `advert` | Announces the node to the network |

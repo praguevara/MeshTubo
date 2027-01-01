@@ -9,6 +9,7 @@ A solar mesh radio node in a 32 mm PVC pipe. It hears messages from other [MeshC
 | | |
 |---|---|
 | Radio | Semtech LR2021, up to 22 dBm at 868 MHz |
+| Two regions | It can hear several spreading factors at once. [Joining two regions](firmware/#joining-two-regions-with-different-spreading-factors) both ways needs custom firmware |
 | Processor | Nordic nRF54L10 |
 | Cell | One 21700, 5000 mAh, charged to 4.05 V. [Changing one resistor](board/#change-the-charge-limit) makes it 4.10 or 4.20 V |
 | Panel | 6 V, 1.5 W, 165 × 65 mm, leaning 15° |

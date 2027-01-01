@@ -41,4 +41,14 @@ For the larger LP(15) module use `meshtubo/nrf54l15/cpuapp`. For a companion on 
 - **Charger status.** The two status pins are wired but not read.
 - **Bluetooth in the repeater.** It is off, so setup and updates use J3.
 
+## Joining two regions with different spreading factors
+
+**The board can do it, but the firmware for it still has to be written.** For example, one node could join a region on SF8 to one on SF10.
+
+- **Today it works one way.** With [`set extra.sf`](../docs/settings.md#useful-commands) the node hears both regions at once, but repeats everything on its main spreading factor. So SF8 hears SF10, and SF10 hears nothing back.
+- **What to write:** note which spreading factor each packet came in on, send it again on the other one, then go back to listening to both. Each packet must cross only once, or the two regions echo each other.
+- **Same frequency and bandwidth:** the main spreading factor is the lower one, and the others can be up to four steps above it. The radio then hears both regions all the time, except while it transmits.
+- **Different frequency or bandwidth:** the radio has to take turns, so it misses some packets.
+- **Airtime:** both regions share the 10 % transmit limit. One step up in spreading factor takes about twice as long to send, so repeat only what the other region needs.
+
 To confirm on the first board: the battery reading, and the processor's crystal setting. The setting assumes that the E73 module has its own crystal capacitors, which Ebyte does not say.

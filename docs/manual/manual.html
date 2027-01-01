@@ -25,14 +25,15 @@ figure{margin:2mm 0 4mm;break-inside:avoid}figure img,figure svg{width:100%;disp
 <table><tr><th style="width:27%">Function</th><th>What you get</th><th style="width:25%">State</th></tr>
 <tr><td>MeshCore repeater</td><td>Relays messages, keeps a list of neighbours, filters by region, avoids loops, and listens before it transmits.</td><td class="st">In firmware</td></tr>
 <tr><td>Remote administration</td><td>Change settings over the radio with a password of up to 15 characters. No need to reach the node.</td><td class="st">In firmware</td></tr>
-<tr><td>Several speeds at once</td><td>The radio can listen on up to three slower spreading factors besides its own. It answers only on its own, so this works in one direction.</td><td class="st">In firmware</td></tr>
+<tr><td>Several speeds at once</td><td>Also hears up to three slower spreading factors. It repeats only on its own, so this works one way.</td><td class="st">In firmware</td></tr>
 <tr><td>Low-battery mode</td><td>Stops repeating below 3.3 V and sleeps below 3.2 V. Wakes at 3.6 V. Off until you turn it on.</td><td class="st">In firmware</td></tr>
 <tr><td>Room server</td><td>Stores messages for a group instead of repeating. A separate build.</td><td class="st">In firmware</td></tr>
 <tr><td>Companion</td><td>Pairs with the phone app over Bluetooth. Holds up to 300 contacts. A separate build.</td><td class="st">In firmware</td></tr>
 <tr><td>Charging</td><td>Works from the hardware alone, even with a blank processor.</td><td class="st">In hardware</td></tr>
 <tr><td>Restarting a stopped charge</td><td>Gets past the charger's 6-hour limit in weak light. The board is wired for it.</td><td class="st">Firmware to write</td></tr>
 <tr><td>Sensors</td><td>One 3.3 V I2C socket. The module must bring its own pull-up resistors.</td><td class="st">Socket fitted, sensors untried</td></tr>
-<tr><td>MeshCore and Meshtastic together</td><td>A fork called ZephtaCore repeats both on one radio, if they share the same frequency, bandwidth and spreading factor.</td><td class="st">Other firmware, not ported</td></tr>
+<tr><td>Joining two regions</td><td>Repeats both ways between spreading factors, such as SF8 and SF10, on one frequency.</td><td class="st">Custom firmware to write</td></tr>
+<tr><td>MeshCore and Meshtastic together</td><td>A fork called ZephtaCore repeats both, if they share the same radio settings.</td><td class="st">Other firmware, not ported</td></tr>
 <tr><td>2.4 GHz LoRa</td><td>The radio supports it, up to 12 dBm. It needs a second antenna.</td><td class="st">Hardware only</td></tr></table>
 <p>“In firmware” means that the feature is in the version of ZephCore we build. Repeater, room server and companion builds compile for this board. None has run on it yet.</p>
 <h2>Contents</h2>
@@ -177,7 +178,7 @@ reboot</pre>
 <tr><td>Fit</td><td>The 3D board, plugs, cables and cell inside the pipe</td><td>Print accuracy, strength, water</td></tr>
 <tr><td>Firmware</td><td>Compiles for this board</td><td>Everything else</td></tr></table>
 <h2>Known gaps</h2>
-<ul><li>The charger restart is not written, so weak light is used less well than it could be.</li><li>There is no watchdog yet. A hang would last until the cell runs down and the sun resets the node.</li><li>The repeater build has Bluetooth off. Updates need a cable to J3.</li><li>Charging is allowed a little outside the cell maker's temperature range, at a low current and voltage.</li><li>The node has not been tested for CE marking. Whoever sells it must do that.</li></ul>
+<ul><li>Joining two regions with different spreading factors works one way only until custom firmware is written. See <code>firmware/README.md</code>.</li><li>The charger restart is not written, so weak light is used less well than it could be.</li><li>There is no watchdog yet. A hang would last until the cell runs down and the sun resets the node.</li><li>The repeater build has Bluetooth off. Updates need a cable to J3.</li><li>Charging is allowed a little outside the cell maker's temperature range, at a low current and voltage.</li><li>The node has not been tested for CE marking. Whoever sells it must do that.</li></ul>
 <h2>Credits</h2>
 <p>The tube layout follows <a href="https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/">Karman's Tube Solar</a> by Carlos Sancho (CC BY-SA 4.0). Firmware is based on <a href="https://github.com/liquidraver/ZephCore">ZephCore</a> and <a href="https://github.com/meshcore-dev/MeshCore">MeshCore</a>. Weather data is from <a href="https://open-meteo.com/">Open-Meteo</a> and ERA5 (CC BY 4.0).</p>
 </body></html>
