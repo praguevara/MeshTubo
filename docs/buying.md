@@ -34,7 +34,7 @@ Quantities are for ten nodes with a spare or two. Prices are in [`prices.csv`](p
 | Probe | Raspberry Pi Debug Probe. It is also the serial adapter |
 | Antenna tuning | NanoVNA, and two solid adapters from **SMA male** to **IPEX-1 male**, also sold as U.FL or IPX. The IPEX side is a small gold ring with a pin inside. Not RP-SMA, not IPEX-4, and not the usual SMA to IPEX cable, which ends in the same plug as the antenna |
 | Soldering | Lead-free wire, flux, isopropyl alcohol, a magnifier |
-| First board's tests | Multimeter, two adjustable supplies with a current limit, and resistors: 2.7 k, 3.9 k, 10 k, 22 k, 30 k, 43 k, and one of 12 Ω, 5 W. See [testing](testing.md) |
+| First board's tests | Multimeter with a 10 A range, and resistors: 2.7 k, 10 k, 43 k, one of 12 Ω, 5 W, and one of 47 Ω, 1 W. No bench supply: the panel does that job. See [testing](testing.md) |
 | Radio test | Another MeshCore device, set to the same radio values |
 | Pipe | Saw, and drill bits of 6 and 7 mm |
 
