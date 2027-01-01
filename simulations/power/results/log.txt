@@ -1,0 +1,123 @@
+## geom
+nets 59 clash px 0 copper mm2 F/B [1509.7175000000002, 1676.83]
+GND [1226.7150000000001, 1591.0650000000003]
+## dcdrop
+CHECK strip 20x1 mm: mesh 10.9511 mohm, hand 10.9511 mohm
+CELL_P  J2 -> fuse                          1.37 mohm    0.17 mV @0.125 A  J99.9   4.4 max   5.5 A/mm2 at ('F', 117.9, 107.6) res 3e-10
+BAT  fuse -> charger pin                   11.47 mohm    1.43 mV @0.125 A  J99.9  15.0 max  18.6 A/mm2 at ('F', 111.8, 121.25) res 7e-10
+SYS  charger pin -> LDO                    12.69 mohm    1.59 mV @0.125 A  J99.9  14.1 max  17.2 A/mm2 at ('F', 111.55, 121.9) res 1e-10
+3V3  LDO -> radio pin 25 (+10 mA MCU)      62.18 mohm    7.15 mV @0.115 A  J99.9  10.5 max  12.8 A/mm2 at ('F', 118.95, 172.0) res 5e-10
+3V3  LDO -> radio, 1 A probe               58.43 mohm   58.43 mV @1.000 A  J99.9  86.0 max 111.6 A/mm2 at ('F', 118.95, 172.0) res 5e-10
+3V3  LDO -> MCU, 1 A probe                 42.99 mohm   42.99 mV @1.000 A  J99.9  77.7 max 100.9 A/mm2 at ('F', 113.35, 149.9) res 2e-10
+GND  radio pads -> protector                3.60 mohm    0.45 mV @0.125 A  J99.9   1.3 max   2.5 A/mm2 at ('F', 110.1, 113.0) res 8e-10
+GND  LDO pin -> radio pads                  5.82 mohm    0.67 mV @0.115 A  J99.9   1.2 max   8.2 A/mm2 at ('F', 109.3, 127.6) res 7e-10
+CELL_N  protector -> J2                     3.60 mohm    0.45 mV @0.125 A  J99.9   8.4 max  12.1 A/mm2 at ('F', 113.35, 111.15) res 5e-10
+PANEL  J1 -> diode                          2.84 mohm    0.94 mV @0.330 A  J99.9  14.1 max  18.9 A/mm2 at ('F', 103.0, 113.25) res 8e-10
+PV  diode -> charger pin                   20.48 mohm    6.76 mV @0.330 A  J99.9  39.4 max  49.0 A/mm2 at ('F', 107.45, 122.45) res 2e-10
+## tline
+CHECK microstrip w0.4 h1.6 air: FDM 0.667 nH/mm, Hammerstad 0.694 nH/mm (grid makes strip ~1 cell wider)
+long run y=138 0.444 nH/mm
+y=156 0.655 nH/mm
+radio end y=170 0.369 nH/mm
+y=164 (115.9..117) 0.201 nH/mm
+## pdn
+CHECK one cap: SPICE resonance 1.462 MHz 5.00 mohm ; hand 1.460 MHz 5 mohm
+radio {'1e+03': 133.6, '1e+04': 133.5, '1e+05': 88.6, '1e+06': 26.9, '1e+07': 148.1, '1e+08': 2335.1, '1e+09': 23396.4} max<5MHz 154 mohm cross 0.43 ohm at 19.2 MHz
+mcu {'1e+03': 115.7, '1e+04': 115.6, '1e+05': 79.2, '1e+06': 20.7, '1e+07': 85.1, '1e+08': 1683.1, '1e+09': 16880.7} max<5MHz 134 mohm cross 0.43 ohm at 26.1 MHz
+radio_mod {'1e+03': 133.6, '1e+04': 133.4, '1e+05': 86.3, '1e+06': 28.5, '1e+07': 11.0, '1e+08': 170.1, '1e+09': 1744.0} max<5MHz 304 mohm cross 0.43 ohm at 241.7 MHz
+## tran
+CHECK LDO model edge 1e-06 s: dip 69 mV, datasheet ~48 mV; settled 19 mV (ds 19 max load reg)
+CHECK LDO model edge 2e-07 s: dip 96 mV, datasheet ~90 mV; settled 19 mV (ds 19 max load reg)
+{'cell': 4.05, 'case': 'warm', 'rad0': 3.3, 'rad_min': 3.284, 'rad_ss': 3.284, 'mcu_min': 3.286, 'bat': 4.012, 'I': 0.128, 'dropped': False}
+{'cell': 3.6, 'case': 'warm', 'rad0': 3.3, 'rad_min': 3.284, 'rad_ss': 3.284, 'mcu_min': 3.286, 'bat': 3.562, 'I': 0.128, 'dropped': False}
+{'cell': 3.4, 'case': 'warm', 'rad0': 3.299, 'rad_min': 3.25, 'rad_ss': 3.25, 'mcu_min': 3.253, 'bat': 3.361, 'I': 0.129, 'dropped': False}
+{'cell': 3.2, 'case': 'warm', 'rad0': 3.118, 'rad_min': 3.046, 'rad_ss': 3.046, 'mcu_min': 3.048, 'bat': 3.159, 'I': 0.137, 'dropped': False}
+{'cell': 3.1, 'case': 'warm', 'rad0': 3.018, 'rad_min': 2.944, 'rad_ss': 2.944, 'mcu_min': 2.946, 'bat': 3.058, 'I': 0.141, 'dropped': False}
+{'cell': 3.0, 'case': 'warm', 'rad0': 2.763, 'rad_min': 1.591, 'rad_ss': 1.596, 'mcu_min': 1.591, 'bat': 3.0, 'I': 0.0, 'dropped': True}
+{'cell': 4.05, 'case': 'cold -5C', 'rad0': 3.3, 'rad_min': 3.284, 'rad_ss': 3.284, 'mcu_min': 3.286, 'bat': 4.001, 'I': 0.128, 'dropped': False}
+{'cell': 3.6, 'case': 'cold -5C', 'rad0': 3.3, 'rad_min': 3.284, 'rad_ss': 3.284, 'mcu_min': 3.286, 'bat': 3.551, 'I': 0.128, 'dropped': False}
+{'cell': 3.4, 'case': 'cold -5C', 'rad0': 3.299, 'rad_min': 3.239, 'rad_ss': 3.239, 'mcu_min': 3.241, 'bat': 3.35, 'I': 0.129, 'dropped': False}
+{'cell': 3.2, 'case': 'cold -5C', 'rad0': 3.117, 'rad_min': 3.034, 'rad_ss': 3.034, 'mcu_min': 3.036, 'bat': 3.147, 'I': 0.137, 'dropped': False}
+{'cell': 3.1, 'case': 'cold -5C', 'rad0': 3.017, 'rad_min': 2.931, 'rad_ss': 2.931, 'mcu_min': 2.934, 'bat': 3.046, 'I': 0.141, 'dropped': False}
+{'cell': 3.0, 'case': 'cold -5C', 'rad0': 2.763, 'rad_min': 1.591, 'rad_ss': 1.596, 'mcu_min': 1.591, 'bat': 3.0, 'I': 0.0, 'dropped': True}
+CHECK hand 3.4 V warm: sys=3.345 drop -> rad = 3.252
+edge 1e-06 3V3 radio dip 16.0 mV, steady 15.6 mV, overshoot 0.4 mV
+edge 1e-05 3V3 radio dip 15.7 mV, steady 15.6 mV, overshoot 0.2 mV
+edge 4e-05 3V3 radio dip 15.6 mV, steady 15.6 mV, overshoot 0.0 mV
+warm transmit trips BUVLO at cell EMF 3.04 V
+-5 C transmit trips BUVLO at cell EMF 3.05 V
+-5 C, current x1.3 transmit trips BUVLO at cell EMF 3.06 V
+-5 C, 1 A fuse transmit trips BUVLO at cell EMF 3.10 V
+## slow
+CHECK linear LC no damping: peak 11.79 V (hand 12), I 13.2 A (hand 13.4)
+panel Voc 7.2 V, 1 m cable, limited to 0.36 A    peak at charger 6.9 V, 0.4 A
+bench 6 V stiff, 1 m                             peak at charger 8.6 V, 12.5 A
+bench 6 V stiff, 3 m                             peak at charger 7.3 V, 6.2 A
+bench 9 V stiff, 1 m                             peak at charger 15.5 V, 18.9 A
+bench 12 V stiff, 1 m                            peak at charger 24.9 V, 25.1 A
+cell plug-in 1A fuse 0.49 BAT peak 4.09 V, inrush 5.6 A, I2t 2.4e-04 A2s (fuse 0.10 / 0.41)
+cell plug-in 2A fuse 0.132 BAT peak 4.10 V, inrush 10.4 A, I2t 5.3e-04 A2s (fuse 0.10 / 0.41)
+1A fuse, warm, hyst 150          TX stop none resets 1 first 10.1 h last 10.1 h soc end 2.54%
+1A fuse, warm, hyst 150          TX stop 3.3  resets 0  soc end 2.40%
+1A fuse, warm, hyst 90 (min)     TX stop none resets 192 first 10.1 h last 11.5 h soc end 2.50%
+1A fuse, warm, hyst 90 (min)     TX stop 3.3  resets 0  soc end 2.40%
+1A fuse, -5C, hyst 150           TX stop none resets 1 first 9.5 h last 9.5 h soc end 2.74%
+1A fuse, -5C, hyst 150           TX stop 3.3  resets 0  soc end 2.40%
+1A fuse, -5C, hyst 90 (min)      TX stop none resets 1215 first 9.5 h last 12.0 h soc end 2.50%
+1A fuse, -5C, hyst 90 (min)      TX stop 3.3  resets 0  soc end 2.40%
+2A fuse, -5C, hyst 150           TX stop none resets 1 first 11.4 h last 11.4 h soc end 2.12%
+2A fuse, -5C, hyst 150           TX stop 3.3  resets 0  soc end 2.40%
+2A fuse, -5C, hyst 90 (min)      TX stop none resets 1 first 11.4 h last 11.4 h soc end 2.12%
+2A fuse, -5C, hyst 90 (min)      TX stop 3.3  resets 0  soc end 2.40%
+## thermal
+CHECK fin 0.5 W at end, solid copper: FDM 36.2 K, hand 34.2 K
+25 C day, cell 3.7 V, 200 mA                     as built         U1 0.58 W Vp 6.78 | U1 Tj 96.9 pad 90.7 | LDO Tj 66.8 | D1 71.9 | radio 38.3 | wall 38.1
+25 C day, cell 3.7 V, 200 mA                     6 vias under pad U1 0.58 W Vp 6.78 | U1 Tj 90.1 pad 83.9 | LDO Tj 66.5 | D1 71.9 | radio 38.3 | wall 38.1
+40 C shade, cell 3.0 V, 200 mA                   as built         U1 0.63 W Vp 6.38 | U1 Tj 117.8 pad 111.0 | LDO Tj 84.9 | D1 90.2 | radio 54.1 | wall 54.1
+40 C shade, cell 3.0 V, 200 mA                   6 vias under pad U1 0.63 W Vp 6.38 | U1 Tj 110.4 pad 103.6 | LDO Tj 84.5 | D1 90.1 | radio 54.1 | wall 54.1
+55 C tube, cell 3.0 V, 200 mA (worst)            as built         U1 0.57 W Vp 6.08 | U1 Tj 125.5 pad 119.4 | LDO Tj 96.1 | D1 101.2 | radio 68.0 | wall 67.8
+55 C tube, cell 3.0 V, 200 mA (worst)            6 vias under pad U1 0.57 W Vp 6.08 | U1 Tj 118.8 pad 112.8 | LDO Tj 95.8 | D1 101.1 | radio 68.1 | wall 67.8
+55 C tube, cell 3.0 V, 200 mA (worst)            weak air         U1 0.57 W Vp 6.08 | U1 Tj 138.3 pad 132.3 | LDO Tj 108.6 | D1 114.2 | radio 76.6 | wall 71.3
+55 C tube, cell 3.0 V, 200 mA (worst)            strong air       U1 0.57 W Vp 6.08 | U1 Tj 117.6 pad 111.5 | LDO Tj 88.5 | D1 93.1 | radio 63.6 | wall 65.3
+55 C tube, same, cool-panel voltage              as built         U1 0.72 W Vp 6.78 | U1 Tj 142.4 pad 134.8 | LDO Tj 104.9 | D1 110.5 | radio 70.5 | wall 70.7
+55 C tube, same, cool-panel voltage              6 vias under pad U1 0.72 W Vp 6.78 | U1 Tj 134.1 pad 126.4 | LDO Tj 104.5 | D1 110.4 | radio 70.5 | wall 70.7
+55 C tube, cell 3.7 V, 200 mA                    as built         U1 0.43 W Vp 6.08 | U1 Tj 109.9 pad 105.4 | LDO Tj 88.0 | D1 92.6 | radio 65.8 | wall 65.2
+55 C tube, cell 3.7 V, 200 mA                    6 vias under pad U1 0.43 W Vp 6.08 | U1 Tj 104.9 pad 100.3 | LDO Tj 87.7 | D1 92.5 | radio 65.8 | wall 65.2
+55 C tube, cell 3.0 V + transmit 100 %           as built         U1 0.57 W Vp 5.65 | U1 Tj 139.8 pad 133.7 | LDO Tj 122.9 | D1 116.6 | radio 85.6 | wall 72.0
+55 C tube, cell 3.0 V + transmit 100 %           6 vias under pad U1 0.57 W Vp 5.65 | U1 Tj 133.0 pad 126.9 | LDO Tj 122.6 | D1 116.5 | radio 85.6 | wall 72.0
+55 C tube, cell 3.0 V + transmit 100 %           weak air         U1 0.57 W Vp 5.65 | U1 Tj 158.4 pad 152.4 | LDO Tj 141.2 | D1 135.4 | radio 100.4 | wall 77.1
+55 C tube, cell 3.0 V + transmit 100 %           strong air       U1 0.57 W Vp 5.65 | U1 Tj 128.6 pad 122.5 | LDO Tj 112.0 | D1 105.2 | radio 77.5 | wall 68.4
+55 C tube, no charge (cell hot stop) + TX 100 %  as built         U1 0.19 W Vp 6.29 | U1 Tj 93.1 pad 91.0 | LDO Tj 97.2 | D1 84.8 | radio 78.4 | wall 63.6
+55 C tube, no charge (cell hot stop) + TX 100 %  6 vias under pad U1 0.19 W Vp 6.29 | U1 Tj 90.7 pad 88.7 | LDO Tj 97.1 | D1 84.8 | radio 78.4 | wall 63.6
+25 C night, TX 100 %, cell 4.05 V                as built         U1 0.00 W Vp 0.00 | U1 Tj 35.0 pad 35.0 | LDO Tj 43.2 | D1 34.0 | radio 43.4 | wall 30.4
+25 C night, TX 100 %, cell 4.05 V                6 vias under pad U1 0.00 W Vp 0.00 | U1 Tj 34.9 pad 34.9 | LDO Tj 43.2 | D1 34.0 | radio 43.4 | wall 30.4
+25 C night, 3V3 shorted (160 mA)                 as built         U1 0.00 W Vp 0.00 | U1 Tj 62.5 pad 62.4 | LDO Tj 119.4 | D1 58.1 | radio 36.3 | wall 36.2
+25 C night, 3V3 shorted (160 mA)                 6 vias under pad U1 0.00 W Vp 0.00 | U1 Tj 62.0 pad 62.0 | LDO Tj 119.4 | D1 58.1 | radio 36.3 | wall 36.2
+CHECK balance: in 0.7055 W, out through wall 0.7055 W, residual 2.1e-05
+## throttle
+as built K/W seen by charger junction {'U1': 112.7, 'D1': 62.1, 'U2': 59.5, 'A2': 15.9, 'A1': 28.9}
+as built 25 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(180, 106.3, 67.2, 39.1), (200, 91.7, 63.0, 37.8), (200, 84.9, 59.5, 36.7)]
+as built 30 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(172, 108.7, 69.5, 43.3), (200, 94.0, 66.7, 42.4), (200, 87.3, 63.1, 41.2)]
+as built 35 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(163, 111.1, 71.8, 47.4), (200, 96.4, 70.3, 46.9), (200, 89.7, 66.8, 45.8)]
+as built 40 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(154, 113.5, 74.0, 51.5), (200, 98.8, 73.9, 51.5), (200, 92.1, 70.4, 50.3)]
+as built 45 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(144, 115.8, 76.3, 55.6), (193, 101.2, 76.9, 55.8), (200, 94.4, 74.0, 54.9)]
+as built 50 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(134, 118.2, 78.6, 59.8), (180, 103.6, 79.1, 59.9), (200, 96.8, 77.7, 59.5)]
+as built 53 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(127, 119.7, 79.9, 62.2), (172, 105.0, 80.4, 62.4), (200, 98.3, 79.8, 62.2)]
+map 0.1800331514186841 {'Vp': 6.0826935536181175, 'U1': 0.388343292658959, 'D1': 0.06436093996816576, 'U2': 0.018000000000000002, 'A2': 0.02, 'A1': 0.03}
+6 vias under pad K/W seen by charger junction {'U1': 101.0, 'D1': 62.0, 'U2': 58.8, 'A2': 15.9, 'A1': 28.9}
+6 vias under pad 25 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(200, 98.5, 70.7, 40.3), (200, 85.4, 63.0, 37.8), (200, 79.4, 59.5, 36.7)]
+6 vias under pad 30 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(195, 101.2, 73.6, 44.6), (200, 88.1, 66.7, 42.4), (200, 82.0, 63.1, 41.2)]
+6 vias under pad 35 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(185, 103.9, 75.6, 48.6), (200, 90.7, 70.3, 46.9), (200, 84.7, 66.8, 45.8)]
+6 vias under pad 40 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(174, 106.5, 77.5, 52.6), (200, 93.4, 73.9, 51.5), (200, 87.3, 70.4, 50.3)]
+6 vias under pad 45 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(163, 109.2, 79.5, 56.7), (200, 96.0, 77.6, 56.0), (200, 90.0, 74.0, 54.9)]
+6 vias under pad 50 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(151, 111.8, 81.5, 60.7), (200, 98.7, 81.2, 60.6), (200, 92.6, 77.7, 59.5)]
+6 vias under pad 53 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(144, 113.4, 82.7, 63.1), (198, 100.3, 83.2, 63.3), (200, 94.2, 79.9, 62.2)]
+weak air K/W seen by charger junction {'U1': 131.2, 'D1': 81.0, 'U2': 77.5, 'A2': 27.5, 'A1': 43.3}
+weak air 25 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(146, 120.9, 72.6, 40.2), (186, 103.9, 73.1, 40.4), (200, 96.0, 70.9, 39.7)]
+weak air 30 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(139, 122.9, 74.5, 44.3), (178, 105.8, 75.0, 44.4), (200, 98.0, 74.1, 44.1)]
+weak air 35 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(132, 124.8, 76.5, 48.3), (170, 107.8, 76.9, 48.5), (200, 99.9, 77.3, 48.6)]
+weak air 40 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(124, 126.8, 78.4, 52.4), (161, 109.7, 78.9, 52.5), (190, 101.9, 79.2, 52.6)]
+weak air 45 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(116, 128.7, 80.3, 56.4), (152, 111.7, 80.8, 56.6), (180, 103.8, 81.1, 56.7)]
+weak air 50 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(108, 130.7, 82.3, 60.5), (141, 113.6, 82.7, 60.6), (168, 105.8, 83.0, 60.7)]
+weak air 53 cell 3.05/3.7/4.0 V: (mA after regulation, Tj if not regulated, cell plug pad C, wall max C) [(103, 131.9, 83.4, 62.9), (135, 114.8, 83.8, 63.0), (160, 106.9, 84.1, 63.1)]
+## plots

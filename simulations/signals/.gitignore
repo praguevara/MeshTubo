@@ -1,0 +1,4 @@
+# rebuilt by run.sh
+results/sp/
+results/work/
+results/*.npz

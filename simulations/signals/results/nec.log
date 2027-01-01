@@ -1,0 +1,11 @@
+validation: half-wave dipole Z=(73.5+5.5j) G=2.14 dBi (theory ~73+j42 at L=0.5 lambda, 2.15 dBi)
+whip on board end leads 40 mm: Zin (147+75j) V at TS pin (peak, 8 pF) 0.19 V; i=8.1 mA
+whip on board end leads 60 mm: Zin (161+102j) V at TS pin (peak, 8 pF) 0.39 V; i=16.9 mA
+whip on board end leads 80 mm: Zin (155-149j) V at TS pin (peak, 8 pF) 2.30 V; i=100.5 mA
+whip on board end leads 100 mm: Zin (162+11j) V at TS pin (peak, 8 pF) 0.59 V; i=25.7 mA
+whip on board end leads 150 mm: Zin (222+38j) V at TS pin (peak, 8 pF) 0.40 V; i=17.4 mA
+dipole 50 mm away leads 40 mm: Zin (66-1j) V at TS pin (peak, 8 pF) 0.07 V; i=3.2 mA
+dipole 50 mm away leads 60 mm: Zin (65-0j) V at TS pin (peak, 8 pF) 0.14 V; i=6.1 mA
+dipole 50 mm away leads 80 mm: Zin (72-9j) V at TS pin (peak, 8 pF) 0.64 V; i=27.9 mA
+dipole 50 mm away leads 100 mm: Zin (63-4j) V at TS pin (peak, 8 pF) 0.19 V; i=8.4 mA
+dipole 50 mm away leads 150 mm: Zin (57-4j) V at TS pin (peak, 8 pF) 0.33 V; i=14.2 mA

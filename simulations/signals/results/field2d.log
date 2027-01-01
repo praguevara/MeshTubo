@@ -1,0 +1,70 @@
+VALIDATION
+ microstrip w=3.0 h=1.6: solver 49.7 ohm ee 3.27 | Hammerstad 50.0 3.33 | -0.7%
+ microstrip w=0.2 h=1.6: solver 137.3 ohm ee 2.83 | Hammerstad 136.4 2.94 | +0.6%
+ microstrip w=1.0 h=0.8: solver 61.7 ohm ee 3.17 | Hammerstad 61.8 3.23 | -0.1%
+ CPWG w=1.0 s=0.2 t=0.002: solver 53.7 ohm ee 2.74 | formula(t=0) 54.4 2.76 | -1.2%
+ CPWG w=1.0 s=0.2 t=0.035: solver 50.2 ohm ee 2.61 | formula(t=0) 54.4 2.76 | -7.7%
+ CPWG w=0.2 s=0.2 t=0.002: solver 87.4 ohm ee 2.69 | formula(t=0) 89.0 2.71 | -1.8%
+ CPWG w=0.2 s=0.2 t=0.035: solver 78.0 ohm ee 2.49 | formula(t=0) 89.0 2.71 | -12.4%
+
+bus5 (MISO MOSI SCK NSS BUSY) B.Cu, 0.93 mm pitch, pour outside, plane
+ C pF/m
+[[ 67.6 -11.5  -1.7  -0.4  -0.1]
+ [-11.5  52.5 -12.7  -2.   -0.4]
+ [ -1.7 -12.7  52.4 -12.7  -1.7]
+ [ -0.4  -2.  -12.7  52.5 -11.5]
+ [ -0.1  -0.4  -1.7 -11.5  67.6]]
+ L nH/m
+[[513. 134.  65.  34.  12.]
+ [134. 706. 211.  99.  34.]
+ [ 65. 211. 732. 211.  65.]
+ [ 34.  99. 211. 706. 134.]
+ [ 12.  34.  65. 134. 513.]]
+ Z0 self 87 ohm, delay 5.89 ns/m
+
+bus5 no plane (positive control)
+ C pF/m
+[[ 38.2 -19.2  -5.8  -2.8  -2.1]
+ [-19.2  47.7 -16.4  -4.7  -2.8]
+ [ -5.8 -16.4  48.4 -16.4  -5.7]
+ [ -2.8  -4.7 -16.4  47.7 -19.1]
+ [ -2.1  -2.8  -5.7 -19.1  38.5]]
+ L nH/m
+[[1088.  565.  428.  347.  290.]
+ [ 565. 1086.  563.  426.  345.]
+ [ 428.  563. 1084.  561.  423.]
+ [ 347.  426.  561. 1081.  557.]
+ [ 290.  345.  423.  557. 1077.]]
+ Z0 self 169 ohm, delay 6.45 ns/m
+
+single CPWG 0.2/0.2 plane
+ C pF/m
+[[81.2]]
+ L nH/m
+[[411.]]
+ Z0 self 71 ohm, delay 5.78 ns/m
+
+single CPWG 0.2/0.2, plane slot 2.5 mm (module pad)
+ C pF/m
+[[80.7]]
+ L nH/m
+[[412.]]
+ Z0 self 71 ohm, delay 5.77 ns/m
+
+RF_RESET+IRQ B.Cu 1.1 mm
+ C pF/m
+[[66.7 -8.4]
+ [-8.4 66.7]]
+ L nH/m
+[[502.  66.]
+ [ 66. 502.]]
+ Z0 self 87 ohm, delay 5.79 ns/m
+
+UART pair F.Cu 0.45 mm
+ C pF/m
+[[ 77.7 -24.9]
+ [-24.9  77.7]]
+ L nH/m
+[[474. 148.]
+ [148. 474.]]
+ Z0 self 78 ohm, delay 6.07 ns/m

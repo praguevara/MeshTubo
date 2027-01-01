@@ -1,6 +1,10 @@
-# Preserve the original release bytes for SHA256SUMS on every platform.
+# Keep every file byte for byte, on every platform. The factory files depend on it.
 * -text
 *.png binary
 *.pdf binary
 *.npz binary
 *.stl binary
+*.jpg binary
+*.mp4 binary
+*.blend binary
+*.zip binary

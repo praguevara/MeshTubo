@@ -1,0 +1,6 @@
+# rebuilt by run.sh
+results/*.pkl
+results/*.npz
+results/*.cir
+results/*.txt
+!results/log.txt

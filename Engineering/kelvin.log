@@ -1,3 +1,0 @@
-Front copper proxy, sensed portion on CELL_N, PR_D and PR_S2 only. Excludes plating, vias, solder, shunt terminal, protected ground and joints.
-Lowest / highest sampled mOhm 5.5688 8.9104
-Mesh difference mOhm 0.103

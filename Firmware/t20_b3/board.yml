@@ -1,9 +1,0 @@
-# Copyright (c) 2026 ZephCore
-# SPDX-License-Identifier: MIT
-
-board:
-  name: t20_b3
-  full_name: Mesh Tube B3
-  vendor: others
-  socs:
-    - name: nrf54l15

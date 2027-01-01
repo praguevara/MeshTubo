@@ -1,0 +1,23 @@
+Zin of clock line at 869.6 MHz 50.8j
+whip: S21 -30.7 dB, antenna matched -27.9 dB
+dip: S21 -37.5 dB, antenna matched -36.5 dB
+whip_noplane: S21 -14.2 dB, antenna matched -11.0 dB
+noise in 62.5 kHz with 6 dB NF: -120.0 dBm
+SPI data in, LR2021 driver, 1 ns edge (assumed), no R near driver      138.91 uV rms in channel | whip -95 dip -104 noplane -78 dBm | noise rise while active, whip 24.7 dB
+SPI data out, high drive H0H1 + 100 R                                   21.80 uV rms in channel | whip -119 dip -127 noplane -102 dBm | noise rise while active, whip 3.7 dB
+SPI clock, H0H1 + 100 R                                                 20.05 uV rms in channel | whip -119 dip -128 noplane -102 dBm | noise rise while active, whip 3.3 dB
+SPI clock+data, standard drive S0S1 + 100 R                             30.93 uV rms in channel | whip -120 dip -128 noplane -103 dBm | noise rise while active, whip 3.2 dB
+Bad case: 0.9 ns extra drive, no 100 R (not possible on P1)            108.31 uV rms in channel | whip -96 dip -104 noplane -79 dBm | noise rise while active, whip 24.3 dB
+UART 115200, S0S1                                                        3.83 uV rms in channel | whip -133 dip -142 noplane -116 dBm | noise rise while active, whip 0.2 dB
+I2C 100 kHz, 20 ns fall                                                  0.77 uV rms in channel | whip -140 dip -149 noplane -124 dBm | noise rise while active, whip 0.0 dB
+SCK harmonic 868 MHz (n=217) at antenna <= -93 dBm CW, 1.62 MHz off
+SCK harmonic 872 MHz (n=218) at antenna <= -93 dBm CW, 2.38 MHz off
+22 dBm -> whip: -5.9 dBm into clock line, open-circuit about 0.53 V peak
+22 dBm -> dip: -14.5 dBm into clock line, open-circuit about 0.20 V peak
+H0H1+100R, 0.5 m panel lead                    worst margin 27 dB at 644 MHz (20 dBuV/m @3 m)
+S0S1+100R, 0.5 m panel lead                    worst margin 30 dB at 644 MHz (17 dBuV/m @3 m)
+MISO 1 ns/40R, panel lead                      worst margin 1 dB at 632 MHz (46 dBuV/m @3 m)
+E0E1 no R, panel lead                          worst margin -3 dB at 632 MHz (50 dBuV/m @3 m)
+E0E1 no R, ground cut under track (control)    worst margin -31 dB at 596 MHz (78 dBuV/m @3 m)
+H0H1+100R ground cut                           worst margin -4 dB at 200 MHz (44 dBuV/m @3 m)
+openEMS check, H0H1+100R, >450 MHz: worst margin 39 dB at 800 MHz

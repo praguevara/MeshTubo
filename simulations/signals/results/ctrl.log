@@ -1,0 +1,12 @@
+{'case': 'line21mm_S0S1_0', 'over': 0.0, 'under': 0.0, 'ringback_min': 2.33}
+{'case': 'line500mm_S0S1_0', 'over': 0.0, 'under': 0.0, 'ringback_min': 2.6}
+{'case': 'line21mm_S0S1_100', 'over': 0.0, 'under': 0.0, 'ringback_min': 2.31}
+{'case': 'line500mm_S0S1_100', 'over': -0.0, 'under': -0.0, 'ringback_min': 2.31}
+{'case': 'line21mm_H0H1_0', 'over': 0.029, 'under': 0.029, 'ringback_min': 3.3}
+{'case': 'line500mm_H0H1_0', 'over': 1.147, 'under': 1.147, 'ringback_min': 2.89}
+{'case': 'line21mm_H0H1_100', 'over': 0.0, 'under': 0.0, 'ringback_min': 2.33}
+{'case': 'line500mm_H0H1_100', 'over': 0.0, 'under': 0.0, 'ringback_min': 2.32}
+{'case': 'line21mm_E0E1_0', 'over': 0.332, 'under': 0.334, 'ringback_min': 3.11}
+{'case': 'line500mm_E0E1_0', 'over': 2.552, 'under': 2.557, 'ringback_min': 1.41}
+{'case': 'line21mm_E0E1_100', 'over': 0.0, 'under': 0.0, 'ringback_min': 2.34}
+{'case': 'line500mm_E0E1_100', 'over': 0.0, 'under': 0.0, 'ringback_min': 2.82}

@@ -1,0 +1,33 @@
+Item,Quantity,EUR,Note
+Radio modules,11,104.91,Paid price with VAT
+Processor modules,11,49.58,Paid price with VAT
+Import charges on the modules,,8.30,Estimate
+Boards with small parts and connectors fitted,10,129.20,"Estimate with delivery, import and VAT"
+X-ray of the charger,,17.50,May not be charged
+Stencil for the processor,1,6.00,Estimate
+Cells with U tags,11,58.39,With delivery
+Panels,11,39.66,With estimated import charges
+Antenna cables,15,11.93,
+Cell leads,20,5.46,
+Panel leads,15,11.59,
+Thermistors,15,10.25,
+"Import charges on cables, leads and thermistors",,24.20,Estimate
+Pin header strips,2,2.54,
+"Pressure pipe, bars of 2.5 m",3,9.90,
+"Cable ties, 7.6 x 370 mm",100,12.00,Estimate
+"Brass tube 8 mm, 300 mm each",4,20.80,
+Solid copper wire 1.8 to 2 mm,,6.00,Estimate
+"Outdoor 2-core cable, metres",3,5.10,
+"Glue-lined heat shrink, metres",1.2,9.57,
+"Neutral silicone, 280 ml",1,6.95,
+"Cord, foam and tape",,3.00,Estimate
+Total for ten nodes,,552.83,55.28 a node
+"PETG, kg",2,33.98,
+Raspberry Pi Debug Probe,1,13.73,
+Solder paste 138 C,1,13.95,
+Flux,1,5.00,Estimate
+"Acrylic coating spray, 200 ml",1,19.30,
+SMA male to U.FL adapter,1,8.36,With estimated import charges
+Small cable ties,100,3.00,
+Total with filament and tools,,650.15,65.01 a node
+Optional: NanoVNA-H,1,65.48,Not in the totals
