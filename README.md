@@ -2,6 +2,8 @@
 
 A solar mesh radio node in a 32 mm PVC pipe. It hears messages from other [MeshCore](https://github.com/meshcore-dev/MeshCore) devices on 868 MHz and repeats them, with nothing to open or press from outside.
 
+**Based on [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/)** by Carlos Sancho, a guide to building a whole solar node inside a PVC pipe. Thank you!
+
 ![The node on a post, and the inside with the pipe cut open](renders/figure-node.jpg)
 
 **No node has been built and tested yet.** Every figure here comes from a datasheet, a calculation or a simulation.
@@ -42,4 +44,4 @@ Build and test one complete node before you solder the others.
 
 ## Credits
 
-The idea of the solar tube comes from [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/) by Carlos Sancho ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The board, models and antenna here are new. The board definition builds on [ZephCore](https://github.com/liquidraver/ZephCore), whose licence is in [`firmware/LICENSE`](firmware/LICENSE).
+The solar tube, with the cell, board and antenna one above the other in a PVC pipe, comes from [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/) by Carlos Sancho ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The board, models and antenna here are new. The board definition builds on [ZephCore](https://github.com/liquidraver/ZephCore), whose licence is in [`firmware/LICENSE`](firmware/LICENSE).
