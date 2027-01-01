@@ -44,4 +44,10 @@ Build and test one complete node before you solder the others.
 
 ## Credits
 
-The solar tube, with the cell, board and antenna one above the other in a PVC pipe, comes from [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/) by Carlos Sancho ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The board, models and antenna here are new. The board definition builds on [ZephCore](https://github.com/liquidraver/ZephCore), whose licence is in [`firmware/LICENSE`](firmware/LICENSE).
+The solar tube, with the cell, board and antenna one above the other in a PVC pipe, comes from [Karman's Tube Solar](https://meshtastic.es/docs/guias-diy/guia-tubo-solar-karman/) by Carlos Sancho ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The board, models and antenna here are new. The board definition builds on [ZephCore](https://github.com/liquidraver/ZephCore).
+
+## Licence
+
+- **Everything except `firmware/`:** [CC BY-SA 4.0](LICENSE). You can build, change and sell it if you credit MeshTubo and Karman's Tube Solar, say what you changed, and share your version under the same licence.
+- **`firmware/`:** [MIT](firmware/LICENSE), like ZephCore.
+- **From others:** the connector shapes in `board/Models/` are from KiCad's library (CC BY-SA 4.0, with its design exception), and the weather data in `simulations/` is from Open-Meteo and ERA5 (CC BY 4.0).
