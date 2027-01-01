@@ -20,7 +20,10 @@ Quantities are for ten nodes with a spare or two. Prices are in [`prices.csv`](p
 | Filament | PETG, black | 2 kg |
 | Ties | UV-resistant, 7.6 × 370 mm, and some 2.5 mm wide | 100 |
 | Outdoor cable | 2 cores, rubber (H05RN-F) | 3 m |
-| Sealing | Glue-lined heat shrink, neutral silicone, insect mesh, acrylic board coating | |
+| Sealing | Glue-lined heat shrink, neutral silicone, insect mesh, acrylic board coating, PVC cement for a bought cap | |
+| Paint | White, for plastic, with no metal in it. Not for cold mountains | 1 can |
+| Inside the frame | Kapton or other heat-proof tape, thin cord, ribbon, a little foam | |
+| On a post | 2 mm rubber strip, to go between the pipe and the post | |
 
 **Tools**
 
@@ -29,7 +32,11 @@ Quantities are for ten nodes with a spare or two. Prices are in [`prices.csv`](p
 | Solder paste | **Sn42Bi58** or Sn42Bi57.6Ag0.4, which melt at 138 °C. Never mix in leaded solder |
 | Hot plate and iron | Any that hold 175 °C and take lead-free wire |
 | Probe | Raspberry Pi Debug Probe. It is also the serial adapter |
-| Antenna tuning | NanoVNA, and an adapter from SMA male to U.FL (IPEX-1) **with a pin** |
+| Antenna tuning | NanoVNA, and two solid adapters from **SMA male** to **IPEX-1 male**, also sold as U.FL or IPX. The IPEX side is a small gold ring with a pin inside. Not RP-SMA, not IPEX-4, and not the usual SMA to IPEX cable, which ends in the same plug as the antenna |
+| Soldering | Lead-free wire, flux, isopropyl alcohol, a magnifier |
+| First board's tests | Multimeter, two adjustable supplies with a current limit, and resistors: 2.7 k, 3.9 k, 10 k, 22 k, 30 k, 43 k, and one of 12 Ω, 5 W. See [testing](testing.md) |
+| Radio test | Another MeshCore device, set to the same radio values |
+| Pipe | Saw, and drill bits of 6 and 7 mm |
 
 ## Where from
 

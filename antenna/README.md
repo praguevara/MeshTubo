@@ -20,7 +20,7 @@ Copper tape on a plastic tube also works as the sleeve.
 ## Tune it
 
 1. Put the antenna on its printed mast and slide it into the pipe, as it will be used. The pipe lowers the frequency by about 1 %. If it goes on a tall metal mast, tune it there.
-2. Connect a NanoVNA and look for the lowest SWR.
+2. Calibrate a NanoVNA at its own SMA port. Screw on the [SMA to IPEX-1 adapter](../docs/buying.md), snap the antenna's plug onto it and look for the lowest SWR. These plugs wear out after about 30 connections.
 3. Trim **only the upper wire** until the dip is at **870 MHz**. Each millimetre raises it by about 5 MHz.
 
 An SWR of 2 or less at 869.5 MHz is good.
