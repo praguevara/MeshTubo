@@ -7202,10 +7202,46 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "4.05 V  200 mA"
-		(at 107.3 182 90)
+	(gr_text "Charges 200 mA up to"
+		(at 113.1 182 90)
 		(layer "B.SilkS")
-		(uuid "eb66cb65-1632-49d5-9a3b-f2faf643c6d7")
+		(uuid "71087d9e-3d6d-411d-aa46-ba57aaa7876a")
+		(effects
+			(font
+				(size 1.1 0.935)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "4.05 V  (R1 9k1)"
+		(at 114.85 182 90)
+		(layer "B.SilkS")
+		(uuid "d0ca710e-f6c8-46da-90d1-70718d37f3d6")
+		(effects
+			(font
+				(size 1.1 0.935)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "4.10 V  (R1 130k)"
+		(at 116.6 182 90)
+		(layer "B.SilkS")
+		(uuid "aaef1d89-62f9-4376-a0f9-ecee937a5ab7")
+		(effects
+			(font
+				(size 1.1 0.935)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "4.20 V  (R1 18k)"
+		(at 118.35 182 90)
+		(layer "B.SilkS")
+		(uuid "e3e6179d-3907-45d3-8026-72e857e286c9")
 		(effects
 			(font
 				(size 1.1 0.935)

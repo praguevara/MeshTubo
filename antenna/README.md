@@ -6,7 +6,7 @@ A sleeve dipole for 868 MHz, made from thin coax and a metal tube. It sits at th
 
 | Part | Size |
 |---|---|
-| Upper wire | **73 mm**. The coax core, or a 2 mm wire soldered to it. Start at 78 mm and trim |
+| Upper wire | **73 mm**. The coax core, or a 2 mm wire or thin tube soldered to it. Start at 78 mm and trim |
 | Sleeve | Metal tube **82 mm** long and **8 mm** across, down over the coax. Soldered to the braid at the top, open at the bottom |
 | Position | Tip 3 mm below the top of the pipe |
 | Coax | About 300 mm of RG178, straight down the middle, with an IPEX-1 plug |

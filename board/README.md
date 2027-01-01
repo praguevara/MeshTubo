@@ -25,7 +25,7 @@ Charging stops at 4.05 V, so that the cell ages slowly. For more capacity, repla
 | 130 k | 4.10 V | 100 k also works |
 | 18 k | 4.20 V | Full capacity. The most this cell allows |
 
-Use only these values: others set limits for different cells, up to 4.40 V. The back of the board still says 4.05 V, so mark it if you change R1.
+Use only these values: others set limits for different cells, up to 4.40 V. The three values are printed on the back of the board. Tick the one you fit.
 
 ## Connectors
 

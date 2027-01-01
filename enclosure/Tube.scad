@@ -190,7 +190,7 @@ module standoff() difference() {
 }
 
 // ---------------------------------------------------------------- panel holder
-// One rigid piece, 15 degrees off upright. The panel slides in from the top: held at the back, both sides and the
+// One rigid piece, 15 degrees off upright. The panel slides in from the top, before the holder goes on the pipe: held at the back, both sides and the
 // bottom. Two ties hold it to the pipe. Print upright, as supplied. Set panel_l and panel_w for another panel.
 ph_a = 15; ph_t = panel_t+.6; ph_w = panel_w+1; ph_o = ph_w/2+2;     // slot depth and width, half outside width
 ph_h = panel_l*cos(ph_a)+3; ph_y = 21;                               // height, panel back at the top edge

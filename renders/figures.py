@@ -17,7 +17,7 @@ for x,n,t in ((0,'post','Wood, or a short metal post:\nties only'),(860,'mast','
 save(o.resize((1157,1600),Image.LANCZOS),'figure-mounts')
 
 o=Image.new('RGB',(1412,1412),'white'); d=ImageDraw.Draw(o)
-for k,(n,t) in enumerate((('cap-open','Bottom cap, open'),('cap-shut','Clicked on, cut in half'),('buckle-open','Frame buckle, open'),('buckle-shut','Clicked shut, back cut away'))):
+for k,(n,t) in enumerate((('cap-open','Cap, open'),('cap-shut','Clicked on, cut in half'),('buckle-open','Frame buckle, open'),('buckle-shut','Clicked shut, back cut away'))):
     x,y=k%2*712,k//2*712; o.paste(I(n).resize((700,700),Image.LANCZOS),(x,y)); d.text((x+24,y+22),t,font=font(26),fill=INK)
 save(o,'figure-snaps')
 

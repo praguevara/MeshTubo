@@ -5,7 +5,7 @@
   python3 render.py --only board,post --scale 0.3     quick look
   python3 render.py --only scene                      only scene.blend, with one scene per picture
 
-Needs KiCad 10, OpenSCAD and a Python with bpy 4 or newer. The board and the printed parts come from ../board and ../enclosure/print."""
+Needs KiCad 10, OpenSCAD and a Python with bpy 4 or newer and Pillow. The board and the printed parts come from ../board and ../enclosure/print."""
 import argparse, json, math, os, shutil, subprocess, sys, tempfile
 import bpy, bmesh
 import numpy as np
@@ -13,7 +13,8 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-NAMES = ['board', 'board-back', 'inside', 'inside-electronics', 'frame', 'post', 'mast', 'panel-holder', 'cap-open', 'cap-shut', 'buckle-open', 'buckle-shut']
+NAMES = ['board', 'board-back', 'inside', 'inside-electronics', 'frame', 'post', 'mast', 'panel-holder', 'cap-open', 'cap-shut', 'buckle-open', 'buckle-shut',
+         'step-wires', 'step-pipe', 'step-cable', 'step-panel', 'step-rings', 'step-cradle', 'step-tray', 'step-board', 'step-antenna', 'step-cell', 'step-thermistor', 'step-slide', 'step-mesh']
 A = argparse.ArgumentParser()
 A.add_argument('--only', default=','.join(NAMES)+',scene')
 A.add_argument('--out', default=HERE)
@@ -531,9 +532,81 @@ MAKE={'board':scene_board,'board-back':scene_back,'inside':lambda:inside('Inside
  'post':lambda:outdoors('On a short post',False),'mast':lambda:outdoors('On a tall mast',True),'panel-holder':holder_back,
  'cap-open':lambda:bench('Cap open',1100,1100,(0,0,0),(1,.62,.42),420,152,[(pipe_end,),(P['cap_loose'],T((0,0,-30)))]),'cap-shut':cap_shut,
  'buckle-open':lambda:bench('Buckle open',1100,1100,(0,-6,93),(.75,-1,.30),420,200,[(hibat,T((0,0,-9))),(lowtray,T((0,0,9)))]),'buckle-shut':buckle_shut}
+# ---------------------------------------------------------------- assembly steps, with labels tied to points on the parts
+LABELS={}
+def step(name,h,cz,width,items,labels,e=20,pitch=0,cy=0,brd=(),col=(.42,.46,.50),back=-24,side=1,w=1600):
+    """The node lies along the picture, bottom end at the left. side=-1 looks at the pipe's cable line from below."""
+    s=scene(name,w,h,.8); world(s,SKY,1.1); k=width/240; LABELS[s.name]=labels
+    for i in items: put(s,*(i if isinstance(i,tuple) else (i,)))
+    for m in brd: board(s,m@BOARD_M)
+    area(s,(130*k,150*k,cz-90*k),(0,0,cz),130*k,230000*k*k,(1,.97,.93)); area(s,(-90*k,170*k,cz+100*k),(0,0,cz),130*k,120000*k*k,(.92,.96,1))
+    floor(s,0,col,T((0,back,0))@Matrix.Rotation(-math.pi/2,4,'X'))
+    d=1100; a=math.radians(e); p=math.radians(pitch); D=Vector((math.sin(a)*math.cos(p),math.cos(a)*math.cos(p),math.sin(p)))
+    camera(s,D*d+Vector((0,cy,cz)),(0,cy,cz),36*d/width,up=(1,0,0)); return s
+def label(s,f):
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    from PIL import Image,ImageDraw,ImageFont
+    i=Image.open(f).convert('RGB'); W,H=i.size; k=W/1600; d=ImageDraw.Draw(i)
+    font=ImageFont.truetype(sh(['fc-match','-f','%{file}','Inter:medium']).stdout,round(30*k)); bpy.context.view_layer.update(); s.view_layers[0].update()
+    for text,p,(lx,ly) in LABELS[s.name]:                      # text, point on the part, centre of the text as a share of the picture
+        v=w2c(s,s.camera,Vector(p)); q=(v.x*W,(1-v.y)*H); b=d.multiline_textbbox((0,0),text,font=font,spacing=6*k); tw,th=(b[2]-b[0])/2+14*k,(b[3]-b[1])/2+10*k; c=(lx*W,ly*H)
+        d.line([c,q],fill='white',width=round(7*k)); d.line([c,q],fill='#1c2024',width=round(3*k)); R=7*k; d.ellipse([q[0]-R,q[1]-R,q[0]+R,q[1]+R],fill='#257de0',outline='white',width=round(2*k))
+        d.rounded_rectangle([c[0]-tw,c[1]-th,c[0]+tw,c[1]+th],8*k,fill='white',outline='#aab1b8',width=max(1,round(1.5*k))); d.multiline_text(c,text,font=font,fill='#1c2024',anchor='mm',align='center',spacing=6*k)
+    i.save(f,quality=90,optimize=True)
+p_=lambda *n:[P[x] for x in n]
+straight=join('Coax, straight',[cyl('x',.9,203,feed-80,jk)])
+turns=join('Tape turns',[lathe('t',[(r0,z),(r0+.25,z),(r0+.25,z+5),(r0,z+5)],kaptonb,48,close=True) for r0,z in ((4,354.5),(4,368.5),(4,402.5),(4,416.5),(1,447.5),(1,461.5))]) if (kaptonb:=mat('Tape white',(.78,.78,.74),.5)) else None
+marks=mat('Pencil line',(.05,.09,.35),.7); short=lambda o,z: boolean(o,box('c',-60,-60,z,60,60,600,pvccut),name='Pipe, short')
+def s_wires():
+    return step('Step wires',620,52,128,p_('cell','tabs','tape','red','black','ph'),[('+ end, towards the board',(0,4,z1-1),(.62,.10)),('− end',(0,6,z0),(.10,.12)),('Red wire on +',(3.4,3.6,z1+1.4),(.84,.24)),('Black wire on −',on(7,48),(.36,.10)),('PHR-2 plug',(ph.x,ph.y+1,ph.z+2),(.88,.84)),('Insulate both tabs',(0,8,z1+.3),(.60,.90))],back=-14)
+def s_pipe():
+    line=box('line',-.45,15.95,0,.45,16.12,150,marks); g=stl('Test ring','test-ring',petg,T((0,0,-52)))
+    return step('Step pipe',700,48,235,[short(P['pipe'],150),line,g],[('Test ring: push it on,\nthen drill through its holes',(18.6,2,-37),(.16,.13)),('6 mm hole for the cap,\none on each side',(15.8,2,13),(.43,.13)),('7 mm cable hole,\n89 mm from the bottom',(1,16,89),(.66,.88)),('Line down the front',(0,16,128),(.86,.14))],e=48,back=-24)
+def s_cable():
+    Q=Matrix.Rotation(-math.pi/2,4,'Z'); q=lambda x,y,z: tuple(Q@Vector((x,y,z)))       # the cut side of the pipe faces the camera
+    d=cyl('d',3.5,0,30,pvccut); d.data.transform(T((0,0,HOLE_Z))@Matrix.Rotation(-math.pi/2,4,'X')); half=boolean(lathe('Pipe, half',[(ri,0),(ro,0),(ro,170),(ri,170)],pvc,96,-90,90,close=True,cap=pvccut),d,name='Pipe, cut'); x0=P['xh'].copy(); x0.data=P['xh'].data.copy(); x0.data.materials.clear(); x0.data.materials.append(mat('Nylon plug',(.50,.40,.20),.45)); x0.data.transform(Matrix.Rotation(math.pi,4,'X')@T((-xh.x,-xh.y,-xh.z-3))); x0.data.transform(T((0,0,24)))
+    w=[wire('w',[(dx,0,24),(dx,0,34),(dx,-5,46),(dx,-8,58),(dx*.9,-5,70),(dx*.7,3,82),(dx*.45,11,88.5),(dx*.45,19,89),(dx*.6,27,91),(dx*1.3,34,96+dx*3)],.8,m) for dx,m in ((-1.3,red),(1.3,blk))]
+    return step('Step cable',760,80,200,[(o,Q) for o in [half,x0]+w],[('XHP-2 plug stays inside',q(-3,0,20),(.15,.90)),('Leave 150 mm of wire inside',q(-1,-8,58),(.52,.90)),('7 mm hole',q(-2,14,92),(.80,.36)),('Bare ends out. Join them to the\npanel cable with heat shrink',q(0,33,95),(.22,.12))],e=12,back=-20)
+def s_panel():
+    s=scene('Step panel',1600,1300,.5); LABELS[s.name]=[('Base 38 mm above\nthe bottom of the pipe',(14,62,39),(.17,.90)),('Tie through the slots\nand round the pipe',(-15.8,6,50),(.84,.80)),('Second tie',(-15.8,6,170),(.84,.50)),('Neutral silicone\nalong both sides',(33,41,140),(.17,.42)),('Panel already in its holder',(0,27,196),(.22,.14))]
+    world(s,[(0,(.30,.32,.34)),(.5,(.62,.65,.68)),(1,(.95,.97,1))],1.,cam=[(0,(.40,.44,.48)),(1,(.48,.52,.56))])
+    for o in p_('pipe','cap_bottom','panel')+parts[:-1]: put(s,o)
+    l=bpy.data.lights.new('Sun','SUN'); l.energy=3.; l.angle=math.radians(6); o=bpy.data.objects.new('Sun',l); o.location=(-120,630,600); look(o,(0,30,100)); s.collection.objects.link(o)
+    camera(s,(-560,760,330),(0,24,138),100); return s
+def s_rings():
+    return step('Step rings',560,408,215,p_('antenna','f_ring','f_tip')+[(P['f_ring'],T((0,0,48))),turns,straight],[('Large ring, 20 mm from\nthe bottom of the sleeve',(6,9,365),(.20,.14)),('Large ring, 15 mm\nfrom the top',(6,9,413),(.50,.13)),('Small ring, 30 mm\nabove the sleeve',(6,9,458),(.80,.14)),('A turn of tape on\neach side of a ring',(0,4.2,405),(.40,.88)),('Upper wire',(0,1,485),(.87,.86)),('Coax',(0,1,318),(.08,.84))],back=-16) 
+def s_cradle():
+    a=T((0,44,0)); return step('Step cradle',700,336,150,[P['f_mast'],P['tie']]+[(o,a) for o in p_('antenna','f_ring')+[straight]],[('Cable tie, in its groove',(5,5,348),(.55,.10)),('Cradle for the\nbottom of the sleeve',(-2,2,354),(.86,.14)),('Channel for the coax',(1,1,300),(.22,.12)),('Coax',(0,45,285),(.20,.90)),('Sleeve',(0,48,350),(.62,.90))],e=34,cy=20)
+def s_tray():
+    return step('Step tray',520,100,250,[P['f_battery'],(P['f_tray'],T((0,0,30)))],[('Battery clip',(4,-4,45),(.20,.13)),('Board tray',(6,-4,175),(.82,.13)),('Push until the\nbuckle clicks',(3,-5,98.5),(.50,.14))],e=28)
+def s_board():
+    return step('Step board',760,150,260,p_('f_battery','f_tray')+[(P['f_mast'],T((0,0,34)))],[('1  Lay the board in from the front\nand push it down into its slot',(6,57,140),(.50,.91)),('2  Push the mast in\nuntil it clicks',(0,-4,229),(.85,.12)),('Plugs towards the cell',(0,62,103),(.14,.88)),('Slot',(8,-1,99),(.38,.11))],e=32,cy=26,brd=[T((0,55,0))])
+def s_ant():
+    lo,hi=bbox('A2'); other=max((ctr(o) for o in ipx),key=lambda c:abs(c.x+J['x0']-antl[1])); q=ax(*other)
+    return step('Step antenna',760,186,74,p_('f_tray','f_mast','coax'),[('Antenna plug in the\nsocket marked 868',(I.x,I.y+1.5,I.z),(.60,.91)),('Leave this socket empty',(q.x,q.y+.3,q.z),(.50,.09)),('Radio',(0,4,178),(.30,.90)),('Lip of the mast holds the board',(4.5,0,197),(.84,.24))],brd=[T((0,0,0))],e=16)
+def s_cell():
+    a=T((0,58,0)); rib=wire('Ribbon',[(11.2,7,34),(11.6,1,34),(8,-7.5,34),(0,-10.9,34),(-8,-7.5,34),(-11.6,1,34),(-11.2,9,34),(-9,14,34)],.7,cord)
+    return step('Step cell',800,62,160,p_('f_battery','f_tray')+[(o,a) for o in p_('cell','tabs','tape')+[rib]],[('+ end towards the board',(0,62,z1),(.80,.88)),('Snap the cell into the clip',(0,68.5,58),(.50,.92)),('Ribbon behind it,\nto pull it out later',(4,68,34),(.14,.90))],e=32,cy=26,brd=[T((0,0,0))])
+def s_ntc():
+    return step('Step thermistor',640,62,150,p_('f_battery','f_tray','cell','tabs','tape','ph','xh','red','black','ntc','ntc_tape','cord'),[('Thermistor under tape,\nhalfway up the cell',(3.9,11.6,zm),(.40,.12)),('Pull cord',(4.6,1,-8.6),(.10,.14)),('Cell plug in J2',(ph.x,ph.y+2,ph.z+1),(.84,.10)),('Insulated thermistor leads',(3.4,9,82),(.62,.91))],brd=[T((0,0,0))],e=16)
+def s_slide():
+    d=T((0,0,-118)); q=[(o,d) for o in p_('f_battery','f_tray','cell','tabs','tape','ph','red','black','ntc','ntc_tape','cord')]
+    line=box('line',-.45,15.95,0,.45,16.12,160,marks); xl=(P['xh'],d); zz=xh.z-118
+    w=[wire('w',[(x,xh.y,zz+.8),(x,xh.y+.5,zz-1.5),(x,7,zz-5),(x-2,12,zz-3),(x-2.5,13,zz+6),(x-2.5,12,8),(x-2.5,11.5,30)],.62,m) for x,m in ((p1,red),(p2,blk))]
+    return step('Step slide',560,20,320,q+[xl,short(P['pipe'],190),P['cable_stub'],line]+w,[('Open side of the frame\non the panel line',(0,11.5,-76),(.22,.13)),('Plug in the panel here',(xh.x,xh.y+2,xh.z-117),(.43,.90)),('Push in, antenna first',(0,16,40),(.66,.12)),('Panel line and cable',(0,16,110),(.86,.88))],brd=[d],e=18)
+def s_mesh():
+    import random
+    n=13.; m=[]
+    for i in range(-12,13):
+        x=i*1.05; y=math.sqrt(max(0,n*n-x*x)); m+=[box('a',x-.12,-y,-.1,x+.12,y,.1,steel),box('b',-y,x-.12,-.05,y,x+.12,.15,steel)] if y>1 else []
+    mesh=join('Insect mesh',m); s=bench('Step mesh',1600,1000,(0,0,8),(.45,.6,1.),420,108,[(P['cap_loose'],),(mesh,T((0,0,32)))],bg=(.42,.46,.50))
+    LABELS[s.name]=[('Insect mesh, 26 mm disc',(9,4,34),(.20,.14)),('Glue it to the four pads\ninside the cap',(-7,-8,0),(.82,.60)),('Stud that clicks\ninto the pipe',(-15.8,1,13),(.83,.22)),('Vented floor: do not seal',(0,19.4,-15.5),(.24,.90))]; return s
+MAKE|={'step-wires':s_wires,'step-pipe':s_pipe,'step-cable':s_cable,'step-panel':s_panel,'step-rings':s_rings,'step-cradle':s_cradle,'step-tray':s_tray,'step-board':s_board,'step-antenna':s_ant,'step-cell':s_cell,'step-thermistor':s_ntc,'step-slide':s_slide,'step-mesh':s_mesh}
 SCENES={n:MAKE[n]() for n in NAMES if n in ONLY or 'scene' in ONLY}
 for n,s in SCENES.items():
-    if n in ONLY: render(s,f'{A.out}/{n}.jpg')
+    if n in ONLY:
+        render(s,f'{A.out}/{n}.jpg')
+        if s.name in LABELS: label(s,f'{A.out}/{n}.jpg')
 if 'scene' in ONLY:
     bpy.data.scenes.remove(bpy.data.scenes['Scene'])
     for n,s in SCENES.items(): s.render.filepath=f'//{n}.jpg'; s.render.resolution_percentage=100
