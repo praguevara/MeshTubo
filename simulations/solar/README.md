@@ -35,7 +35,7 @@ The model runs hourly ERA5 weather from 2015 to 2025 in one-minute steps, with t
 - **Mountains and cold plateaus:** [fit 100 k as R3](../../board/#change-the-cold-limit) and, on mountains, use grey pipe. In open sky, Navacerrada goes from 10 bad years to 1 with 100 k, and to none with grey pipe as well. The lowest charge in Burgos goes from 10 to 58 %.
 - **Hot sites:** keep the pipe white. Grey raises the hottest cell in Sevilla from 48 to 59 °C.
 - **Charger timer:** the BQ25185 stops after 6 hours of charging, or 1.5 hours from a flat cell, until night. If firmware restarted it, 1.5 W leaning 15° in Valencia with 40 % of the light would go from 10 bad years to 0. The board is wired for this, but [the firmware](../../firmware/#what-it-does-not-do-yet) does not do it yet.
-- **Frost:** with R3 at 220 k, charging stops near 2.1 °C and restarts near 6.6 °C. Even the worst parts stop above 0 °C, the limit in the cell's datasheet. In the south and the east this costs almost nothing.
+- **Frost:** with R3 at 220 k, charging stops near 2.1 °C and restarts near 6.6 °C. With every part at its worst limit it would stop at −0.3 °C. The cell's datasheet asks for 0 °C. In the south and the east this costs almost nothing.
 
 ## Assumptions
 

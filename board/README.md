@@ -9,7 +9,7 @@ The picture shows the LP(15) processor module, which looks the same as the LP(10
 | Block | Part | Notes |
 |---|---|---|
 | Charger | BQ25185 | R1 sets 4.05 V and [can be changed](#change-the-charge-limit). R2 sets 200 mA. It works without firmware, because R8 holds it on |
-| Temperature limits | Thermistor TH1, with R3 beside it | Charging stops near 2 °C and restarts near 7 °C, so that the cell never charges in frost. It stops again near 54 °C. [R3 can be changed](#change-the-cold-limit) |
+| Temperature limits | Thermistor TH1, with R3 beside it | Charging stops near 2 °C and restarts near 7 °C, to keep the cell from charging in frost. It stops again near 54 °C, above the 45 °C that Samsung allows. At 200 mA and 4.05 V we accept that. [R3 can be changed](#change-the-cold-limit) |
 | Protection | XB5353A and a 2 A fuse | Cuts off at 4.30 V, 2.4 V, 3 A or a short. Nothing protects against a reversed cell |
 | Supply | TPS7A2033 | 3.3 V, 300 mA |
 | Processor | E73-2G4M54LP(10), nRF54L10 | The LP(15) has the same pads and also fits |
@@ -29,12 +29,12 @@ Use only these values: others set limits for different cells, up to 4.40 V. The 
 
 ## Change the cold limit
 
-Samsung allows charging from 0 °C. R3 keeps every board above that, even with the worst parts. On mountains and cold plateaus, such as Burgos, that [costs too much charge](../simulations/solar/), so replace R3 (0805, 1 %) there:
+Samsung allows charging from 0 °C. R3 stops a typical board at 2.1 °C. If every part is at its worst limit, it is −0.3 °C. The ranges below allow for that. On mountains and cold plateaus, such as Burgos, that [costs too much charge](../simulations/solar/), so replace R3 (0805, 1 %) there:
 
 | R3 | Charging stops at | Restarts at | |
 |---|---|---|---|
-| **220 k** | **2.1 °C** (0.1 to 4.0) | **6.6 °C** | As supplied |
-| 100 k | −1.3 °C (−3.6 to 0.9) | 3.8 °C | For cold places. Below Samsung's limit, but at only 200 mA |
+| **220 k** | **2.1 °C** (−0.3 to 4.4) | **6.6 °C** | As supplied |
+| 100 k | −1.3 °C (−4.1 to 1.4) | 3.8 °C | For cold places. Below Samsung's limit, but at only 200 mA |
 
 ## Connectors
 
