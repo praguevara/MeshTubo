@@ -24,7 +24,7 @@ Face the panel **south** and keep the pipe upright, with the vented cap at the b
 |---|---|
 | Any | The 1.5 W panel needs half the light in Madrid, the south and the east, and about 80 % in the north. See [the sun study](../simulations/solar/) |
 | Shade or trees | Use a 2 W panel and its [holder](../enclosure/). It copes with a third of the light, or 60 % in the north |
-| Mountains | Grey pipe, which warms the cell. Hose clamps and a safety cord. Expect ice |
+| Mountains | [R3 changed to 100 k](../board/#change-the-cold-limit), so that it charges in the cold. Grey pipe, which warms the cell. Hose clamps and a safety cord. Expect ice |
 | Hot places | White pipe |
 
 Get the owner's permission. The node has no lightning protection, and no mount has been tested in wind.

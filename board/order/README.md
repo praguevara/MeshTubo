@@ -13,8 +13,8 @@ JLCPCB makes the boards and fits the small parts. You solder the two radio modul
 
 1. Upload the Gerbers. Choose 2 layers, 1.6 mm, **green**, 10 pieces, **ENIG**. Economic assembly has ENIG only in green. Turn on "Confirm production file".
 2. Turn on PCB Assembly: **Economic**, top side, 10 pieces, and turn on "Confirm parts placement". Expect an X-ray fee of about $16 for the charger, whose pads are hidden.
-3. **Ask their support before paying:** "20 x 100 mm board, Economic assembly, no rails, connectors J1 and J2 flush with the edge. Accepted? If you must add rails, please remove them before shipping." Their terms ask for 2.5 mm between parts and the edge, and several parts are closer. If they refuse J1 and J2, leave those two out and solder them yourself.
-4. Upload the parts list and the placement file. All 18 part types should match. A1, A2, J3 and TH1 are left out on purpose.
+3. **Ask their support before paying:** "20 x 100 mm board, Economic assembly, no rails. Connectors J1 and J2 are flush with the short edge, and J4 and seven small parts are 0.6 to 2.1 mm from the long edges. Accepted? If you must add rails, please remove them before shipping." [Their capabilities page](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) says that Economic assembly needs no rails, but their terms ask for 2.5 mm between parts and the edge. If they refuse only J1, J2 or J4, leave those out. J1 and J2 are easy to solder yourself, and J4 is optional.
+4. Upload the parts list and the placement file. All 19 part types should match. A1, A2, J3 and TH1 are left out on purpose.
 5. In the placement preview, turn the board so J1 and J2 are at the top, and check that every part sits centred on its pads:
    - U1's dot is at the lower right, beside the dot on the board.
    - U2 has its three-leg side on the left, U3 on the right.
@@ -32,7 +32,7 @@ Order ten at once. Most of the price is fixed fees, so five boards save only abo
 ## Rebuild the files
 
 ```sh
-python3 export.py     # Gerbers, parts list and placements
+python3 export.py     # Gerbers, parts list and placements. Then compares the ZIP with the checked plots
 python3 stencil.py    # stencil
 ```
 

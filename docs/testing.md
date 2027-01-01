@@ -31,7 +31,7 @@ Do this on every board. A board fault is cheapest to find now.
 
 Then **stay with the first full charge**, on something that does not burn. Watch the cell voltage: charging must end near 4.05 V. It takes about 13 hours of charging, which is several days of sun. A 5 V USB charger on J1, now without the 47 Ω resistor, does it in one go: check + and − first. The charger stops every 6 hours, so unplug the source for a moment to go on. Stop if the cell passes 4.10 V or 45 °C.
 
-If you [changed R1](../board/#change-the-charge-limit), the highest safe reading is 0.05 V over your own limit, here and in step 1.
+If you [changed R1](../board/#change-the-charge-limit), stop at 4.15 V for the 4.10 V limit, here and in step 1. For the 4.20 V limit, stop at 4.22 V, because the cell allows no more than 4.20 V.
 
 **Not tested this way:** the protector's own cut-off at 2.4 V. It is a second safety, because the charger already cuts the load at 3.0 V. To test it you need an adjustable supply with no earth on its output, in place of the cell.
 

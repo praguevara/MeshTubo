@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>MeshTubo.kicad_sch</source>
-    <date>2027-01-01T00:09:47</date>
+    <date>2027-01-01T11:50:30</date>
     <tool>Eeschema 10.0.9-10.0.9~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -698,18 +698,18 @@
       </units>
     </comp>
     <comp ref="R3">
-      <value>100k</value>
+      <value>220k</value>
       <footprint>MeshTubo:R_0805</footprint>
       <fields>
-        <field name="LCSC">C149504</field>
-        <field name="MPN">0805W8F1003T5E</field>
+        <field name="LCSC">C17556</field>
+        <field name="MPN">0805W8F2203T5E</field>
         <field name="Footprint">MeshTubo:R_0805</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="MeshTubo" part="R" description="Resistor"/>
-      <property name="LCSC" value="C149504"/>
-      <property name="MPN" value="0805W8F1003T5E"/>
+      <property name="LCSC" value="C17556"/>
+      <property name="MPN" value="0805W8F2203T5E"/>
       <property name="Sheetname" value="MeshTubo"/>
       <property name="Sheetfile" value="MeshTubo.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>

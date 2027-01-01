@@ -23,15 +23,15 @@ For the larger LP(15) module use `meshtubo/nrf54l15/cpuapp`. For a companion on 
 
 **Connect the antenna first: the radio transmits 10 seconds after every start.**
 
-1. Power the board from its cell. Connect a debug probe to DIO, CLK, GND and 3V3 on J3. 3V3 is only the probe's voltage reference.
-2. With a Raspberry Pi Debug Probe:
+1. Power the board from its cell.
+2. With a Raspberry Pi Debug Probe, connect its D port to J3 with three wires: SC to CLK, SD to DIO, and GND to GND. It has no wire for 3V3. Then:
 
    ```sh
    pip install pyocd
    pyocd load -t nrf54l build/zephyr/zephyr.hex
    ```
 
-   This also unlocks a new chip by erasing it. `west flash --recover` works only with a J-Link.
+   This also unlocks a new chip by erasing it. `west flash --recover` works only with a J-Link, which also needs J3's 3V3 on its VTref pin.
 3. Go on with [the settings](../docs/settings.md).
 
 ## What it does not do yet
